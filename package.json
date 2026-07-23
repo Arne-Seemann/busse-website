@@ -1,0 +1,26 @@
+{
+  "name": "musterbetrieb-website",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "astro check",
+    "check:placeholders": "node scripts/check-placeholders.mjs",
+    "check:release": "node scripts/check-placeholders.mjs --strict",
+    "init:project": "node --experimental-strip-types scripts/init-project.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.1.1",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.9",
+    "typescript": "^6.0.3"
+  }
+}

@@ -1,0 +1,61 @@
+﻿---
+import type { ButtonSize, ButtonVariant } from "../../types/component-variants";
+import "../../styles/components/button.css";
+
+interface Props {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  type?: "button" | "submit" | "reset";
+  disabled?: boolean;
+  fullWidth?: boolean;
+  class?: string;
+  name?: string;
+  value?: string;
+  ariaLabel?: string;
+}
+
+const variantClasses = {
+  primary: "button--primary",
+  secondary: "button--secondary",
+  ghost: "button--ghost",
+} satisfies Record<ButtonVariant, string>;
+
+const sizeClasses = {
+  sm: "button--sm",
+  md: "button--md",
+  lg: "button--lg",
+} satisfies Record<ButtonSize, string>;
+
+const {
+  variant = "primary",
+  size = "md",
+  type = "button",
+  disabled = false,
+  fullWidth = false,
+  class: className,
+  name,
+  value,
+  ariaLabel,
+} = Astro.props;
+
+const classes = [
+  "button",
+  variantClasses[variant],
+  sizeClasses[size],
+  fullWidth && "button--full-width",
+  className,
+]
+  .filter(Boolean)
+  .join(" ");
+---
+
+<button
+  class={classes}
+  type={type}
+  disabled={disabled}
+  name={name}
+  value={value}
+  aria-label={ariaLabel}
+>
+  <slot />
+</button>

@@ -1,0 +1,92 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ButtonLink from "../components/ui/ButtonLink.astro";
+import Heading from "../components/ui/Heading.astro";
+import Section from "../components/ui/Section.astro";
+---
+
+<Layout
+  title="Impressum"
+  description="Blueprint-Platzhalter fuer die spaeter projektspezifisch zu ergaenzenden Impressumsangaben."
+  noindex={true}
+>
+  <main>
+    <Section class="legal-page" spacing="md" containerSize="md">
+      <div class="legal-page__content">
+        <Heading level={1} size="xl">Impressum</Heading>
+
+        <div class="legal-page__notice">
+          <p><strong>Technischer Blueprint-Platzhalter.</strong></p>
+          <p>
+            Diese Seite ist ein technischer Platzhalter des Website-Blueprints und enthaelt noch kein
+            veroeffentlichungsfertiges Impressum.
+          </p>
+        </div>
+
+        <p>
+          Die erforderlichen Angaben haengen vom jeweiligen Projekt, Unternehmen, Standort und
+          rechtlichen Rahmen ab. Sie muessen vor einer Veroeffentlichung projektspezifisch geprueft
+          und ergaenzt werden.
+        </p>
+
+        <p class="legal-page__list-title">Typische Austauschpunkte koennen sein:</p>
+        <ul>
+          <li>verantwortliches Unternehmen oder verantwortliche Person</li>
+          <li>ladungsfaehige Anschrift</li>
+          <li>geeignete Kontaktangaben</li>
+          <li>gegebenenfalls Register- und Steuerangaben</li>
+          <li>gegebenenfalls zustaendige Aufsichts- oder Berufsstellen</li>
+          <li>weitere fuer das konkrete Unternehmen erforderliche Angaben</li>
+        </ul>
+
+        <p>
+          Diese Liste ist nur ein technischer Orientierungspunkt im Blueprint und keine vollstaendige
+          rechtliche Checkliste.
+        </p>
+
+        <div class="legal-page__actions">
+          <ButtonLink href="/" variant="secondary">Zur Startseite</ButtonLink>
+        </div>
+      </div>
+    </Section>
+  </main>
+</Layout>
+
+<style>
+  .legal-page__content {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .legal-page__notice {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-muted);
+  }
+
+  .legal-page__content p,
+  .legal-page__notice p {
+    margin-block: 0;
+  }
+
+  .legal-page__list-title {
+    color: var(--color-heading);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .legal-page__content ul {
+    display: grid;
+    gap: var(--space-2);
+    margin-block: 0;
+    padding-inline-start: var(--space-6);
+  }
+
+  .legal-page__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+</style>

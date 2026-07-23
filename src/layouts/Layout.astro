@@ -1,0 +1,37 @@
+---
+import { siteConfig } from "../config/site";
+import Footer from "../components/layout/Footer.astro";
+import Header from "../components/layout/Header.astro";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const { title, description = siteConfig.site.description, noindex = false } = Astro.props;
+const documentTitle =
+  title === undefined || title === siteConfig.site.name
+    ? siteConfig.site.name
+    : `${title} | ${siteConfig.site.name}`;
+---
+
+<!doctype html>
+<html lang={siteConfig.site.locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="generator" content={Astro.generator} />
+    <title>{documentTitle}</title>
+  </head>
+  <body>
+    <Header />
+    <slot />
+    <Footer />
+  </body>
+</html>

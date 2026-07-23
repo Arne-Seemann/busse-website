@@ -1,0 +1,205 @@
+﻿---
+import { siteConfig } from "../config/site";
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/sections/Hero.astro";
+import ButtonLink from "../components/ui/ButtonLink.astro";
+import Card from "../components/ui/Card.astro";
+import Heading from "../components/ui/Heading.astro";
+import Section from "../components/ui/Section.astro";
+
+const servicesNavigationItem = siteConfig.navigation.find((item) => item.href === "#leistungen");
+
+if (servicesNavigationItem === undefined) {
+  throw new Error("Blueprint demo homepage requires a navigation item for #leistungen.");
+}
+
+const emailHref = `mailto:${siteConfig.contact.email}`;
+---
+
+<Layout title="Demo Startseite">
+  <main>
+    <Hero
+      eyebrow={siteConfig.business.tagline ?? siteConfig.site.shortName ?? siteConfig.site.name}
+      title="Schneller zu klaren, professionellen Unternehmenswebsites."
+      description="Ein modularer Ausgangspunkt mit wiederverwendbaren Komponenten, zentraler Konfiguration und kontrollierten Qualitaetspruefungen."
+      primaryAction={{
+        label: siteConfig.defaultCta.label,
+        href: siteConfig.defaultCta.href,
+      }}
+      secondaryAction={{
+        label: `${servicesNavigationItem.label} ansehen`,
+        href: servicesNavigationItem.href,
+        variant: "ghost",
+      }}
+      layout="centered"
+      tone="default"
+      spacing="large"
+    />
+
+    <Section id="leistungen" background="muted" spacing="md">
+      <div class="intro">
+        <Heading level={2} size="lg" eyebrow={servicesNavigationItem.label}>
+          Klar strukturierte Unterstuetzung fuer lokale Projekte
+        </Heading>
+        <p>
+          Drei typische Bereiche zeigen, wie aus einem ersten Anliegen ein gut planbarer und verlaesslich begleiteter Auftrag werden kann.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <Card>
+          <h3>Persoenliche Beratung</h3>
+          <p>Ein erstes Gespraech klaert Bedarf, Rahmenbedingungen und die naechsten sinnvollen Schritte.</p>
+          <a href={siteConfig.defaultCta.href}>Beratung anfragen</a>
+        </Card>
+        <Card>
+          <h3>Klare Planung</h3>
+          <p>Empfohlene Massnahmen, Umfang und Ablauf werden nachvollziehbar vorbereitet.</p>
+          <a href={siteConfig.defaultCta.href}>Planung besprechen</a>
+        </Card>
+        <Card>
+          <h3>Sorgfaeltige Umsetzung</h3>
+          <p>Die Ausfuehrung erfolgt abgestimmt, verlaesslich und mit Blick auf eine saubere Uebergabe.</p>
+          <a href={siteConfig.defaultCta.href}>Umsetzung starten</a>
+        </Card>
+      </div>
+    </Section>
+
+    <Section background="default" spacing="md">
+      <div class="process-layout">
+        <div class="process-layout__intro">
+          <Heading level={2} size="lg" eyebrow="Vorgehen">
+            Ein einfacher Ablauf schafft Orientierung
+          </Heading>
+          <p>
+            Die Struktur eignet sich fuer Dienstleistungsseiten, bei denen Besuchende schnell verstehen sollen,
+            wie eine Anfrage aufgenommen und weitergefuehrt wird.
+          </p>
+        </div>
+
+        <ol class="process-list">
+          <li>
+            <strong>01 Anliegen verstehen</strong>
+            <span>Bedarf, Ziel und Rahmen werden gemeinsam eingeordnet.</span>
+          </li>
+          <li>
+            <strong>02 Loesung abstimmen</strong>
+            <span>Der passende Umfang wird transparent besprochen.</span>
+          </li>
+          <li>
+            <strong>03 Umsetzung begleiten</strong>
+            <span>Die vereinbarten Schritte werden verlaesslich umgesetzt.</span>
+          </li>
+        </ol>
+      </div>
+    </Section>
+
+    <Section id="kontakt" background="primary" spacing="md">
+      <div class="cta">
+        <Heading level={2} size="lg">
+          Bereit fuer den naechsten Schritt?
+        </Heading>
+        <p>
+          Beschreiben Sie kurz Ihr Anliegen und erhalten Sie eine klare Rueckmeldung zu den naechsten sinnvollen Schritten.
+        </p>
+        <ButtonLink href={emailHref} variant="secondary">Kontakt aufnehmen</ButtonLink>
+      </div>
+    </Section>
+  </main>
+</Layout>
+
+<style>
+  .intro,
+  .cta {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .intro {
+    margin-block-end: var(--space-8);
+  }
+
+  .intro p,
+  .process-layout p,
+  .cta p,
+  .card-grid p {
+    margin-block: 0;
+  }
+
+  .card-grid {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .card-grid h3 {
+    margin-block: 0 var(--space-3);
+    font-size: var(--font-size-xl);
+  }
+
+  .card-grid a {
+    display: inline-flex;
+    margin-block-start: var(--space-4);
+    color: var(--color-primary);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .process-layout {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .process-layout__intro {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .process-list {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .process-list li {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+
+  .process-list strong {
+    color: var(--color-heading);
+  }
+
+  .process-list span {
+    color: var(--color-text-muted);
+  }
+
+  .cta {
+    max-width: var(--container-md);
+  }
+
+  .cta p {
+    color: var(--color-primary-contrast);
+  }
+
+  @media (min-width: 44rem) {
+    .card-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .card-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .process-layout {
+      grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.85fr);
+      align-items: start;
+    }
+  }
+</style>

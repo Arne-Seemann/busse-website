@@ -1,0 +1,256 @@
+﻿---
+import type { ButtonVariant } from "../../types/component-variants";
+import ButtonLink from "../ui/ButtonLink.astro";
+import Heading from "../ui/Heading.astro";
+import Section from "../ui/Section.astro";
+
+type HeroLayout = "centered" | "split" | "split-reversed";
+type SectionTone = "default" | "muted" | "accent" | "dark";
+type SectionSpacing = "compact" | "default" | "large";
+
+interface HeroAction {
+  label: string;
+  href: string;
+  variant?: ButtonVariant;
+}
+
+interface HeroImage {
+  src: string;
+  alt: string;
+  width?: number;
+  height?: number;
+}
+
+interface NormalizedHeroAction {
+  label: string;
+  href: string;
+  variant: ButtonVariant;
+}
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  primaryAction?: HeroAction;
+  secondaryAction?: HeroAction;
+  image?: HeroImage;
+  layout?: HeroLayout;
+  tone?: SectionTone;
+  spacing?: SectionSpacing;
+}
+
+const {
+  eyebrow,
+  title,
+  description,
+  primaryAction,
+  secondaryAction,
+  image,
+  layout,
+  tone = "default",
+  spacing = "large",
+} = Astro.props;
+
+const trimmedTitle = title.trim();
+
+if (!trimmedTitle) {
+  throw new Error("Hero requires a non-empty title.");
+}
+
+if (image && !image.alt.trim()) {
+  throw new Error("Hero images require a non-empty alt text.");
+}
+
+const normalizeAction = (
+  action: HeroAction | undefined,
+  fallbackVariant: ButtonVariant,
+): NormalizedHeroAction | undefined => {
+  if (!action) {
+    return undefined;
+  }
+
+  const label = action.label.trim();
+  const href = action.href.trim();
+
+  if (!label || !href) {
+    throw new Error("Hero actions require a non-empty label and href.");
+  }
+
+  return {
+    label,
+    href,
+    variant: action.variant ?? fallbackVariant,
+  };
+};
+
+const primaryFallbackVariant: ButtonVariant = tone === "accent" || tone === "dark" ? "secondary" : "primary";
+const normalizedPrimaryAction = normalizeAction(primaryAction, primaryFallbackVariant);
+const normalizedSecondaryAction = normalizeAction(secondaryAction, "ghost");
+const actions = [normalizedPrimaryAction, normalizedSecondaryAction].filter(
+  (action): action is NormalizedHeroAction => Boolean(action),
+);
+
+const resolvedLayout: HeroLayout = image ? layout ?? "split" : "centered";
+const safeLayout: HeroLayout = image || resolvedLayout === "centered" ? resolvedLayout : "centered";
+const hasActions = actions.length > 0;
+const hasDescription = Boolean(description?.trim());
+const hasEyebrow = Boolean(eyebrow?.trim());
+
+const classes = [
+  "hero-section",
+  `hero-section--layout-${safeLayout}`,
+  `hero-section--tone-${tone}`,
+  image ? "hero-section--has-image" : "hero-section--no-image",
+].join(" ");
+---
+
+<Section tone={tone} spacing={spacing} class={classes}>
+  <div class="hero-section__layout">
+    <div class="hero-section__content">
+      <Heading level={1} size="xl" eyebrow={hasEyebrow ? eyebrow?.trim() : undefined}>
+        {trimmedTitle}
+      </Heading>
+
+      {hasDescription && <p class="hero-section__description">{description?.trim()}</p>}
+
+      {
+        hasActions && (
+          <div class="hero-section__actions">
+            {actions.map((action) => (
+              <ButtonLink href={action.href} variant={action.variant}>
+                {action.label}
+              </ButtonLink>
+            ))}
+          </div>
+        )
+      }
+    </div>
+
+    {
+      image && (
+        <div class="hero-section__media">
+          <div class="hero-section__media-frame">
+            <img
+              src={image.src}
+              alt={image.alt.trim()}
+              width={image.width}
+              height={image.height}
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+        </div>
+      )
+    }
+  </div>
+</Section>
+
+<style>
+  :global(.hero-section) {
+    --hero-content-max-width: 46rem;
+    --hero-description-color: var(--color-text-muted);
+    --hero-eyebrow-color: var(--color-primary);
+  }
+
+  :global(.hero-section--tone-accent),
+  :global(.hero-section--tone-dark) {
+    --hero-description-color: var(--color-primary-contrast);
+    --hero-eyebrow-color: var(--color-primary-contrast);
+  }
+
+  :global(.hero-section--tone-dark) :global(.button--ghost),
+  :global(.hero-section--tone-accent) :global(.button--ghost) {
+    color: var(--color-primary-contrast);
+    border-color: currentColor;
+  }
+
+  :global(.hero-section--tone-dark) :global(.button--ghost:hover),
+  :global(.hero-section--tone-accent) :global(.button--ghost:hover) {
+    background: transparent;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .hero-section__layout {
+    display: grid;
+    align-items: center;
+    gap: clamp(var(--space-8), 6vw, var(--space-16));
+  }
+
+  .hero-section__content {
+    display: grid;
+    gap: var(--space-6);
+    max-width: var(--hero-content-max-width);
+  }
+
+  :global(.hero-section--layout-centered) .hero-section__layout,
+  :global(.hero-section--layout-centered) .hero-section__content {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .hero-section__description {
+    max-width: 42rem;
+    margin: 0;
+    color: var(--hero-description-color);
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-relaxed);
+  }
+
+  :global(.hero-section.hero-section) :global(.heading-eyebrow) {
+    color: var(--hero-eyebrow-color);
+  }
+
+  .hero-section__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+  }
+
+  :global(.hero-section--layout-centered) .hero-section__actions {
+    justify-content: center;
+  }
+
+  .hero-section__media {
+    min-width: 0;
+  }
+
+  .hero-section__media-frame {
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-muted);
+  }
+
+  .hero-section__media-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (max-width: 36rem) {
+    .hero-section__actions {
+      align-items: stretch;
+    }
+
+    .hero-section__actions :global(.button) {
+      width: 100%;
+    }
+  }
+
+  @media (min-width: 56rem) {
+    :global(.hero-section--has-image) .hero-section__layout {
+      grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.9fr);
+    }
+
+    :global(.hero-section--layout-split-reversed) .hero-section__media {
+      order: -1;
+    }
+  }
+</style>
+
+
+

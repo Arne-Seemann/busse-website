@@ -1,0 +1,125 @@
+---
+import { siteConfig } from "../../config/site";
+import ButtonLink from "../ui/ButtonLink.astro";
+import Container from "../ui/Container.astro";
+
+const brandName = siteConfig.site.shortName ?? siteConfig.site.name;
+---
+
+<header class="site-header">
+  <Container>
+    <div class="site-header__inner">
+      <a class="site-header__brand" href="/">{brandName}</a>
+
+      <nav class="site-header__nav" aria-label="Hauptnavigation">
+        <ul class="site-header__nav-list">
+          {
+            siteConfig.navigation.map((item) => (
+              <li>
+                <a class="site-header__nav-link" href={item.href}>
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div class="site-header__cta">
+        <ButtonLink href={siteConfig.defaultCta.href} size="sm">
+          {siteConfig.defaultCta.label}
+        </ButtonLink>
+      </div>
+    </div>
+  </Container>
+</header>
+
+<style>
+  .site-header {
+    border-block-end: 1px solid var(--color-border);
+    background: var(--color-background);
+    color: var(--color-text);
+  }
+
+  .site-header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-5);
+    padding-block: var(--space-4);
+  }
+
+  .site-header__brand {
+    flex: 0 1 auto;
+    color: var(--color-heading);
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .site-header__brand:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.2em;
+  }
+
+  .site-header__nav {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .site-header__nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-header__nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    text-decoration: none;
+    transition:
+      color var(--duration-fast) var(--easing-standard),
+      text-decoration-color var(--duration-fast) var(--easing-standard);
+  }
+
+  .site-header__nav-link:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.2em;
+  }
+
+  .site-header__cta {
+    flex: 0 1 auto;
+  }
+
+  @media (min-width: 48rem) {
+    .site-header__inner {
+      flex-wrap: nowrap;
+    }
+
+    .site-header__nav {
+      flex: 1 1 auto;
+    }
+
+    .site-header__nav-list {
+      justify-content: center;
+    }
+
+    .site-header__cta {
+      margin-inline-start: auto;
+    }
+  }
+</style>

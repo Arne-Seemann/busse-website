@@ -1,0 +1,127 @@
+﻿---
+import type { ContainerSize } from "../../types/component-variants";
+import Container from "./Container.astro";
+
+type SectionSpacing = "compact" | "default" | "large";
+type LegacySectionSpacing = "sm" | "md" | "lg";
+type SectionSpacingProp = SectionSpacing | LegacySectionSpacing;
+type SectionTone = "default" | "muted" | "accent" | "dark";
+type SectionBackground = "default" | "muted" | "primary";
+
+interface Props {
+  id?: string;
+  spacing?: SectionSpacingProp;
+  tone?: SectionTone;
+  background?: SectionBackground;
+  contained?: boolean;
+  containerSize?: ContainerSize;
+  class?: string;
+  containerClass?: string;
+}
+
+const spacingClasses = {
+  compact: "section--spacing-compact",
+  default: "section--spacing-default",
+  large: "section--spacing-large",
+  sm: "section--spacing-compact",
+  md: "section--spacing-default",
+  lg: "section--spacing-large",
+} satisfies Record<SectionSpacingProp, string>;
+
+const toneClasses = {
+  default: "section--tone-default",
+  muted: "section--tone-muted",
+  accent: "section--tone-accent",
+  dark: "section--tone-dark",
+} satisfies Record<SectionTone, string>;
+
+const backgroundClasses = {
+  default: toneClasses.default,
+  muted: toneClasses.muted,
+  primary: toneClasses.accent,
+} satisfies Record<SectionBackground, string>;
+
+const {
+  id,
+  spacing = "large",
+  tone,
+  background = "default",
+  contained = true,
+  containerSize = "xl",
+  class: className,
+  containerClass,
+} = Astro.props;
+
+const resolvedToneClass = tone ? toneClasses[tone] : backgroundClasses[background];
+
+const classes = ["section", spacingClasses[spacing], resolvedToneClass, className]
+  .filter(Boolean)
+  .join(" ");
+---
+
+<section id={id} class={classes}>
+  {
+    contained ? (
+      <Container size={containerSize} class={containerClass}>
+        <slot />
+      </Container>
+    ) : (
+      <slot />
+    )
+  }
+</section>
+
+<style>
+  .section {
+    background: var(--section-background);
+    color: var(--section-color);
+    padding-block: var(--section-padding-block);
+  }
+
+  .section--spacing-compact {
+    --section-padding-block: clamp(var(--space-8), 6vw, var(--space-12));
+  }
+
+  .section--spacing-default {
+    --section-padding-block: clamp(var(--space-12), 8vw, var(--space-16));
+  }
+
+  .section--spacing-large {
+    --section-padding-block: clamp(var(--space-16), 10vw, var(--space-24));
+  }
+
+  .section--tone-default {
+    --section-background: var(--color-background);
+    --section-color: var(--color-text);
+  }
+
+  .section--tone-muted {
+    --section-background: var(--color-surface-muted);
+    --section-color: var(--color-text);
+  }
+
+  .section--tone-accent {
+    --section-background: var(--color-primary);
+    --section-color: var(--color-primary-contrast);
+  }
+
+  .section--tone-dark {
+    --section-background: var(--color-heading);
+    --section-color: var(--color-primary-contrast);
+  }
+
+  .section--tone-accent :global(h1),
+  .section--tone-accent :global(h2),
+  .section--tone-accent :global(h3),
+  .section--tone-accent :global(h4),
+  .section--tone-accent :global(h5),
+  .section--tone-accent :global(h6),
+  .section--tone-dark :global(h1),
+  .section--tone-dark :global(h2),
+  .section--tone-dark :global(h3),
+  .section--tone-dark :global(h4),
+  .section--tone-dark :global(h5),
+  .section--tone-dark :global(h6) {
+    color: var(--color-primary-contrast);
+  }
+</style>

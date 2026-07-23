@@ -1,0 +1,96 @@
+﻿---
+type CardVariant = "default" | "muted" | "outlined";
+type CardPadding = "sm" | "md" | "lg";
+
+interface Props {
+  variant?: CardVariant;
+  padding?: CardPadding;
+  interactive?: boolean;
+  class?: string;
+}
+
+const variantClasses = {
+  default: "card--default",
+  muted: "card--muted",
+  outlined: "card--outlined",
+} satisfies Record<CardVariant, string>;
+
+const paddingClasses = {
+  sm: "card--padding-sm",
+  md: "card--padding-md",
+  lg: "card--padding-lg",
+} satisfies Record<CardPadding, string>;
+
+const { variant = "default", padding = "md", interactive = false, class: className } = Astro.props;
+const classes = [
+  "card",
+  variantClasses[variant],
+  paddingClasses[padding],
+  interactive && "card--interactive",
+  className,
+]
+  .filter(Boolean)
+  .join(" ");
+---
+
+<div class={classes}>
+  <slot />
+</div>
+
+<style>
+  .card {
+    border: 1px solid var(--card-border-color);
+    border-radius: var(--radius-lg);
+    background: var(--card-background);
+    box-shadow: var(--card-shadow);
+    color: var(--color-text);
+    transition:
+      border-color var(--duration-fast) var(--easing-standard),
+      box-shadow var(--duration-fast) var(--easing-standard),
+      transform var(--duration-fast) var(--easing-standard);
+  }
+
+  .card--default {
+    --card-background: var(--color-surface);
+    --card-border-color: var(--color-border);
+    --card-shadow: var(--shadow-sm);
+  }
+
+  .card--muted {
+    --card-background: var(--color-surface-muted);
+    --card-border-color: var(--color-border);
+    --card-shadow: none;
+  }
+
+  .card--outlined {
+    --card-background: var(--color-background);
+    --card-border-color: var(--color-border);
+    --card-shadow: none;
+  }
+
+  .card--padding-sm {
+    padding: var(--space-4);
+  }
+
+  .card--padding-md {
+    padding: var(--space-6);
+  }
+
+  .card--padding-lg {
+    padding: var(--space-8);
+  }
+
+  .card--interactive:hover,
+  .card--interactive:focus-within {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-0.125rem);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card--interactive:hover,
+    .card--interactive:focus-within {
+      transform: none;
+    }
+  }
+</style>

@@ -1,0 +1,198 @@
+---
+import { siteConfig } from "../../config/site";
+import Container from "../ui/Container.astro";
+
+const brandName = siteConfig.site.shortName ?? siteConfig.site.name;
+const footerDescription = siteConfig.business.tagline ?? siteConfig.site.description;
+const emailHref = `mailto:${siteConfig.contact.email}`;
+const normalizePhoneHref = (phone: string) => {
+  const withoutDecorativeCharacters = phone.trim().replace(/[\s()\/-]/g, "");
+  const hasLeadingPlus = withoutDecorativeCharacters.startsWith("+");
+  const digits = withoutDecorativeCharacters.replace(/[^\d]/g, "");
+
+  return `tel:${hasLeadingPlus ? "+" : ""}${digits}`;
+};
+const phoneHref = normalizePhoneHref(siteConfig.contact.phone);
+const phoneText = siteConfig.contact.phoneDisplay ?? siteConfig.contact.phone;
+const address = siteConfig.address;
+const addressLocality = [address?.postalCode, address?.city].filter(Boolean).join(" ");
+const legalLinks = [
+  { label: "Impressum", href: "/impressum" },
+  { label: "Datenschutz", href: "/datenschutz" },
+];
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <Container>
+    <div class="site-footer__main">
+      <div class="site-footer__brand-block">
+        <a class="site-footer__brand" href="/">{brandName}</a>
+        <p>{footerDescription}</p>
+      </div>
+
+      <nav class="site-footer__nav" aria-label="Footer-Navigation">
+        <p class="site-footer__group-label">Navigation</p>
+        <ul class="site-footer__link-list">
+          {
+            siteConfig.navigation.map((item) => (
+              <li>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div class="site-footer__contact">
+        <p class="site-footer__group-label">Kontakt</p>
+        <ul class="site-footer__link-list">
+          <li>
+            <a href={emailHref}>{siteConfig.contact.email}</a>
+          </li>
+          <li>
+            <a href={phoneHref}>{phoneText}</a>
+          </li>
+        </ul>
+
+        {
+          address && (
+            <address class="site-footer__address">
+              {address.street && <span>{address.street}</span>}
+              {addressLocality && <span>{addressLocality}</span>}
+              {address.region && <span>{address.region}</span>}
+              <span>{address.country}</span>
+            </address>
+          )
+        }
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <nav aria-label="Rechtliche Links">
+        <ul class="site-footer__legal-list">
+          {
+            legalLinks.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <p class="site-footer__copyright">&copy; {currentYear} {brandName}</p>
+    </div>
+  </Container>
+</footer>
+
+<style>
+  .site-footer {
+    border-block-start: 1px solid var(--color-border);
+    background: var(--color-surface-muted);
+    color: var(--color-text);
+  }
+
+  .site-footer__main {
+    display: grid;
+    gap: var(--space-8);
+    padding-block: var(--space-12);
+  }
+
+  .site-footer__brand-block {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .site-footer__brand {
+    justify-self: start;
+    color: var(--color-heading);
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .site-footer__brand:hover,
+  .site-footer a:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.2em;
+  }
+
+  .site-footer p {
+    margin: 0;
+  }
+
+  .site-footer__brand-block p,
+  .site-footer__address {
+    color: var(--color-text-muted);
+  }
+
+  .site-footer__group-label {
+    margin-block-end: var(--space-3);
+    color: var(--color-heading);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .site-footer__link-list,
+  .site-footer__legal-list {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-footer__link-list a,
+  .site-footer__legal-list a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--easing-standard);
+    overflow-wrap: anywhere;
+  }
+
+  .site-footer__address {
+    display: grid;
+    gap: var(--space-1);
+    margin-block-start: var(--space-5);
+    font-style: normal;
+  }
+
+  .site-footer__bottom {
+    display: grid;
+    gap: var(--space-4);
+    padding-block: var(--space-5);
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .site-footer__legal-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+  }
+
+  .site-footer__copyright {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+  }
+
+  @media (min-width: 48rem) {
+    .site-footer__main {
+      grid-template-columns: minmax(0, 1.4fr) minmax(10rem, 0.7fr) minmax(12rem, 0.9fr);
+      align-items: start;
+    }
+
+    .site-footer__bottom {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+    }
+
+    .site-footer__copyright {
+      justify-self: end;
+    }
+  }
+</style>
