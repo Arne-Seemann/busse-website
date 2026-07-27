@@ -1,4 +1,4 @@
-﻿import { z } from "zod";
+import { z } from "zod";
 
 const requiredText = z.string().trim().min(1);
 const optionalText = z.string().trim().min(1).optional();
@@ -48,6 +48,7 @@ export const siteConfigSchema = z.object({
   business: z.object({
     legalName: optionalText,
     tagline: optionalText,
+    representative: optionalText,
   }),
   contact: z.object({
     email: emailSchema,

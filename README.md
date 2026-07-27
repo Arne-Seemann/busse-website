@@ -1,10 +1,10 @@
-# Astro Website Blueprint
+# Baumpflege Busse GmbH Website
 
 ## Zweck
 
-Dieses Repository ist ein wiederverwendbares Astro-Website-Blueprint fuer contentgetriebene Unternehmens- und Dienstleistungswebsites. Es enthaelt eine technische Demo, globale Konfiguration, grundlegende UI- und Layout-Komponenten sowie einen sicheren Projektinitialisierer.
+Dieses Repository ist das aktuelle Astro-Kundenprojekt fuer die neue Website der Baumpflege Busse GmbH aus Porta Westfalica. Es basiert auf einem wiederverwendbaren Website-Blueprint, wurde aber auf echte Stammdaten, lokale Bildplatzhalterstruktur und eine projektspezifische Designrichtung umgestellt.
 
-Das Blueprint ist kein fertiges Kundenprojekt. Branding, Inhalte, Medien, SEO und Rechtstexte muessen fuer jedes abgeleitete Projekt geprueft und ersetzt werden.
+Die Website ist noch nicht veroeffentlichungsfertig. Echte Bildmedien, weitere Unterseiten, finale Leistungsredaktion und gepruefte Rechtstexte stehen noch aus.
 
 ## Lokale Entwicklung
 
@@ -19,30 +19,6 @@ Der Dev-Server soll gemaess Projektanweisung im Hintergrundmodus genutzt werden,
 astro dev --background
 ```
 
-## Kundenprojekt Initialisieren
-
-Ausgangspunkt ist die Beispielstruktur:
-
-```bash
-cp project-input.example.json project-input.json
-```
-
-Unter Windows kann die Datei auch manuell kopiert werden. Die konkrete `project-input.json` ist standardmaessig ignoriert und soll mit echten, freigegebenen oeffentlichen Projektdaten befuellt werden. Sie darf keine Geheimnisse, Tokens, Passwoerter oder privaten internen Informationen enthalten.
-
-Immer zuerst die Vorschau ausfuehren:
-
-```bash
-npm run init:project -- --input ./project-input.json
-```
-
-Erst nach gepruefter Vorschau schreiben:
-
-```bash
-npm run init:project -- --input ./project-input.json --write
-```
-
-Die ausfuehrliche Anleitung steht in `docs/initialization.md`.
-
 ## Pruefungen
 
 ```bash
@@ -52,18 +28,51 @@ npm run check:placeholders
 npm run check:release
 ```
 
-`npm run check:placeholders` zeigt bekannte Blueprint-Platzhalter im Informationsmodus. `npm run check:release` muss vor einer Veroeffentlichung erfolgreich sein, darf im unveraenderten Blueprint aber erwartbar fehlschlagen.
+`npm run check:release` bleibt bis zur fachlichen und rechtlichen Fertigstellung erwartbar blockierend. Platzhalter und Rechtsseiten duerfen nicht durch Fake-Werte ersetzt werden.
+
+## Aktueller Website-Stand
+
+Vorhandene Routen:
+
+- `/`: erste echte Startseitenfassung fuer Baumpflege Busse.
+- `/leistungen`: strukturierte Leistungsseite mit bekannten Leistungsthemen und lokalen Platzhalterbildern.
+- `/impressum`: technische Rechtsseite, noch nicht freigegeben.
+- `/datenschutz`: technische Rechtsseite, noch nicht freigegeben.
+
+Die Startseite nutzt aktuell:
+
+- `Hero`: Einstieg fuer Baumpflege Busse mit lokalem Hero-Platzhalterbild.
+- `FeatureGrid`: Hauptleistungen und fachliche Kompetenzpunkte.
+- `ImageText`: Unternehmens- und Vertrauensabschnitt mit lokalem About-Platzhalterbild.
+- vorhandene UI-Primitives fuer Einsatzgebiet und Kontaktabschluss.
+
+Die Leistungsseite nutzt `Hero`, `ImageText`, `FeatureGrid`, `Section`, `Heading`, `Card` und `ButtonLink`. Es wurde keine neue generische Service-Section eingefuehrt.
+
+Die Navigation verweist auf `/leistungen`; `Ueber uns` und `Kontakt` bleiben bis zur Umsetzung eigener Unterseiten Startseitenanker.
+
+## Verfuegbare Sections
+
+Das Projekt enthaelt aktuell diese produktionsnahen, generischen Sections:
+
+- `Hero`: Seiteneinstieg mit genau einem sichtbaren `h1`, optionalen Aktionen und optionalem Bild.
+- `FeatureGrid`: semantische Liste gleichwertiger Features, Leistungen, Vorteile oder Einsatzbereiche.
+- `ImageText`: zweispaltiger Bild-Text-Abschnitt fuer Unternehmens-, Vertrauens- oder Kontextinhalte.
+
+Sections liegen in `src/components/sections/`, verwenden die gemeinsame Variantensprache `tone = "default" | "muted" | "accent" | "dark"` und `spacing = "compact" | "default" | "large"` und enthalten standardmaessig kein Client-JavaScript.
 
 ## Dokumentation
 
 Wichtige Dokumente:
 
 - `AGENTS.md`: verbindliche Arbeitsregeln fuer Codex-Aufgaben.
-- `docs/initialization.md`: Initialisierungsvertrag und Nutzungsanleitung.
+- `docs/project-plan.md`: Projektplan fuer Baumpflege Busse GmbH.
 - `docs/01-architecture.md`: technische Architektur.
-- `docs/05-content-model.md`: globale Konfiguration und Inhaltsmodell.
+- `docs/03-design-system.md`: Designsystem und aktuelle Token-Richtung.
+- `docs/04-components.md`: Komponenten- und Section-Vertrag.
 - `docs/07-agent-readiness.md`: Regeln fuer spaetere Agentenoperationen.
+- `docs/implementation/022-first-client-homepage.md`: Dokumentation der ersten echten Startseitenfassung.
+- `docs/implementation/023-services-page.md`: Dokumentation der Leistungsseite.
 
 ## Wichtiger Veroeffentlichungsstatus
 
-Die Rechtsseiten `/impressum` und `/datenschutz` sind technische Platzhalter mit `noindex`. Die Startseite enthaelt Demo-Inhalte. Ein erfolgreicher technischer Initialisierungslauf bedeutet nicht, dass ein Kundenprojekt veroeffentlichungsbereit ist.
+Die Rechtsseiten `/impressum` und `/datenschutz` sind weiterhin nicht als rechtlich freigegeben zu behandeln. Eine erfolgreiche technische Pruefung bedeutet nicht, dass die Website veroeffentlichungsbereit ist.

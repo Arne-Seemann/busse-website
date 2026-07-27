@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" role="img" aria-labelledby="title desc">
+  <title id="title">Platzhalter fuer Baumpflege und Kronenarbeiten</title>
+  <desc id="desc">Abstrakter Baumkronen-Platzhalter.</desc>
+  <rect width="960" height="720" fill="#e7eadf"/>
+  <rect x="58" y="58" width="844" height="604" rx="24" fill="#fffdf7" stroke="#d2cbbb" stroke-width="2"/>
+  <path d="M450 574 L450 280" stroke="#163f2a" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="450" cy="260" r="120" fill="#2f5d3e"/>
+  <circle cx="350" cy="330" r="84" fill="#5f735d"/>
+  <circle cx="552" cy="342" r="94" fill="#5f735d"/>
+  <path d="M292 555 C402 486 522 504 676 398" fill="none" stroke="#d2cbbb" stroke-width="10" stroke-linecap="round"/>
+  <text x="96" y="128" fill="#10261b" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="24" font-weight="750">Bildplatzhalter</text>
+  <text x="96" y="166" fill="#5c665e" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18">Baumpflege</text>
+</svg>

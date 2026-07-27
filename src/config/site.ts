@@ -1,34 +1,50 @@
 import { siteConfigSchema } from "../schemas/site-config";
 
 export const siteConfig = siteConfigSchema.parse({
-  "site": {
-    "name": "Baumpflege Busse",
-    "shortName": "Busse",
-    "description": "Professionelle Baumpflege und Baumarbeiten.",
-    "locale": "de-DE",
-    "url": "https://example.org"
+  site: {
+    name: "Baumpflege Busse GmbH",
+    shortName: "Baumpflege Busse",
+    description:
+      "Baumpflege Busse GmbH in Porta Westfalica: fachgerechte Baumpflege, Baumfaellungen, Beratung, Landschaftspflege und Hilfe bei Sturmschaeden.",
+    locale: "de-DE",
+    url: "https://www.baumpflege-busse.de",
   },
-  "business": {
-    "legalName": "Baumpflege Busse",
-    "tagline": "Fiktive Leistungen, klar praesentiert."
+  business: {
+    legalName: "Baumpflege Busse GmbH",
+    tagline: "Fachgerechte Baumpflege aus Porta Westfalica.",
+    representative: "Tristan Busse",
   },
-  "contact": {
-    "email": "web@example.org",
-    "phone": "+491234567890",
-    "phoneDisplay": "+49 1234 567890"
+  contact: {
+    email: "baumpflege-busse@gmx.net",
+    phone: "+491778998813",
+    phoneDisplay: "0177 8998813",
   },
-  "navigation": [
+  address: {
+    street: "Eisberger Straße 209",
+    postalCode: "32457",
+    city: "Porta Westfalica",
+    country: "Deutschland",
+  },
+  navigation: [
     {
-      "label": "Leistungen",
-      "href": "#leistungen"
+      label: "Startseite",
+      href: "/",
     },
     {
-      "label": "Kontakt",
-      "href": "#kontakt"
-    }
+      label: "Leistungen",
+      href: "/leistungen",
+    },
+    {
+      label: "Über uns",
+      href: "/#ueber-uns",
+    },
+    {
+      label: "Kontakt",
+      href: "/#kontakt",
+    },
   ],
-  "defaultCta": {
-    "label": "Kontakt aufnehmen",
-    "href": "#kontakt"
-  }
+  defaultCta: {
+    label: "Anfrage stellen",
+    href: "/#kontakt",
+  },
 });

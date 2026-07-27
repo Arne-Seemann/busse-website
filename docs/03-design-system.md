@@ -1,4 +1,4 @@
-﻿# Designsystem
+# Designsystem
 
 ## Stand
 
@@ -68,3 +68,11 @@ Sections verwenden eine einheitliche Variantensprache, damit Seitenabschnitte ko
 - `large`: grosszuegiger Einstieg oder wichtiger Seitenabschnitt
 
 Neue Sections sollen diese Begriffe verwenden und keine parallelen Varianten wie `light`, `highlight`, `big` oder `spacious` einfuehren, wenn sie dasselbe ausdruecken.
+
+## Projektbezogene Richtung Baumpflege Busse
+
+Die erste Kundenfassung nutzt eine ruhige, regionale und fachliche Gestaltung. Die semantischen Farbtokens wurden auf sehr dunkles Waldgruen, gedämpftes Salbeigruen, warme helle Flaechen und zurueckhaltende Rahmen abgestimmt. Der warme Akzent wird sparsam ueber Fokus- und Statusrollen eingesetzt und ersetzt keine eigenstaendige Schmuckfarbe.
+
+Die Typografie bleibt bewusst bei System-Fonts. Ueberschriften sind kraeftig und ruhig gesetzt, Fliesstext bleibt neutral und gut lesbar. Es werden keine externen Fonts geladen.
+
+Oberflaechen verwenden moderate Radien, dezente Schatten und klare Rahmen. Es gibt keine Glas-, Verlauf- oder Dekorformen als zentrales Stilmittel. Echte Bildsprache wird spaeter ueber lokale Medien in `public/images/` ersetzt.

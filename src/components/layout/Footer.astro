@@ -2,7 +2,7 @@
 import { siteConfig } from "../../config/site";
 import Container from "../ui/Container.astro";
 
-const brandName = siteConfig.site.shortName ?? siteConfig.site.name;
+const footerName = siteConfig.business.legalName ?? siteConfig.site.name;
 const footerDescription = siteConfig.business.tagline ?? siteConfig.site.description;
 const emailHref = `mailto:${siteConfig.contact.email}`;
 const normalizePhoneHref = (phone: string) => {
@@ -27,8 +27,9 @@ const currentYear = new Date().getFullYear();
   <Container>
     <div class="site-footer__main">
       <div class="site-footer__brand-block">
-        <a class="site-footer__brand" href="/">{brandName}</a>
+        <a class="site-footer__brand" href="/">{footerName}</a>
         <p>{footerDescription}</p>
+        {siteConfig.business.representative && <p>Geschaeftsfuehrer: {siteConfig.business.representative}</p>}
       </div>
 
       <nav class="site-footer__nav" aria-label="Footer-Navigation">
@@ -48,10 +49,10 @@ const currentYear = new Date().getFullYear();
         <p class="site-footer__group-label">Kontakt</p>
         <ul class="site-footer__link-list">
           <li>
-            <a href={emailHref}>{siteConfig.contact.email}</a>
+            <a href={phoneHref}>{phoneText}</a>
           </li>
           <li>
-            <a href={phoneHref}>{phoneText}</a>
+            <a href={emailHref}>{siteConfig.contact.email}</a>
           </li>
         </ul>
 
@@ -80,7 +81,7 @@ const currentYear = new Date().getFullYear();
           }
         </ul>
       </nav>
-      <p class="site-footer__copyright">&copy; {currentYear} {brandName}</p>
+      <p class="site-footer__copyright">&copy; {currentYear} {footerName}</p>
     </div>
   </Container>
 </footer>

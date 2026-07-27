@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" role="img" aria-labelledby="title desc">
+  <title id="title">Platzhalter fuer ein spaeteres Arbeitsfoto aus dem Leistungsbereich von Baumpflege Busse</title>
+  <desc id="desc">Ruhiger Platzhalter fuer die Leistungsseite in Gruen- und Sandtoenen.</desc>
+  <rect width="1200" height="820" fill="#e7eadf"/>
+  <rect x="70" y="70" width="1060" height="680" rx="30" fill="#fffdf7" stroke="#d2cbbb" stroke-width="2"/>
+  <path d="M110 650 C270 520 390 560 520 438 C650 316 780 360 910 226 C990 144 1060 130 1128 92 L1128 750 L110 750 Z" fill="#d8dece"/>
+  <path d="M212 608 L212 312" stroke="#163f2a" stroke-width="22" stroke-linecap="round"/>
+  <path d="M212 330 C150 296 142 220 194 172 C254 116 344 154 356 236 C366 306 298 354 212 330 Z" fill="#2f5d3e"/>
+  <path d="M336 612 L336 378" stroke="#5f735d" stroke-width="16" stroke-linecap="round"/>
+  <path d="M336 394 C292 372 286 320 320 288 C360 252 418 276 426 328 C432 376 390 408 336 394 Z" fill="#5f735d"/>
+  <text x="108" y="140" fill="#10261b" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="28" font-weight="750">Bildplatzhalter</text>
+  <text x="108" y="184" fill="#5c665e" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20">Leistungsfoto spaeter ersetzen</text>
+</svg>

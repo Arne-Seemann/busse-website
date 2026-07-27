@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" role="img" aria-labelledby="title desc">
+  <title id="title">Platzhalter fuer Baumfaellungen</title>
+  <desc id="desc">Abstrakter Platzhalter fuer Faellarbeiten ohne Darstellung realer Verfahren.</desc>
+  <rect width="960" height="720" fill="#e7eadf"/>
+  <rect x="58" y="58" width="844" height="604" rx="24" fill="#fffdf7" stroke="#d2cbbb" stroke-width="2"/>
+  <path d="M230 572 L230 254" stroke="#163f2a" stroke-width="20" stroke-linecap="round"/>
+  <path d="M230 280 C180 250 174 192 214 154 C262 110 334 140 344 202 C352 258 302 296 230 280 Z" fill="#2f5d3e"/>
+  <path d="M430 540 L710 370" stroke="#5f735d" stroke-width="28" stroke-linecap="round"/>
+  <path d="M690 386 C622 354 604 282 652 230 C714 164 814 206 824 292 C832 362 768 406 690 386 Z" fill="#5f735d"/>
+  <path d="M146 600 H814" stroke="#d2cbbb" stroke-width="12" stroke-linecap="round"/>
+  <text x="96" y="128" fill="#10261b" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="24" font-weight="750">Bildplatzhalter</text>
+  <text x="96" y="166" fill="#5c665e" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18">Baumfaellungen</text>
+</svg>

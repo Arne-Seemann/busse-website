@@ -1,0 +1,286 @@
+---
+import type { ButtonVariant } from "../../types/component-variants";
+import ButtonLink from "../ui/ButtonLink.astro";
+import Card from "../ui/Card.astro";
+import Heading from "../ui/Heading.astro";
+import Section from "../ui/Section.astro";
+
+type SectionTone = "default" | "muted" | "accent" | "dark";
+type SectionSpacing = "compact" | "default" | "large";
+type FeatureColumns = 2 | 3 | 4;
+
+interface FeatureItem {
+  title: string;
+  description?: string;
+  href?: string;
+  linkLabel?: string;
+}
+
+interface SectionAction {
+  label: string;
+  href: string;
+  variant?: ButtonVariant;
+}
+
+interface NormalizedFeatureItem {
+  title: string;
+  description?: string;
+  href?: string;
+  linkLabel?: string;
+}
+
+interface NormalizedSectionAction {
+  label: string;
+  href: string;
+  variant: ButtonVariant;
+}
+
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  items: FeatureItem[];
+  columns?: FeatureColumns;
+  tone?: SectionTone;
+  spacing?: SectionSpacing;
+  action?: SectionAction;
+}
+
+const {
+  id,
+  eyebrow,
+  title,
+  description,
+  items,
+  columns = 3,
+  tone = "default",
+  spacing = "default",
+  action,
+} = Astro.props;
+
+const trimmedId = id?.trim();
+const trimmedTitle = title.trim();
+
+if (!trimmedTitle) {
+  throw new Error("FeatureGrid requires a non-empty title.");
+}
+
+if (!Array.isArray(items) || items.length === 0) {
+  throw new Error("FeatureGrid requires at least one item.");
+}
+
+const normalizedItems: NormalizedFeatureItem[] = items.map((item, index) => {
+  const itemTitle = item.title.trim();
+
+  if (!itemTitle) {
+    throw new Error(`FeatureGrid item at index ${index} requires a non-empty title.`);
+  }
+
+  const href = item.href?.trim();
+
+  if (item.href !== undefined && !href) {
+    throw new Error(`FeatureGrid item "${itemTitle}" has an empty href.`);
+  }
+
+  const itemDescription = item.description?.trim();
+  const linkLabel = item.linkLabel?.trim();
+
+  return {
+    title: itemTitle,
+    description: itemDescription || undefined,
+    href: href || undefined,
+    linkLabel: href ? linkLabel || `Mehr zu ${itemTitle}` : undefined,
+  };
+});
+
+const normalizeAction = (sectionAction: SectionAction | undefined): NormalizedSectionAction | undefined => {
+  if (!sectionAction) {
+    return undefined;
+  }
+
+  const label = sectionAction.label.trim();
+  const href = sectionAction.href.trim();
+
+  if (!label || !href) {
+    throw new Error("FeatureGrid action requires a non-empty label and href.");
+  }
+
+  return {
+    label,
+    href,
+    variant: sectionAction.variant ?? (tone === "accent" || tone === "dark" ? "secondary" : "primary"),
+  };
+};
+
+const normalizedAction = normalizeAction(action);
+const hasEyebrow = Boolean(eyebrow?.trim());
+const hasDescription = Boolean(description?.trim());
+const classes = [
+  "feature-grid-section",
+  `feature-grid-section--tone-${tone}`,
+  `feature-grid-section--columns-${columns}`,
+].join(" ");
+---
+
+<Section id={trimmedId || undefined} tone={tone} spacing={spacing} class={classes}>
+  <div class="feature-grid-section__layout">
+    <header class="feature-grid-section__header">
+      <Heading level={2} size="lg" eyebrow={hasEyebrow ? eyebrow?.trim() : undefined}>
+        {trimmedTitle}
+      </Heading>
+
+      {hasDescription && <p class="feature-grid-section__description">{description?.trim()}</p>}
+    </header>
+
+    <ul class="feature-grid-section__list">
+      {
+        normalizedItems.map((item) => (
+          <li class="feature-grid-section__item">
+            <Card class="feature-grid-section__card">
+              <article class="feature-card">
+                <div class="feature-card__body">
+                  <h3>{item.title}</h3>
+                  {item.description && <p>{item.description}</p>}
+                </div>
+
+                {
+                  item.href && (
+                    <a class="feature-card__link" href={item.href}>
+                      {item.linkLabel}
+                    </a>
+                  )
+                }
+              </article>
+            </Card>
+          </li>
+        ))
+      }
+    </ul>
+
+    {
+      normalizedAction && (
+        <div class="feature-grid-section__action">
+          <ButtonLink href={normalizedAction.href} variant={normalizedAction.variant}>
+            {normalizedAction.label}
+          </ButtonLink>
+        </div>
+      )
+    }
+  </div>
+</Section>
+
+<style>
+  :global(.feature-grid-section) {
+    --feature-grid-description-color: var(--color-text-muted);
+    --feature-grid-eyebrow-color: var(--color-primary);
+    --feature-grid-link-color: var(--color-primary);
+  }
+
+  :global(.feature-grid-section--tone-accent),
+  :global(.feature-grid-section--tone-dark) {
+    --feature-grid-description-color: var(--color-primary-contrast);
+    --feature-grid-eyebrow-color: var(--color-primary-contrast);
+  }
+
+  .feature-grid-section__layout {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .feature-grid-section__header {
+    display: grid;
+    gap: var(--space-5);
+    max-width: var(--container-md);
+  }
+
+  .feature-grid-section__description {
+    max-width: var(--content-measure);
+    margin: 0;
+    color: var(--feature-grid-description-color);
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-relaxed);
+  }
+
+  :global(.feature-grid-section.feature-grid-section) :global(.heading-eyebrow) {
+    color: var(--feature-grid-eyebrow-color);
+  }
+
+  .feature-grid-section__list {
+    display: grid;
+    gap: var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .feature-grid-section__item {
+    min-width: 0;
+  }
+
+  :global(.feature-grid-section__card) {
+    height: 100%;
+  }
+
+  .feature-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    height: 100%;
+  }
+
+  .feature-card__body {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .feature-card h3 {
+    margin: 0;
+    color: var(--color-heading);
+    font-size: var(--font-size-xl);
+    line-height: var(--line-height-tight);
+  }
+
+  .feature-card p {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+
+  .feature-card__link {
+    align-self: flex-start;
+    margin-block-start: auto;
+    color: var(--feature-grid-link-color);
+    font-weight: var(--font-weight-semibold);
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.18em;
+  }
+
+  .feature-card__link:hover {
+    color: var(--color-primary-hover);
+  }
+
+  .feature-grid-section__action {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 44rem) {
+    .feature-grid-section__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    :global(.feature-grid-section--columns-3) .feature-grid-section__list,
+    :global(.feature-grid-section--columns-4) .feature-grid-section__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 72rem) {
+    :global(.feature-grid-section--columns-4) .feature-grid-section__list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

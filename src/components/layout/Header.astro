@@ -4,6 +4,20 @@ import ButtonLink from "../ui/ButtonLink.astro";
 import Container from "../ui/Container.astro";
 
 const brandName = siteConfig.site.shortName ?? siteConfig.site.name;
+const normalizePhoneHref = (phone: string) => {
+  const withoutDecorativeCharacters = phone.trim().replace(/[\s()\/-]/g, "");
+  const hasLeadingPlus = withoutDecorativeCharacters.startsWith("+");
+  const digits = withoutDecorativeCharacters.replace(/[^\d]/g, "");
+
+  return `tel:${hasLeadingPlus ? "+" : ""}${digits}`;
+};
+const getComparablePath = (href: string) => {
+  const path = href.split("#")[0] || "/";
+  return path.length > 1 ? path.replace(/\/$/, "") : path;
+};
+const currentPath = Astro.url.pathname.length > 1 ? Astro.url.pathname.replace(/\/$/, "") : Astro.url.pathname;
+const phoneHref = normalizePhoneHref(siteConfig.contact.phone);
+const phoneText = siteConfig.contact.phoneDisplay ?? siteConfig.contact.phone;
 ---
 
 <header class="site-header">
@@ -14,18 +28,26 @@ const brandName = siteConfig.site.shortName ?? siteConfig.site.name;
       <nav class="site-header__nav" aria-label="Hauptnavigation">
         <ul class="site-header__nav-list">
           {
-            siteConfig.navigation.map((item) => (
-              <li>
-                <a class="site-header__nav-link" href={item.href}>
-                  {item.label}
-                </a>
-              </li>
-            ))
+            siteConfig.navigation.map((item) => {
+              const isCurrent = getComparablePath(item.href) === currentPath;
+
+              return (
+                <li>
+                  <a class="site-header__nav-link" href={item.href} aria-current={isCurrent ? "page" : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })
           }
         </ul>
       </nav>
 
-      <div class="site-header__cta">
+      <div class="site-header__actions">
+        <a class="site-header__phone" href={phoneHref}>
+          <span>24h-Notdienst</span>
+          <strong>{phoneText}</strong>
+        </a>
         <ButtonLink href={siteConfig.defaultCta.href} size="sm">
           {siteConfig.defaultCta.label}
         </ButtonLink>
@@ -94,15 +116,41 @@ const brandName = siteConfig.site.shortName ?? siteConfig.site.name;
       text-decoration-color var(--duration-fast) var(--easing-standard);
   }
 
-  .site-header__nav-link:hover {
+  .site-header__nav-link:hover,
+  .site-header__nav-link[aria-current="page"] {
     color: var(--color-primary);
     text-decoration: underline;
     text-decoration-thickness: 0.08em;
     text-underline-offset: 0.2em;
   }
 
-  .site-header__cta {
-    flex: 0 1 auto;
+  .site-header__actions {
+    display: flex;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .site-header__phone {
+    display: inline-grid;
+    gap: var(--space-1);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    line-height: var(--line-height-tight);
+    text-decoration: none;
+  }
+
+  .site-header__phone strong {
+    color: var(--color-heading);
+    font-size: var(--font-size-sm);
+  }
+
+  .site-header__phone:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.2em;
   }
 
   @media (min-width: 48rem) {
@@ -118,7 +166,9 @@ const brandName = siteConfig.site.shortName ?? siteConfig.site.name;
       justify-content: center;
     }
 
-    .site-header__cta {
+    .site-header__actions {
+      flex: 0 1 auto;
+      justify-content: end;
       margin-inline-start: auto;
     }
   }

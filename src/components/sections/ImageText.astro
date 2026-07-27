@@ -1,0 +1,200 @@
+---
+import type { ButtonVariant } from "../../types/component-variants";
+import ButtonLink from "../ui/ButtonLink.astro";
+import Heading from "../ui/Heading.astro";
+import Section from "../ui/Section.astro";
+
+type ImagePosition = "left" | "right";
+type SectionTone = "default" | "muted" | "accent" | "dark";
+type SectionSpacing = "compact" | "default" | "large";
+
+interface ImageTextImage {
+  src: string;
+  alt: string;
+}
+
+interface ImageTextAction {
+  label: string;
+  href: string;
+  variant?: ButtonVariant;
+}
+
+interface NormalizedImageTextAction {
+  label: string;
+  href: string;
+  variant: ButtonVariant;
+}
+
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title: string;
+  text: string;
+  image: ImageTextImage;
+  imagePosition?: ImagePosition;
+  tone?: SectionTone;
+  spacing?: SectionSpacing;
+  action?: ImageTextAction;
+}
+
+const {
+  id,
+  eyebrow,
+  title,
+  text,
+  image,
+  imagePosition = "right",
+  tone = "default",
+  spacing = "default",
+  action,
+} = Astro.props;
+
+const trimmedId = id?.trim();
+const trimmedTitle = title.trim();
+const trimmedText = text.trim();
+const imageSrc = image?.src.trim();
+const imageAlt = image?.alt.trim();
+
+if (!trimmedTitle) {
+  throw new Error("ImageText requires a non-empty title.");
+}
+
+if (!trimmedText) {
+  throw new Error("ImageText requires non-empty text.");
+}
+
+if (!imageSrc) {
+  throw new Error("ImageText requires a non-empty image src.");
+}
+
+if (!imageAlt) {
+  throw new Error("ImageText requires a non-empty image alt text.");
+}
+
+const normalizeAction = (sectionAction: ImageTextAction | undefined): NormalizedImageTextAction | undefined => {
+  if (!sectionAction) {
+    return undefined;
+  }
+
+  const label = sectionAction.label.trim();
+  const href = sectionAction.href.trim();
+
+  if (!label || !href) {
+    throw new Error("ImageText action requires a non-empty label and href.");
+  }
+
+  return {
+    label,
+    href,
+    variant: sectionAction.variant ?? (tone === "accent" || tone === "dark" ? "secondary" : "primary"),
+  };
+};
+
+const normalizedAction = normalizeAction(action);
+const hasEyebrow = Boolean(eyebrow?.trim());
+const classes = [
+  "image-text-section",
+  `image-text-section--image-${imagePosition}`,
+  `image-text-section--tone-${tone}`,
+].join(" ");
+---
+
+<Section id={trimmedId || undefined} tone={tone} spacing={spacing} class={classes}>
+  <div class="image-text-section__layout">
+    <div class="image-text-section__content">
+      <Heading level={2} size="lg" eyebrow={hasEyebrow ? eyebrow?.trim() : undefined}>
+        {trimmedTitle}
+      </Heading>
+
+      <p class="image-text-section__text">{trimmedText}</p>
+
+      {
+        normalizedAction && (
+          <div class="image-text-section__action">
+            <ButtonLink href={normalizedAction.href} variant={normalizedAction.variant}>
+              {normalizedAction.label}
+            </ButtonLink>
+          </div>
+        )
+      }
+    </div>
+
+    <figure class="image-text-section__media">
+      <img src={imageSrc} alt={imageAlt} loading="lazy" decoding="async" />
+    </figure>
+  </div>
+</Section>
+
+<style>
+  :global(.image-text-section) {
+    --image-text-copy-color: var(--color-text-muted);
+    --image-text-eyebrow-color: var(--color-primary);
+  }
+
+  :global(.image-text-section--tone-accent),
+  :global(.image-text-section--tone-dark) {
+    --image-text-copy-color: var(--color-primary-contrast);
+    --image-text-eyebrow-color: var(--color-primary-contrast);
+  }
+
+  .image-text-section__layout {
+    display: grid;
+    gap: clamp(var(--space-8), 6vw, var(--space-16));
+    align-items: center;
+  }
+
+  .image-text-section__content {
+    display: grid;
+    gap: var(--space-6);
+    max-width: var(--container-md);
+  }
+
+  .image-text-section__text {
+    max-width: var(--content-measure);
+    margin: 0;
+    color: var(--image-text-copy-color);
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-relaxed);
+  }
+
+  :global(.image-text-section.image-text-section) :global(.heading-eyebrow) {
+    color: var(--image-text-eyebrow-color);
+  }
+
+  .image-text-section__action {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .image-text-section__media {
+    order: -1;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-muted);
+    box-shadow: var(--shadow-md);
+  }
+
+  .image-text-section__media img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (min-width: 56rem) {
+    .image-text-section__layout {
+      grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.9fr);
+    }
+
+    .image-text-section__media {
+      order: initial;
+    }
+
+    :global(.image-text-section--image-left) .image-text-section__media {
+      order: -1;
+    }
+  }
+</style>
