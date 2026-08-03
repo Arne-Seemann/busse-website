@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Platzhalter Naturschutz und Baubegleitung</title>
+  <desc id="desc">Abstrakter lokaler Platzhalter für Baumschutz und ökologische Begleitung.</desc>
+  <rect width="1200" height="900" fill="#e7eadf"/>
+  <rect x="90" y="90" width="1020" height="720" rx="32" fill="#fffdf7" stroke="#d2cbbb" stroke-width="4"/>
+  <path d="M600 235c-112 72-176 160-176 268 0 110 78 190 176 190s176-80 176-190c0-108-64-196-176-268Z" fill="#5f735d"/>
+  <path d="M600 345v300M510 470l90 70 92-96" stroke="#163f2a" stroke-width="24" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M365 345h130M705 345h130M350 640h500" stroke="#9b6408" stroke-width="18" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,538 @@
+---
+import { siteConfig } from "../config/site";
+import {
+  applicationInterestOptions,
+  applicationWorkModelOptions,
+  careerHeroImage,
+  careerTeamImage,
+  careerWorkImage,
+  primaryCareerOpening,
+} from "../content/careers";
+import Layout from "../layouts/Layout.astro";
+import ApplicationForm from "../components/forms/ApplicationForm.astro";
+import FeatureGrid from "../components/sections/FeatureGrid.astro";
+import Hero from "../components/sections/Hero.astro";
+import ImageText from "../components/sections/ImageText.astro";
+import Card from "../components/ui/Card.astro";
+import Heading from "../components/ui/Heading.astro";
+import Section from "../components/ui/Section.astro";
+
+const opening = primaryCareerOpening;
+const contactEmail = siteConfig.contact.email;
+
+const workItems = [
+  {
+    title: "Praktisch drauÃŸen arbeiten",
+    description:
+      "Die dokumentierten Aufgaben reichen von Baum- und GehÃ¶lzpflege bis zu FÃ¤llarbeiten, AufrÃ¤umen, HÃ¤ckseln und begleitenden Arbeiten vor Ort.",
+  },
+  {
+    title: "Fachwissen und Technik verbinden",
+    description:
+      "Maschinen, Werkzeuge und Arbeitsverfahren werden nach Qualifikation, Aufgabe und Situation eingesetzt. GefÃ¤hrliche TÃ¤tigkeiten werden nicht romantisiert.",
+  },
+  {
+    title: "Verantwortung im Team Ã¼bernehmen",
+    description:
+      "Baumpflege braucht Vorbereitung, Abstimmung und einen sorgsamen Umgang mit Baum, GrundstÃ¼ck, Umfeld und AusrÃ¼stung.",
+  },
+];
+
+const dailyWorkItems = [
+  {
+    title: "Baum- und GehÃ¶lzpflege",
+    description: "Kronenpflege, Totholzentfernung, Lichtraumprofilschnitte und Jungbaumpflege sind dokumentierte Aufgabenfelder.",
+  },
+  {
+    title: "FÃ¤llarbeiten und Abtragungen",
+    description: "BaumfÃ¤llungen, Abtragungen und Arbeiten mit der MotorsÃ¤ge sind Teil des dokumentierten Aufgabenprofils.",
+  },
+  {
+    title: "Maschinen und Material",
+    description: "Hubsteiger, HÃ¤ckselarbeiten, Hackschnitzel und GerÃ¤te gehÃ¶ren je nach Aufgabe zum Arbeitsumfeld.",
+  },
+  {
+    title: "Schutz und Vorbereitung",
+    description: "Neuanpflanzungen, SchutzmaÃŸnahmen und sorgfÃ¤ltiges Arbeiten am Einsatzort sind ebenfalls dokumentiert.",
+  },
+];
+
+const requirements = [
+  "Interesse an praktischer Arbeit im Freien",
+  "ZuverlÃ¤ssigkeit und Verantwortungsbewusstsein",
+  "TeamfÃ¤higkeit und sorgsamer Umgang mit Werkzeugen und Maschinen",
+  "Bereitschaft, kÃ¶rperliche Arbeit und fachliche Weiterentwicklung zusammenzubringen",
+];
+
+const applicationSteps = [
+  {
+    title: "Kurz vorstellen",
+    text: "Schreib kurz, wer du bist, welche Erfahrung du mitbringst und in welchem Bereich du arbeiten mÃ¶chtest.",
+  },
+  {
+    title: "PersÃ¶nlich kennenlernen",
+    text: "Im persÃ¶nlichen Kontakt kann geklÃ¤rt werden, welche Aufgaben, Qualifikationen und Erwartungen zusammenpassen.",
+  },
+  {
+    title: "Gemeinsam klÃ¤ren, ob es passt",
+    text: "Ob aktuell eine passende Stelle frei ist, wird erst im Austausch und nach BestÃ¤tigung des Stellenstatus eingeordnet.",
+  },
+];
+---
+
+<Layout
+  cmsPageSource="src/pages/karriere.astro"
+  title="Karriere"
+  description="Karriere bei Baumpflege Busse: Arbeit drauÃŸen, Baumpflege, Landschaftspflege, dokumentiertes Stellenprofil und Einstieg nach persÃ¶nlicher Abstimmung."
+>
+  <main class="career-page">
+    <Hero
+      eyebrow="Karriere"
+      title="Gemeinsam drauÃŸen etwas bewegen"
+      description="Baumpflege Busse richtet sich an Menschen, die praktisch arbeiten, Verantwortung Ã¼bernehmen und im Bereich Baumpflege oder Landschaftspflege tÃ¤tig sein mÃ¶chten. Ob aktuell eine passende Stelle frei ist, klÃ¤ren wir im persÃ¶nlichen Kontakt."
+      primaryAction={{ label: "Direkt vorstellen", href: "#direkt-vorstellen" }}
+      secondaryAction={{ label: "Unternehmen kennenlernen", href: "/ueber-uns" }}
+      image={careerHeroImage}
+      layout="split"
+      tone="default"
+      spacing="default"
+      class="career-hero"
+    />
+
+    <Section spacing="default" tone="muted" class="career-intro-section">
+      <div class="career-intro">
+        <div class="career-intro__content">
+          <Heading eyebrow="Einordnung" level={2} size="lg">Karriereinhalte mit prÃ¼fpflichtigem Stellenstatus</Heading>
+          <p>
+            Die bisherige Website beschreibt Baumpflege Busse als wachsenden Fachbetrieb im Kreis Minden-LÃ¼bbecke und nennt Bewerbungen per E-Mail. Konkrete StellenverfÃ¼gbarkeit, Ansprechpartner und Bewerbungsadresse mÃ¼ssen vor VerÃ¶ffentlichung bestÃ¤tigt werden.
+          </p>
+        </div>
+        <Card class="career-intro__note" variant="outlined" padding="sm">
+          <p class="career-intro__note-label">Hinweis</p>
+          <p>Ob aktuell eine passende Stelle frei ist, klÃ¤ren wir im persÃ¶nlichen Kontakt.</p>
+        </Card>
+      </div>
+    </Section>
+
+    <ImageText
+      eyebrow="Arbeiten im Betrieb"
+      title="Baumpflege ist praktische Arbeit mit Verantwortung"
+      text="Die Arbeit bei Baumpflege Busse verbindet kÃ¶rperliche Arbeit im Freien, fachliches Wissen, Werkzeuge, Maschinen und Abstimmung im Team. Einsatzorte und Aufgaben kÃ¶nnen wechseln; entscheidend bleibt eine sorgfÃ¤ltige und fachgerechte Arbeitsweise."
+      image={careerTeamImage}
+      imagePosition="left"
+      tone="default"
+      spacing="default"
+      action={{ label: "Mehr Ã¼ber den Betrieb", href: "/ueber-uns" }}
+    />
+
+    <FeatureGrid
+      eyebrow="Arbeitsweise"
+      title="Was die Arbeit im Betrieb prÃ¤gt"
+      description="Die folgenden Punkte leiten sich aus den dokumentierten Karriere-, Leistungs- und Unternehmensinhalten ab."
+      items={workItems}
+      columns={3}
+      tone="muted"
+      spacing="default"
+    />
+
+    <Section spacing="default" tone="default" class="career-opening-section">
+      <div class="career-section-header">
+        <Heading eyebrow="Gesuchtes Profil" level={2} size="lg">Dokumentiertes Stellenprofil</Heading>
+        <p>
+          Die alte Karriereseite nennt das folgende Profil. Es wird hier als prÃ¼fpflichtiger Karriereinhalt fÃ¼r die weitere Abstimmung dargestellt, ohne eine aktuelle StellenverfÃ¼gbarkeit zu behaupten.
+        </p>
+      </div>
+
+      <article class="career-opening">
+        <Card class="career-opening__summary" variant="default" padding="lg">
+          <p class="career-opening__status">Status vor VerÃ¶ffentlichung bestÃ¤tigen</p>
+          <h3>{opening.title}</h3>
+          <p>{opening.summary}</p>
+          <p class="career-opening__employment">{opening.employmentType}</p>
+          <div class="career-opening__verification">
+            <h4>Vor VerÃ¶ffentlichung zu bestÃ¤tigen</h4>
+            <ul>
+              {opening.verificationRequired.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+        </Card>
+
+        <Card class="career-opening__details" variant="outlined" padding="lg">
+          <div class="career-opening__group">
+            <h4>Dokumentierte Aufgaben</h4>
+            <ul>
+              {opening.tasks.map((task) => <li>{task}</li>)}
+            </ul>
+          </div>
+          <div class="career-opening__group">
+            <h4>Qualifikationen und Voraussetzungen</h4>
+            <ul>
+              {opening.profile.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+        </Card>
+      </article>
+    </Section>
+
+    <Section spacing="default" tone="muted" class="career-entry-section">
+      <div class="career-entry">
+        <div class="career-entry__content">
+          <Heading eyebrow="Ausbildung und Einstieg" level={2} size="lg">Beruflicher Hintergrund und Weiterbildung</Heading>
+          <p>
+            Die dokumentierte Profilbeschreibung nennt eine Ausbildung im Garten- und Landschaftsbau, in der Forstwirtschaft oder in der Landwirtschaft als fachliche Grundlage. ETW, ETT, FAW, SKT-A/B, AS-Baum I/II, Hubsteiger-Erfahrung, FÃ¼hrerschein C/C1 und FLL-Kenntnisse werden als Profilpunkte genannt.
+          </p>
+          <p>
+            Die bisherige Karriereseite spricht auÃŸerdem von interner und externer Weiterbildung. Konkrete AusbildungsplÃ¤tze, Termine oder Zusagen werden hier nicht behauptet.
+          </p>
+        </div>
+        <figure class="career-entry__media">
+          <img src={careerWorkImage.src} alt={careerWorkImage.alt} loading="lazy" decoding="async" />
+        </figure>
+      </div>
+    </Section>
+
+    <Section spacing="default" tone="default" class="career-requirements-section">
+      <div class="career-requirements">
+        <div>
+          <Heading eyebrow="Anforderungen" level={2} size="lg">Was neben Qualifikation zÃ¤hlt</Heading>
+          <p>
+            Anforderungen werden bewusst nicht als starre Wunschliste formuliert. Wichtig ist, dass fachliche Eignung, Arbeitsweise und Aufgabenbereich zusammenpassen.
+          </p>
+        </div>
+        <ul class="career-requirements__list">
+          {requirements.map((requirement) => <li>{requirement}</li>)}
+        </ul>
+      </div>
+    </Section>
+
+    <Section spacing="default" tone="muted" class="career-fields-section">
+      <div class="career-fields">
+        <header class="career-section-header">
+          <Heading eyebrow="Arbeitsalltag" level={2} size="lg">Typische TÃ¤tigkeitsfelder</Heading>
+          <p>
+            Der Arbeitsalltag ist nicht als feste Routine beschrieben. Die folgenden Felder sind aus den dokumentierten Aufgaben, Leistungen und dem Maschinenpark ableitbar.
+          </p>
+        </header>
+        <ul class="career-fields__list">
+          {dailyWorkItems.map((item) => (
+            <li>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Section>
+
+    <Section spacing="default" tone="default" class="career-process-section">
+      <div class="career-process">
+        <header class="career-section-header">
+          <Heading eyebrow="Bewerbungsweg" level={2} size="lg">Kurz vorstellen statt Bewerbungsportal</Heading>
+          <p>
+            Ein eigenes Bewerbungsportal wird nicht vorgetÃ¤uscht. Der Weg bleibt bewusst einfach und transparent, solange Stellenstatus, Bewerbungsadresse und technische Ãœbermittlung noch zu bestÃ¤tigen sind.
+          </p>
+        </header>
+        <ol class="career-process__list">
+          {applicationSteps.map((step, index) => (
+            <li>
+              <span>{index + 1}</span>
+              <div>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </Section>
+
+    <Section id="direkt-vorstellen" spacing="default" tone="muted" class="career-application-section">
+      <div class="career-application">
+        <div class="career-application__intro">
+          <Heading eyebrow="Direktbewerbung" level={2} size="lg">Jetzt unverbindlich vorstellen</Heading>
+          <p>
+            Das Formular ist als produktionsnahe OberflÃ¤che vorbereitet. Es behauptet keine offene Stelle und verarbeitet ohne Backend-Anbindung keine Bewerbungsdaten.
+          </p>
+        </div>
+        <Card class="career-application__form-card" variant="default" padding="lg">
+          {contactEmail ? (
+            <ApplicationForm
+              interestOptions={applicationInterestOptions}
+              workModelOptions={applicationWorkModelOptions}
+              email={contactEmail}
+            />
+          ) : (
+            <p>Eine Bewerbungs-E-Mail-Adresse ist noch nicht konfiguriert. Nutzen Sie bis dahin die Kontaktseite.</p>
+          )}
+        </Card>
+      </div>
+    </Section>
+  </main>
+</Layout>
+
+<style>
+  :global(.career-hero .hero-section__layout) {
+    gap: clamp(var(--space-5), 3vw, var(--space-8));
+  }
+
+  :global(.career-hero .hero-section__content) {
+    gap: clamp(var(--space-3), 1.6vw, var(--space-4));
+  }
+
+  :global(.career-hero .hero-section__actions) {
+    gap: var(--space-2) var(--space-3);
+    margin-block-start: var(--space-1);
+  }
+
+  :global(.career-page .image-text-section),
+  :global(.career-page .feature-grid-section),
+  :global(.career-intro-section),
+  :global(.career-opening-section),
+  :global(.career-entry-section),
+  :global(.career-requirements-section),
+  :global(.career-fields-section),
+  :global(.career-process-section),
+  :global(.career-application-section) {
+    padding-block: clamp(var(--space-8), 5vw, var(--space-12));
+  }
+
+  :global(.career-page .feature-grid-section__layout),
+  :global(.career-page .feature-card),
+  :global(.career-page .feature-card__body) {
+    gap: var(--space-3);
+  }
+
+  :global(.career-page .feature-grid-section__header),
+  :global(.career-page .image-text-section__content) {
+    gap: var(--space-3);
+  }
+
+  :global(.career-page .feature-grid-section__list) {
+    gap: var(--space-4);
+  }
+
+  :global(.career-page .feature-card) {
+    min-height: 11rem;
+  }
+
+  :global(.career-page .image-text-section__layout) {
+    gap: clamp(var(--space-5), 4vw, var(--space-10));
+  }
+
+  .career-intro,
+  .career-entry,
+  .career-requirements {
+    display: grid;
+    gap: clamp(var(--space-5), 4vw, var(--space-8));
+    align-items: center;
+  }
+
+  .career-section-header,
+  .career-intro__content,
+  .career-entry__content,
+  .career-requirements > div,
+  .career-fields,
+  .career-process,
+  .career-application__intro {
+    display: grid;
+    gap: var(--space-4);
+    max-width: var(--container-md);
+  }
+
+  .career-section-header p,
+  .career-intro__content p,
+  .career-intro__note p,
+  .career-entry__content p,
+  .career-requirements p,
+  .career-requirements__list,
+  .career-fields p,
+  .career-process p,
+  .career-application__intro p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-base);
+    line-height: 1.58;
+  }
+
+  .career-intro__note.career-intro__note {
+    align-self: center;
+    padding: clamp(var(--space-5), 3vw, var(--space-6));
+    box-shadow: var(--shadow-sm);
+  }
+
+  .career-intro__note-label,
+  .career-opening__status,
+  .career-opening__employment {
+    margin: 0;
+    color: var(--color-primary) !important;
+    font-size: var(--font-size-sm) !important;
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .career-intro__note-label {
+    margin-block-end: var(--space-2) !important;
+  }
+
+  .career-opening,
+  .career-application {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .career-opening__summary,
+  .career-opening__details {
+    height: 100%;
+  }
+
+  .career-opening__summary,
+  .career-opening__details,
+  .career-opening__group,
+  .career-opening__verification {
+    display: grid;
+    gap: var(--space-4);
+    min-width: 0;
+  }
+
+  .career-opening h3,
+  .career-opening h4,
+  .career-opening p {
+    margin: 0;
+  }
+
+  .career-opening h3 {
+    color: var(--color-heading);
+    font-size: var(--font-size-2xl);
+    line-height: var(--line-height-tight);
+    overflow-wrap: anywhere;
+  }
+
+  .career-opening h4,
+  .career-fields h3,
+  .career-process h3 {
+    color: var(--color-heading);
+    font-size: var(--font-size-lg);
+    line-height: 1.24;
+    margin: 0;
+  }
+
+  .career-opening__summary p:not(.career-opening__status):not(.career-opening__employment),
+  .career-opening li,
+  .career-fields li p,
+  .career-process li p {
+    color: var(--color-text-muted);
+  }
+
+  .career-opening ul,
+  .career-requirements__list {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding-inline-start: var(--space-5);
+    line-height: 1.58;
+  }
+
+  .career-opening li::marker,
+  .career-requirements__list li::marker {
+    color: var(--color-primary);
+  }
+
+  .career-entry__media {
+    margin: 0;
+    overflow: hidden;
+    aspect-ratio: 16 / 11;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: 0 8px 24px rgb(16 38 27 / 0.08);
+  }
+
+  .career-entry__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .career-fields__list,
+  .career-process__list {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .career-fields__list li,
+  .career-process__list li {
+    min-width: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+
+  .career-fields__list li {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-5);
+  }
+
+  .career-process__list li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-4);
+    padding: var(--space-5);
+  }
+
+  .career-process__list span {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    color: var(--color-primary);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .career-process__list div {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .career-application__form-card.career-application__form-card {
+    padding: clamp(var(--space-5), 4vw, var(--space-8));
+  }
+
+  @media (min-width: 44rem) {
+    .career-fields__list,
+    .career-process__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .career-intro,
+    .career-entry,
+    .career-requirements {
+      grid-template-columns: minmax(0, 1.08fr) minmax(17rem, 0.92fr);
+    }
+  }
+
+  @media (min-width: 58rem) {
+    .career-opening {
+      grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+      align-items: stretch;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .career-process__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    :global(.career-hero.hero-section--has-image .hero-section__layout) {
+      grid-template-columns: minmax(0, 0.78fr) minmax(25rem, 1.22fr);
+    }
+  }
+</style>

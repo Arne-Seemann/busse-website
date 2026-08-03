@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Platzhalter Motorsägen-Lehrgänge</title>
+  <desc id="desc">Abstrakter lokaler Platzhalter für Schulung und Arbeitssicherheit.</desc>
+  <rect width="1200" height="900" fill="#e7eadf"/>
+  <rect x="90" y="90" width="1020" height="720" rx="32" fill="#fffdf7" stroke="#d2cbbb" stroke-width="4"/>
+  <rect x="310" y="300" width="420" height="260" rx="20" fill="#5f735d"/>
+  <path d="M730 370h170c42 0 72 30 72 70s-30 70-72 70H730Z" fill="#cfd8c8" stroke="#163f2a" stroke-width="18"/>
+  <path d="M380 640h440M420 380h220M420 455h170" stroke="#163f2a" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="360" cy="305" r="45" fill="#9b6408"/>
+</svg>

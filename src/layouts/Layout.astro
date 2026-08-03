@@ -4,34 +4,143 @@ import Footer from "../components/layout/Footer.astro";
 import Header from "../components/layout/Header.astro";
 import "../styles/global.css";
 
+type RobotsDirective = "index, follow" | "noindex, follow" | "noindex, nofollow";
+
 interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  robots?: RobotsDirective;
+  canonicalPath?: string;
+  ogImage?: string;
+  cmsPageSource?: string;
 }
 
-const { title, description = siteConfig.site.description, noindex = false } = Astro.props;
-const documentTitle =
-  title === undefined || title === siteConfig.site.name
-    ? siteConfig.site.name
-    : `${title} | ${siteConfig.site.name}`;
+const {
+  title,
+  description = siteConfig.seo.defaultDescription,
+  noindex = false,
+  robots,
+  canonicalPath,
+  ogImage = siteConfig.seo.defaultOgImage,
+  cmsPageSource,
+} = Astro.props;
+
+const siteUrl = siteConfig.site.url;
+const titleTemplate = siteConfig.seo.titleTemplate;
+const defaultTitle = siteConfig.seo.defaultTitle;
+const pageTitle = title ?? defaultTitle;
+const documentTitle = pageTitle === siteConfig.site.name || pageTitle === defaultTitle
+  ? defaultTitle
+  : titleTemplate.replace("%s", pageTitle);
+const robotsContent = robots ?? (noindex ? "noindex, nofollow" : siteConfig.seo.robotsDefault);
+
+const normalizePath = (path: string) => {
+  const [withoutQuery] = path.split("?");
+  const [withoutHash] = withoutQuery.split("#");
+  return withoutHash || "/";
+};
+
+const toAbsoluteUrl = (pathOrUrl: string) => {
+  if (/^https?:\/\//.test(pathOrUrl)) {
+    return pathOrUrl;
+  }
+
+  return new URL(pathOrUrl, siteUrl).toString();
+};
+
+const canonicalUrl = toAbsoluteUrl(normalizePath(canonicalPath ?? Astro.url.pathname));
+const ogImageUrl = toAbsoluteUrl(ogImage);
+const htmlLang = siteConfig.site.locale.split("-")[0] ?? "de";
+const ogLocale = siteConfig.seo.ogLocale;
+const themeColor = siteConfig.seo.themeColor;
+const address = siteConfig.address;
+const structuredDataConfig = siteConfig.business?.profile?.structuredData;
+const structuredData = structuredDataConfig?.enabled
+  ? {
+      "@context": "https://schema.org",
+      "@type": structuredDataConfig.type,
+      name: siteConfig.site.name,
+      legalName: siteConfig.business?.legalName ?? siteConfig.site.name,
+      url: siteUrl,
+      logo: toAbsoluteUrl(structuredDataConfig.logoPath ?? "/favicon.svg"),
+      image: ogImageUrl,
+      telephone: siteConfig.contact.phone,
+      email: siteConfig.contact.email,
+      address: address
+        ? {
+            "@type": "PostalAddress",
+            streetAddress: address.street,
+            postalCode: address.postalCode,
+            addressLocality: address.city,
+            addressRegion: address.region,
+            addressCountry: address.country,
+          }
+        : undefined,
+      areaServed: structuredDataConfig.areaServed,
+      description,
+    }
+  : undefined;
+
+const structuredDataJson = structuredData
+  ? JSON.stringify(structuredData, (_, value) => (value === undefined ? undefined : value))
+  : undefined;
+const motionEnabled = siteConfig.features?.motion ?? true;
 ---
 
 <!doctype html>
-<html lang={siteConfig.site.locale}>
+<html lang={htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="robots" content={robotsContent} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content={themeColor} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteConfig.site.name} />
+    <meta property="og:title" content={documentTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={documentTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
     <meta name="generator" content={Astro.generator} />
+    {
+      motionEnabled && (
+        <script is:inline>
+          {`(() => {
+        try {
+          if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            document.documentElement.classList.add("motion-enabled");
+          }
+        } catch {
+          document.documentElement.classList.add("motion-enabled");
+        }
+      })();`}
+        </script>
+      )
+    }
+    {structuredDataJson && <script type="application/ld+json" is:inline set:html={structuredDataJson} />}
     <title>{documentTitle}</title>
   </head>
-  <body>
+  <body data-cms-page-source={cmsPageSource}>
     <Header />
     <slot />
     <Footer />
+    {
+      motionEnabled && (
+        <script>
+          import "../scripts/motion.ts";
+        </script>
+      )
+    }
   </body>
 </html>

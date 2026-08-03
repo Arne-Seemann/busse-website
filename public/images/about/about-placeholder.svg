@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" role="img" aria-labelledby="title desc">
-  <title id="title">Platzhalter fuer ein spaeteres Foto von Tristan Busse oder dem Betrieb</title>
-  <desc id="desc">Ruhiger lokaler Bildplatzhalter fuer den Unternehmensabschnitt.</desc>
+  <title id="title">Platzhalter für ein späteres Foto von Tristan Busse oder dem Betrieb</title>
+  <desc id="desc">Ruhiger lokaler Bildplatzhalter für den Unternehmensabschnitt.</desc>
   <rect width="960" height="720" fill="#e7eadf"/>
   <rect x="58" y="58" width="844" height="604" rx="24" fill="#fffdf7" stroke="#d2cbbb" stroke-width="2"/>
   <circle cx="690" cy="270" r="112" fill="#d8dece"/>
@@ -9,5 +9,5 @@
   <path d="M250 400 C326 362 414 404 430 492 C350 532 274 494 250 400 Z" fill="#5f735d"/>
   <path d="M540 520 C608 460 682 472 746 408 C800 354 852 344 902 366 L902 662 L540 662 Z" fill="#d8dece"/>
   <text x="96" y="126" fill="#10261b" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="26" font-weight="700">Bildplatzhalter</text>
-  <text x="96" y="168" fill="#5c665e" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18">Unternehmensfoto spaeter ersetzen</text>
+  <text x="96" y="168" fill="#5c665e" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18">Unternehmensfoto später ersetzen</text>
 </svg>

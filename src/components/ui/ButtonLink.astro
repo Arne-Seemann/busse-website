@@ -1,4 +1,4 @@
-﻿---
+---
 import type { ButtonSize, ButtonVariant } from "../../types/component-variants";
 import "../../styles/components/button.css";
 
@@ -11,7 +11,9 @@ interface Props {
   target?: "_self" | "_blank" | "_parent" | "_top";
   rel?: string;
   ariaLabel?: string;
+  ariaCurrent?: "page";
   download?: boolean | string;
+  cmsField?: string;
 }
 
 const variantClasses = {
@@ -47,7 +49,9 @@ const {
   target,
   rel,
   ariaLabel,
+  ariaCurrent,
   download,
+  cmsField,
 } = Astro.props;
 
 const classes = [
@@ -68,7 +72,9 @@ const safeRel = getSafeRel(target, rel);
   target={target}
   rel={safeRel}
   aria-label={ariaLabel}
+  aria-current={ariaCurrent}
   download={download}
+  data-cms-field={cmsField}
 >
   <slot />
 </a>

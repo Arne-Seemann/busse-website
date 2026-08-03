@@ -1,4 +1,4 @@
-﻿---
+---
 type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
 type HeadingSize = "sm" | "md" | "lg" | "xl";
 
@@ -8,6 +8,8 @@ interface Props {
   eyebrow?: string;
   class?: string;
   eyebrowClass?: string;
+  cmsField?: string;
+  cmsEyebrowField?: string;
 }
 
 const sizeClasses = {
@@ -17,15 +19,15 @@ const sizeClasses = {
   xl: "heading--xl",
 } satisfies Record<HeadingSize, string>;
 
-const { level = 2, size = "lg", eyebrow, class: className, eyebrowClass } = Astro.props;
+const { level = 2, size = "lg", eyebrow, class: className, eyebrowClass, cmsField, cmsEyebrowField } = Astro.props;
 const Tag = `h${level}` as const;
 const classes = ["heading", sizeClasses[size], className].filter(Boolean).join(" ");
 const eyebrowClasses = ["heading-eyebrow", eyebrowClass].filter(Boolean).join(" ");
 const hasEyebrow = typeof eyebrow === "string" && eyebrow.trim().length > 0;
 ---
 
-{hasEyebrow && <p class={eyebrowClasses}>{eyebrow}</p>}
-<Tag class={classes}>
+{hasEyebrow && <p class={eyebrowClasses} data-cms-field={cmsEyebrowField}>{eyebrow}</p>}
+<Tag class={classes} data-cms-field={cmsField}>
   <slot />
 </Tag>
 

@@ -1,0 +1,269 @@
+---
+import type { MachineryCategoryGroup } from "../../content/machinery";
+import { getServiceBySlug } from "../../content/services";
+
+interface Props {
+  groups: readonly MachineryCategoryGroup[];
+}
+
+const { groups } = Astro.props;
+---
+
+<div class="machinery-grid">
+  {
+    groups.map((group) => (
+      <section class="machinery-grid__group" aria-labelledby={`machinery-${group.id}`}>
+        <div class="machinery-grid__group-header">
+          <h3 id={`machinery-${group.id}`}>{group.title}</h3>
+          <p>{group.description}</p>
+        </div>
+        <ul class="machinery-grid__items">
+          {group.items.map((item) => (
+            <li>
+              <article class:list={["machinery-card", item.featured && "machinery-card--featured"]}>
+                <figure class="machinery-card__media">
+                  <img src={item.image.src} alt={item.image.alt} loading="lazy" decoding="async" />
+                </figure>
+                <div class="machinery-card__body">
+                  <h4>{item.name}</h4>
+                  <p>{item.shortDescription}</p>
+
+                  <div class="machinery-card__details">
+                    <p>Stichpunkte</p>
+                    <ul>
+                      {item.highlights.map((highlight) => (
+                        <li>{highlight}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {item.technicalDetails && item.technicalDetails.length > 0 && (
+                    <div class="machinery-card__details">
+                      <p>Technische Angabe</p>
+                      <ul>
+                        {item.technicalDetails.map((detail) => (
+                          <li>{detail}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {item.relatedServiceSlugs && item.relatedServiceSlugs.length > 0 && (
+                    <nav class="machinery-card__services" aria-label={`Passende Leistungen zu ${item.name}`}>
+                      <p>Passende Leistungen</p>
+                      <ul>
+                        {item.relatedServiceSlugs.map((slug) => {
+                          const service = getServiceBySlug(slug);
+                          if (!service) {
+                            throw new Error(`Unknown machinery related service slug "${slug}".`);
+                          }
+
+                          return (
+                            <li>
+                              <a href={`/leistungen/${service.slug}`}>{service.shortTitle}</a>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </nav>
+                  )}
+                </div>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .machinery-grid {
+    display: grid;
+    gap: var(--space-12);
+  }
+
+  .machinery-grid__group {
+    display: grid;
+    gap: var(--space-5);
+    padding-block-start: var(--space-6);
+    border-block-start: 1px solid color-mix(in srgb, var(--color-border) 82%, transparent);
+  }
+
+  .machinery-grid__group:first-child {
+    padding-block-start: 0;
+    border-block-start: 0;
+  }
+
+  .machinery-grid__group-header {
+    display: grid;
+    gap: var(--space-3);
+    max-width: var(--container-md);
+  }
+
+  .machinery-grid__group-header h3,
+  .machinery-grid__group-header p {
+    margin: 0;
+  }
+
+  .machinery-grid__group-header h3 {
+    color: var(--color-heading);
+    font-size: var(--font-size-2xl);
+  }
+
+  .machinery-grid__group-header p {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-normal);
+  }
+
+  .machinery-grid__items {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .machinery-grid__items li {
+    min-width: 0;
+  }
+
+  .machinery-card {
+    display: grid;
+    grid-template-columns: minmax(5.5rem, 0.32fr) minmax(0, 0.68fr);
+    gap: var(--space-3);
+    min-width: 0;
+    padding: clamp(var(--space-4), 2vw, var(--space-5));
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: 0 1px 0 rgb(16 38 27 / 0.04);
+  }
+
+  .machinery-card--featured {
+    border-color: color-mix(in srgb, var(--color-primary) 28%, var(--color-border));
+  }
+
+  .machinery-card__media {
+    margin: 0;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-muted);
+  }
+
+  .machinery-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .machinery-card__body {
+    display: grid;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .machinery-card h4,
+  .machinery-card p {
+    margin: 0;
+  }
+
+  .machinery-card h4 {
+    color: var(--color-heading);
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-tight);
+    overflow-wrap: anywhere;
+  }
+
+  .machinery-card__body > p,
+  .machinery-card__details li {
+    color: var(--color-text-muted);
+  }
+
+  .machinery-card__details > p,
+  .machinery-card__services > p {
+    color: var(--color-primary);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .machinery-card__details,
+  .machinery-card__services {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .machinery-card__details ul,
+  .machinery-card__services ul {
+    display: grid;
+    gap: var(--space-1);
+    margin: 0;
+    padding-inline-start: var(--space-5);
+  }
+
+  .machinery-card__services ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-3);
+    padding-inline-start: 0;
+    list-style: none;
+  }
+
+  .machinery-card__services a {
+    color: var(--color-primary);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .machinery-card__services a:hover {
+    color: var(--color-primary-hover);
+  }
+
+  @media (max-width: 24rem) {
+    .machinery-card {
+      grid-template-columns: 1fr;
+    }
+
+    .machinery-card__media {
+      aspect-ratio: 16 / 9;
+    }
+  }
+
+  @media (min-width: 44rem) {
+    .machinery-card {
+      grid-template-columns: minmax(8rem, 0.28fr) minmax(0, 0.72fr);
+      align-items: start;
+    }
+
+    .machinery-card__media {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .machinery-grid__group {
+      grid-template-columns: minmax(14rem, 0.28fr) minmax(0, 0.72fr);
+      gap: var(--space-8);
+    }
+
+    .machinery-grid__group-header {
+      position: sticky;
+      top: calc(var(--header-height) + var(--space-6));
+      align-self: start;
+    }
+
+    .machinery-card__body {
+      grid-template-columns: minmax(0, 1fr) minmax(12rem, 0.78fr);
+      gap: var(--space-3) var(--space-5);
+      align-items: start;
+    }
+
+    .machinery-card__body > h4,
+    .machinery-card__body > p,
+    .machinery-card__services {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

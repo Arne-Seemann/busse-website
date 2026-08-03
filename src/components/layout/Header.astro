@@ -16,41 +16,89 @@ const getComparablePath = (href: string) => {
   return path.length > 1 ? path.replace(/\/$/, "") : path;
 };
 const currentPath = Astro.url.pathname.length > 1 ? Astro.url.pathname.replace(/\/$/, "") : Astro.url.pathname;
-const phoneHref = normalizePhoneHref(siteConfig.contact.phone);
+const isActiveNavigationItem = (href: string) => {
+  const itemPath = getComparablePath(href);
+
+  if (itemPath === "/") {
+    return currentPath === "/";
+  }
+
+  return currentPath === itemPath || currentPath.startsWith(`${itemPath}/`);
+};
+const headerConfig = siteConfig.header;
+const showNavigation = headerConfig?.showNavigation ?? true;
+const showDefaultCta = headerConfig?.showDefaultCta ?? true;
+const contactLink = headerConfig?.contactLink;
+const phoneHref = siteConfig.contact.phone ? normalizePhoneHref(siteConfig.contact.phone) : undefined;
 const phoneText = siteConfig.contact.phoneDisplay ?? siteConfig.contact.phone;
+const defaultCtaPath = getComparablePath(siteConfig.defaultCta.href);
+const isDefaultCtaCurrent = defaultCtaPath === currentPath;
+const showPhoneContactLink = contactLink?.enabled === true && contactLink.type === "phone" && phoneHref && phoneText;
+const showEmailContactLink = contactLink?.enabled === true && contactLink.type === "email" && siteConfig.contact.email;
 ---
 
 <header class="site-header">
   <Container>
     <div class="site-header__inner">
-      <a class="site-header__brand" href="/">{brandName}</a>
+      <a class="site-header__brand" href="/" aria-label={`${brandName} Startseite`}>{brandName}</a>
 
-      <nav class="site-header__nav" aria-label="Hauptnavigation">
-        <ul class="site-header__nav-list">
-          {
-            siteConfig.navigation.map((item) => {
-              const isCurrent = getComparablePath(item.href) === currentPath;
+      {
+        showNavigation && (
+          <nav class="site-header__nav" aria-label="Hauptnavigation">
+            <ul class="site-header__nav-list">
+              {
+                siteConfig.navigation.map((item) => {
+                  const itemPath = getComparablePath(item.href);
+                  const isCurrentPage = itemPath === currentPath;
+                  const isActiveArea = isActiveNavigationItem(item.href);
 
-              return (
-                <li>
-                  <a class="site-header__nav-link" href={item.href} aria-current={isCurrent ? "page" : undefined}>
-                    {item.label}
-                  </a>
-                </li>
-              );
-            })
-          }
-        </ul>
-      </nav>
+                  return (
+                    <li>
+                      <a
+                        class="site-header__nav-link"
+                        href={item.href}
+                        aria-current={isCurrentPage ? "page" : undefined}
+                        data-active-area={isActiveArea ? "true" : undefined}
+                      >
+                        {item.label}
+                      </a>
+                    </li>
+                  );
+                })
+              }
+            </ul>
+          </nav>
+        )
+      }
 
       <div class="site-header__actions">
-        <a class="site-header__phone" href={phoneHref}>
-          <span>24h-Notdienst</span>
-          <strong>{phoneText}</strong>
-        </a>
-        <ButtonLink href={siteConfig.defaultCta.href} size="sm">
-          {siteConfig.defaultCta.label}
-        </ButtonLink>
+        {
+          showPhoneContactLink && (
+            <a class="site-header__phone" href={phoneHref}>
+              {contactLink?.label && <span>{contactLink.label}</span>}
+              <strong>{phoneText}</strong>
+            </a>
+          )
+        }
+        {
+          showEmailContactLink && (
+            <a class="site-header__phone" href={`mailto:${siteConfig.contact.email}`}>
+              {contactLink?.label && <span>{contactLink.label}</span>}
+              <strong>{siteConfig.contact.email}</strong>
+            </a>
+          )
+        }
+        {
+          showDefaultCta && (
+            <ButtonLink
+              href={siteConfig.defaultCta.href}
+              size="sm"
+              ariaCurrent={isDefaultCtaCurrent ? "page" : undefined}
+            >
+              {siteConfig.defaultCta.label}
+            </ButtonLink>
+          )
+        }
       </div>
     </div>
   </Container>
@@ -68,7 +116,7 @@ const phoneText = siteConfig.contact.phoneDisplay ?? siteConfig.contact.phone;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-3) var(--space-5);
-    padding-block: var(--space-4);
+    padding-block: var(--space-3);
   }
 
   .site-header__brand {
@@ -96,7 +144,7 @@ const phoneText = siteConfig.contact.phoneDisplay ?? siteConfig.contact.phone;
   .site-header__nav-list {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2) var(--space-5);
+    gap: var(--space-2) var(--space-4);
     align-items: center;
     margin: 0;
     padding: 0;
@@ -104,6 +152,7 @@ const phoneText = siteConfig.contact.phoneDisplay ?? siteConfig.contact.phone;
   }
 
   .site-header__nav-link {
+    position: relative;
     display: inline-flex;
     align-items: center;
     min-height: 2.5rem;
@@ -111,17 +160,33 @@ const phoneText = siteConfig.contact.phoneDisplay ?? siteConfig.contact.phone;
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-semibold);
     text-decoration: none;
-    transition:
-      color var(--duration-fast) var(--easing-standard),
-      text-decoration-color var(--duration-fast) var(--easing-standard);
+    transition: color var(--duration-fast) var(--easing-standard);
+  }
+
+  .site-header__nav-link::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0.42rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.82;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--duration-fast) var(--easing-standard);
   }
 
   .site-header__nav-link:hover,
-  .site-header__nav-link[aria-current="page"] {
+  .site-header__nav-link[aria-current="page"],
+  .site-header__nav-link[data-active-area="true"] {
     color: var(--color-primary);
-    text-decoration: underline;
-    text-decoration-thickness: 0.08em;
-    text-underline-offset: 0.2em;
+  }
+
+  .site-header__nav-link:hover::after,
+  .site-header__nav-link:focus-visible::after,
+  .site-header__nav-link[aria-current="page"]::after,
+  .site-header__nav-link[data-active-area="true"]::after {
+    transform: scaleX(1);
   }
 
   .site-header__actions {
@@ -151,6 +216,16 @@ const phoneText = siteConfig.contact.phoneDisplay ?? siteConfig.contact.phone;
     text-decoration: underline;
     text-decoration-thickness: 0.08em;
     text-underline-offset: 0.2em;
+  }
+
+  .site-header__actions :global(.button[aria-current="page"]) {
+    box-shadow: inset 0 0 0 2px var(--color-focus);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-header__nav-link::after {
+      transition: none;
+    }
   }
 
   @media (min-width: 48rem) {

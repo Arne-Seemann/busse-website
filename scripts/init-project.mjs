@@ -14,18 +14,13 @@ import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 
+import { blueprintMetadata } from "../src/config/blueprint-metadata.ts";
 import { projectInitializationSchema } from "../src/schemas/project-initialization.ts";
 
 const scriptPath = fileURLToPath(import.meta.url);
 const repositoryRoot = path.resolve(path.dirname(scriptPath), "..");
-const allowedWriteTargets = ["src/config/site.ts", "package.json"];
-const requiredFiles = [
-  "src/config/site.ts",
-  "src/schemas/site-config.ts",
-  "src/schemas/project-initialization.ts",
-  "package.json",
-  "scripts/check-placeholders.mjs",
-];
+const allowedWriteTargets = [...blueprintMetadata.allowedInitializationWriteTargets];
+const requiredFiles = Object.values(blueprintMetadata.expectedFiles);
 const requiredScripts = [
   "check",
   "build",
@@ -33,12 +28,10 @@ const requiredScripts = [
   "check:release",
   "init:project",
 ];
-const blueprintPackageName = "baumpflege-website";
-const blueprintSiteName = ["Website", "Blueprint"].join(" ");
-const blueprintEmail = ["kontakt", "example.com"].join("@");
-const blueprintPhoneCountryPrefix = "+49";
-const blueprintPhoneLocalPart = "000000000";
-const blueprintPhoneNormalized = `${blueprintPhoneCountryPrefix}${blueprintPhoneLocalPart}`;
+const blueprintPackageNames = new Set(blueprintMetadata.demoMarkers.packageNames);
+const blueprintSiteNames = new Set(blueprintMetadata.demoMarkers.siteNames);
+const blueprintEmails = new Set(blueprintMetadata.demoMarkers.emails.map((email) => email.toLowerCase()));
+const blueprintPhoneValues = new Set(blueprintMetadata.demoMarkers.phones.map((phone) => normalizePhone(phone)));
 
 class UserError extends Error {}
 
@@ -386,7 +379,7 @@ function createTargetFile(relativePath, currentContent, nextContent) {
 }
 
 function generateSiteConfigContent(siteConfig) {
-  return `import { siteConfigSchema } from "../schemas/site-config";\n\nexport const siteConfig = siteConfigSchema.parse(${JSON.stringify(siteConfig, null, 2)});\n`;
+  return `import { siteConfigSchema } from "../schemas/site-config.ts";\n\nexport const siteConfig = siteConfigSchema.parse(${JSON.stringify(siteConfig, null, 2)});\n`;
 }
 
 function buildChangeSummary(input, repositoryState, targetFiles) {
@@ -427,10 +420,11 @@ function formatValue(value) {
 function evaluateOverwriteProtection(repositoryState, targetFiles) {
   const currentSite = repositoryState.currentSiteValues;
   const isCurrentSiteBlueprint =
-    currentSite.siteName === blueprintSiteName ||
-    currentSite.email === blueprintEmail ||
-    normalizePhone(currentSite.phone ?? "") === blueprintPhoneNormalized ||
-    normalizePhone(currentSite.phoneDisplay ?? "") === blueprintPhoneNormalized;
+    blueprintSiteNames.has(currentSite.siteName ?? "") ||
+    blueprintSiteNames.has(currentSite.shortName ?? "") ||
+    blueprintEmails.has((currentSite.email ?? "").toLowerCase()) ||
+    blueprintPhoneValues.has(normalizePhone(currentSite.phone ?? "")) ||
+    blueprintPhoneValues.has(normalizePhone(currentSite.phoneDisplay ?? ""));
   const blocked = [];
 
   for (const targetFile of targetFiles) {
@@ -438,7 +432,7 @@ function evaluateOverwriteProtection(repositoryState, targetFiles) {
       continue;
     }
 
-    if (targetFile.relativePath === "package.json" && repositoryState.currentPackageName !== blueprintPackageName) {
+    if (targetFile.relativePath === "package.json" && !blueprintPackageNames.has(repositoryState.currentPackageName)) {
       blocked.push("package.json enthaelt bereits einen abweichenden Paketnamen.");
     }
 
@@ -502,6 +496,10 @@ async function writeTargetFiles(targetFiles) {
       await writeFile(tempPath, targetFile.nextContent, "utf8");
       await rename(tempPath, targetFile.absolutePath);
       writtenFiles.push(targetFile);
+
+      if (process.env.BLUEPRINT_INIT_TEST_FAIL_AFTER_FIRST_WRITE === "1" && writtenFiles.length === 1) {
+        throw new Error("Simulated write failure for rollback test.");
+      }
     }
   } catch (error) {
     for (const writtenFile of writtenFiles.reverse()) {
@@ -638,4 +636,3 @@ function compareStrings(first, second) {
 
   return 0;
 }
-

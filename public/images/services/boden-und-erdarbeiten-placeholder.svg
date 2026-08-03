@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Platzhalter Boden- und Erdarbeiten</title>
+  <desc id="desc">Abstrakter lokaler Platzhalter für Bodenbewegung und Standortarbeiten.</desc>
+  <rect width="1200" height="900" fill="#e7eadf"/>
+  <rect x="90" y="90" width="1020" height="720" rx="32" fill="#fffdf7" stroke="#d2cbbb" stroke-width="4"/>
+  <path d="M270 610c145-70 300-70 465 0 82 35 150 45 205 30" fill="none" stroke="#9b6408" stroke-width="34" stroke-linecap="round"/>
+  <path d="M330 515h360l90 95H410Z" fill="#5f735d"/>
+  <circle cx="405" cy="640" r="42" fill="#163f2a"/>
+  <circle cx="690" cy="640" r="42" fill="#163f2a"/>
+  <path d="M740 520l120-95 58 45-120 95Z" fill="#cfd8c8" stroke="#163f2a" stroke-width="12"/>
+</svg>

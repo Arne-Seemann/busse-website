@@ -2,9 +2,8 @@
 import { siteConfig } from "../../config/site";
 import Container from "../ui/Container.astro";
 
-const footerName = siteConfig.business.legalName ?? siteConfig.site.name;
-const footerDescription = siteConfig.business.tagline ?? siteConfig.site.description;
-const emailHref = `mailto:${siteConfig.contact.email}`;
+const footerName = siteConfig.business?.legalName ?? siteConfig.site.name;
+const footerDescription = siteConfig.footer?.description ?? siteConfig.business?.tagline ?? siteConfig.site.description;
 const normalizePhoneHref = (phone: string) => {
   const withoutDecorativeCharacters = phone.trim().replace(/[\s()\/-]/g, "");
   const hasLeadingPlus = withoutDecorativeCharacters.startsWith("+");
@@ -12,33 +11,36 @@ const normalizePhoneHref = (phone: string) => {
 
   return `tel:${hasLeadingPlus ? "+" : ""}${digits}`;
 };
-const phoneHref = normalizePhoneHref(siteConfig.contact.phone);
+const emailHref = siteConfig.contact.email ? `mailto:${siteConfig.contact.email}` : undefined;
+const phoneHref = siteConfig.contact.phone ? normalizePhoneHref(siteConfig.contact.phone) : undefined;
 const phoneText = siteConfig.contact.phoneDisplay ?? siteConfig.contact.phone;
 const address = siteConfig.address;
 const addressLocality = [address?.postalCode, address?.city].filter(Boolean).join(" ");
-const legalLinks = [
+const legalLinks = siteConfig.footer?.legalLinks ?? [
   { label: "Impressum", href: "/impressum" },
   { label: "Datenschutz", href: "/datenschutz" },
 ];
+const navigationLabel = siteConfig.footer?.navigationLabel ?? "Navigation";
+const contactLabel = siteConfig.footer?.contactLabel ?? "Kontakt";
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="site-footer">
+<footer class="site-footer" data-cms-component="Footer" data-cms-id="global-footer" data-cms-source="src/config/site.ts" data-cms-fields="brandName,description,representative,navigation,contact,legalLinks,copyright" data-cms-label="Footer">
   <Container>
     <div class="site-footer__main">
       <div class="site-footer__brand-block">
-        <a class="site-footer__brand" href="/">{footerName}</a>
-        <p>{footerDescription}</p>
-        {siteConfig.business.representative && <p>Geschaeftsfuehrer: {siteConfig.business.representative}</p>}
+        <a class="site-footer__brand" href="/" data-cms-field="brandName">{footerName}</a>
+        <p data-cms-field="description">{footerDescription}</p>
+        {siteConfig.business?.representative && <p data-cms-field="representative">Geschaeftsfuehrer: {siteConfig.business.representative}</p>}
       </div>
 
       <nav class="site-footer__nav" aria-label="Footer-Navigation">
-        <p class="site-footer__group-label">Navigation</p>
+        <p class="site-footer__group-label" data-cms-field="navigationLabel">{navigationLabel}</p>
         <ul class="site-footer__link-list">
           {
             siteConfig.navigation.map((item) => (
               <li>
-                <a href={item.href}>{item.label}</a>
+                <a href={item.href} data-cms-field={`navigation.${item.href}.label`}>{item.label}</a>
               </li>
             ))
           }
@@ -46,19 +48,18 @@ const currentYear = new Date().getFullYear();
       </nav>
 
       <div class="site-footer__contact">
-        <p class="site-footer__group-label">Kontakt</p>
+        <p class="site-footer__group-label" data-cms-field="contactLabel">{contactLabel}</p>
         <ul class="site-footer__link-list">
           <li>
-            <a href={phoneHref}>{phoneText}</a>
+            <a href="/kontakt" data-cms-field="contactPageLabel">Kontaktseite</a>
           </li>
-          <li>
-            <a href={emailHref}>{siteConfig.contact.email}</a>
-          </li>
+          {phoneHref && phoneText && <li><a href={phoneHref} data-cms-field="phoneDisplay">{phoneText}</a></li>}
+          {emailHref && siteConfig.contact.email && <li><a href={emailHref} data-cms-field="email">{siteConfig.contact.email}</a></li>}
         </ul>
 
         {
           address && (
-            <address class="site-footer__address">
+            <address class="site-footer__address" data-cms-field="address">
               {address.street && <span>{address.street}</span>}
               {addressLocality && <span>{addressLocality}</span>}
               {address.region && <span>{address.region}</span>}
@@ -75,13 +76,13 @@ const currentYear = new Date().getFullYear();
           {
             legalLinks.map((link) => (
               <li>
-                <a href={link.href}>{link.label}</a>
+                <a href={link.href} data-cms-field={`legalLinks.${link.href}.label`}>{link.label}</a>
               </li>
             ))
           }
         </ul>
       </nav>
-      <p class="site-footer__copyright">&copy; {currentYear} {footerName}</p>
+      <p class="site-footer__copyright" data-cms-field="copyright">&copy; {currentYear} {footerName}</p>
     </div>
   </Container>
 </footer>
@@ -95,8 +96,8 @@ const currentYear = new Date().getFullYear();
 
   .site-footer__main {
     display: grid;
-    gap: var(--space-8);
-    padding-block: var(--space-12);
+    gap: var(--space-6);
+    padding-block: var(--space-10);
   }
 
   .site-footer__brand-block {
@@ -167,7 +168,7 @@ const currentYear = new Date().getFullYear();
     display: grid;
     gap: var(--space-4);
     padding-block: var(--space-5);
-    border-block-start: 1px solid var(--color-border);
+    border-block-start: 1px solid color-mix(in srgb, var(--color-border) 70%, transparent);
   }
 
   .site-footer__legal-list {

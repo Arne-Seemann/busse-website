@@ -5,12 +5,18 @@ import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 
+import { blueprintMetadata } from "../src/config/blueprint-metadata.ts";
+import { siteConfig } from "../src/config/site.ts";
+
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 let mode;
 
 const includeDirectories = ["src", "public"];
 const excludedDirectoryNames = new Set(["node_modules", "dist", ".git", ".astro", "docs"]);
-const excludedRelativeFiles = new Set([path.normalize("scripts/check-placeholders.mjs")]);
+const excludedRelativeFiles = new Set([
+  path.normalize("scripts/check-placeholders.mjs"),
+  path.normalize("src/config/blueprint-metadata.ts"),
+]);
 const textExtensions = new Set([
   ".astro",
   ".ts",
@@ -25,44 +31,78 @@ const textExtensions = new Set([
   ".css",
   ".txt",
   ".xml",
+  ".svg",
 ]);
 
+const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+const markerRules = [
+  ...blueprintMetadata.demoMarkers.emails.map((value) => ({
+    id: "demo-email",
+    description: "Eine bekannte Blueprint- oder Demo-E-Mail-Adresse ist noch vorhanden.",
+    pattern: new RegExp(escapeRegExp(value), "gi"),
+    severity: "error",
+    category: "demo-content",
+  })),
+  ...blueprintMetadata.demoMarkers.phones.map((value) => ({
+    id: "demo-phone",
+    description: "Eine bekannte Blueprint- oder Demo-Telefonnummer ist noch vorhanden.",
+    pattern: new RegExp(escapeRegExp(value), "gi"),
+    severity: "error",
+    category: "demo-content",
+  })),
+  ...blueprintMetadata.demoMarkers.siteNames.map((value) => ({
+    id: "demo-site-name",
+    description: "Ein bekannter Blueprint- oder Demo-Name ist noch vorhanden.",
+    pattern: new RegExp(escapeRegExp(value), "g"),
+    severity: "error",
+    category: "demo-content",
+  })),
+  ...blueprintMetadata.demoMarkers.domains.map((value) => ({
+    id: "demo-domain",
+    description: "Eine bekannte Blueprint- oder Demo-Domain ist noch vorhanden.",
+    pattern: new RegExp(escapeRegExp(value), "gi"),
+    severity: "error",
+    category: "demo-content",
+  })),
+  ...blueprintMetadata.demoMarkers.assetPlaceholders.map((value) => ({
+    id: "asset-placeholder",
+    description: "Ein generischer Asset-Placeholder ist noch referenziert.",
+    pattern: new RegExp(escapeRegExp(value), "gi"),
+    severity: "warning",
+    category: "asset-placeholder",
+  })),
+  ...blueprintMetadata.demoMarkers.contentTerms.map((value) => ({
+    id: "demo-content-term",
+    description: "Ein bekannter Demo- oder Branchenbegriff ist noch vorhanden.",
+    pattern: new RegExp(escapeRegExp(value), "g"),
+    severity: "warning",
+    category: "demo-content",
+  })),
+];
+
 const rules = [
-  {
-    id: "placeholder-email",
-    description: "Die Blueprint-E-Mail-Adresse wurde noch nicht ersetzt.",
-    pattern: /kontakt@example\.com/gi,
-    severity: "error",
-  },
-  {
-    id: "placeholder-phone",
-    description: "Die Blueprint-Telefonnummer wurde noch nicht ersetzt.",
-    pattern: /\+49\s*0{3}\s*0{6}|\+490{9}/gi,
-    severity: "error",
-  },
-  {
-    id: "placeholder-site-name",
-    description: "Der Blueprint-Website-Name wurde noch nicht ersetzt.",
-    pattern: /Website Blueprint/g,
-    severity: "error",
-  },
+  ...markerRules,
   {
     id: "placeholder-imprint",
     description: "Die Impressumsseite enthaelt weiterhin den Blueprint-Platzhalterhinweis.",
     pattern: /enthaelt noch kein\s+veroeffentlichungsfertiges Impressum/gi,
     severity: "error",
+    category: "legal-placeholder",
   },
   {
     id: "placeholder-privacy",
     description: "Die Datenschutzseite enthaelt weiterhin den Blueprint-Platzhalterhinweis.",
     pattern: /enthaelt noch keine\s+veroeffentlichungsfertige Datenschutzerklaerung/gi,
     severity: "error",
+    category: "legal-placeholder",
   },
   {
     id: "placeholder-imprint-noindex",
     description: "Die Impressumsseite ist weiterhin als unfertiger noindex-Platzhalter markiert.",
     pattern: /noindex\s*=\s*{\s*true\s*}/gi,
     severity: "error",
+    category: "legal-placeholder",
     files: ["src/pages/impressum.astro"],
   },
   {
@@ -70,6 +110,7 @@ const rules = [
     description: "Die Datenschutzseite ist weiterhin als unfertiger noindex-Platzhalter markiert.",
     pattern: /noindex\s*=\s*{\s*true\s*}/gi,
     severity: "error",
+    category: "legal-placeholder",
     files: ["src/pages/datenschutz.astro"],
   },
 ];
@@ -92,6 +133,8 @@ try {
     const content = await readFile(filePath, "utf8");
     findings.push(...findPlaceholders(relativePath, content));
   }
+
+  findings.push(...await findTechnicalSeoIssues());
 
   findings.sort(compareFindings);
   printFindings(findings);
@@ -130,13 +173,13 @@ function printHelp() {
   console.log(`Blueprint-Platzhalterpruefung
 
 Aufrufe:
-  node scripts/check-placeholders.mjs
+  node --experimental-strip-types scripts/check-placeholders.mjs
     Informationsmodus: meldet bekannte Blueprint-Platzhalter und endet mit Exit-Code 0.
 
-  node scripts/check-placeholders.mjs --strict
+  node --experimental-strip-types scripts/check-placeholders.mjs --strict
     Release-Modus: meldet bekannte Blueprint-Platzhalter und endet mit Fehlercode bei kritischen Treffern.
 
-  node scripts/check-placeholders.mjs --help
+  node --experimental-strip-types scripts/check-placeholders.mjs --help
     Zeigt diese Hilfe.`);
 }
 
@@ -144,12 +187,8 @@ function validateRules(ruleList) {
   const ids = new Set();
 
   for (const rule of ruleList) {
-    if (!rule.id || !rule.description || !(rule.pattern instanceof RegExp) || !rule.severity) {
+    if (!rule.id || !rule.description || !(rule.pattern instanceof RegExp) || !rule.severity || !rule.category) {
       throw new Error("Eine Platzhalterregel ist unvollstaendig definiert.");
-    }
-
-    if (ids.has(rule.id)) {
-      throw new Error(`Doppelte Regel-ID: ${rule.id}`);
     }
 
     if (!rule.pattern.global) {
@@ -223,7 +262,7 @@ function findPlaceholders(relativePath, content) {
     for (const match of content.matchAll(rule.pattern)) {
       const index = match.index ?? 0;
       const line = getLineNumber(lineStarts, index);
-      const key = `${relativePath}:${line}:${rule.id}`;
+      const key = `${relativePath}:${line}:${rule.id}:${rule.description}`;
 
       if (seen.has(key)) {
         continue;
@@ -236,11 +275,79 @@ function findPlaceholders(relativePath, content) {
         ruleId: rule.id,
         description: rule.description,
         severity: rule.severity,
+        category: rule.category,
       });
     }
   }
 
   return findings;
+}
+
+async function findTechnicalSeoIssues() {
+  const findings = [];
+  const requiredFiles = [
+    ["src/pages/404.astro", "seo-404-page", "Die technische 404-Seite fehlt."],
+    ["src/pages/sitemap.xml.ts", "seo-sitemap", "Die Sitemap-Route fehlt."],
+    ["src/pages/robots.txt.ts", "seo-robots", "Die robots.txt-Route fehlt."],
+    ["src/pages/site.webmanifest.ts", "seo-manifest", "Das Web-App-Manifest fehlt."],
+    ["public/favicon.svg", "seo-favicon-svg", "Das SVG-Favicon fehlt."],
+    ["public/favicon.ico", "seo-favicon-ico", "Das ICO-Favicon fehlt."],
+    ["public/apple-touch-icon.png", "seo-apple-touch-icon", "Das Apple-Touch-Icon fehlt."],
+    [siteConfig.seo.defaultOgImage.replace(/^\//, "public/"), "seo-og-image", "Das konfigurierte Default-Open-Graph-Bild fehlt."],
+    ...siteConfig.seo.manifest.icons.map((icon) => [icon.src.replace(/^\//, "public/"), "seo-manifest-icon", `Das konfigurierte Manifest-Icon ${icon.src} fehlt.`]),
+  ];
+
+  for (const [relativePath, ruleId, description] of requiredFiles) {
+    if (!(await fileExists(path.join(projectRoot, relativePath)))) {
+      findings.push(createTechnicalFinding(relativePath, ruleId, description));
+    }
+  }
+
+  const layout = await readProjectText("src/layouts/Layout.astro");
+  const requiredLayoutPatterns = [
+    [/<link rel="canonical"/i, "seo-layout-canonical", "Das Layout rendert keinen Canonical-Link."],
+    [/<meta name="robots"/i, "seo-layout-robots", "Das Layout rendert keine Robots-Metadaten."],
+    [/<meta property="og:title"/i, "seo-layout-og-title", "Das Layout rendert keinen og:title."],
+    [/<meta property="og:image"/i, "seo-layout-og-image", "Das Layout rendert kein og:image."],
+    [/<meta name="twitter:card"/i, "seo-layout-twitter-card", "Das Layout rendert keine Twitter-Card-Metadaten."],
+    [/<link rel="manifest"/i, "seo-layout-manifest", "Das Layout verlinkt kein Manifest."],
+  ];
+
+  for (const [pattern, ruleId, description] of requiredLayoutPatterns) {
+    if (!pattern.test(layout)) {
+      findings.push(createTechnicalFinding("src/layouts/Layout.astro", ruleId, description));
+    }
+  }
+
+  return findings;
+}
+
+async function readProjectText(relativePath) {
+  try {
+    return await readFile(path.join(projectRoot, relativePath), "utf8");
+  } catch {
+    return "";
+  }
+}
+
+async function fileExists(filePath) {
+  try {
+    await readFile(filePath);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function createTechnicalFinding(file, ruleId, description) {
+  return {
+    file,
+    line: 1,
+    ruleId,
+    description,
+    severity: "error",
+    category: "technical-seo",
+  };
 }
 
 function getLineStarts(content) {
@@ -276,7 +383,8 @@ function compareFindings(first, second) {
   return (
     compareStrings(first.file, second.file) ||
     first.line - second.line ||
-    compareStrings(first.ruleId, second.ruleId)
+    compareStrings(first.ruleId, second.ruleId) ||
+    compareStrings(first.description, second.description)
   );
 }
 
@@ -300,7 +408,7 @@ function printFindings(findings) {
 
   for (const finding of findings) {
     console.log(`${finding.file}:${finding.line}`);
-    console.log(`[${finding.ruleId}] ${finding.description}`);
+    console.log(`[${finding.severity}/${finding.category}/${finding.ruleId}] ${finding.description}`);
   }
 }
 
@@ -327,8 +435,11 @@ function printSummary(findings, strict) {
     return;
   }
 
+  const errorCount = findings.filter((finding) => finding.severity === "error").length;
+  const warningCount = findings.filter((finding) => finding.severity === "warning").length;
   console.log("Blueprint-Platzhalterpruefung abgeschlossen.");
   console.log(`${findings.length} Fundstellen in ${fileCount} Dateien.`);
+  console.log(`${errorCount} kritisch, ${warningCount} Hinweis.`);
   console.log("Informationsmodus: Treffer fuehren nicht zu einem Fehler.");
 }
 

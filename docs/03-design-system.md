@@ -69,10 +69,44 @@ Sections verwenden eine einheitliche Variantensprache, damit Seitenabschnitte ko
 
 Neue Sections sollen diese Begriffe verwenden und keine parallelen Varianten wie `light`, `highlight`, `big` oder `spacious` einfuehren, wenn sie dasselbe ausdruecken.
 
+
+## Phase-2-Mechaniken
+
+### Focus States
+
+Interaktive Elemente muessen einen sichtbaren `:focus-visible`-Zustand besitzen. Die globale Baseline setzt `outline: 3px solid var(--color-focus)` mit Offset. Komponenten duerfen diesen Mechanismus nur spezifizieren, wenn die globale Markierung durch die eigene Struktur sonst nicht sichtbar waere, zum Beispiel bei Full-Card-Links.
+
+### Dark Surfaces
+
+Dunkle Flaechen verwenden semantische Rollen statt direkte Farbwerte:
+
+- `--color-surface-inverse`
+- `--color-surface-inverse-text`
+- `--color-surface-inverse-muted`
+- `--color-surface-inverse-subtle`
+
+Buttons auf dunklen Flaechen werden ueber Surface-Kontextklassen wie `.section--tone-dark` oder `.cta-panel--tone-dark` angepasst. Komponenten setzen keine Inlinefarben.
+
+### Full-Card-Link-Regel
+
+Single-Destination-Cards werden als genau ein nativer Link gerendert. Die gesamte Karte ist fokussierbar und klickbar, zeigt Hover- und Focus-Zustand, Cursor und Pfeil. In diesem Modus duerfen keine weiteren Links oder Buttons in den Card-Inhalt gelegt werden.
+
+Karten mit mehreren Aktionen bleiben Informationskarten ohne `href`; die Aktionen werden dann als separate Controls im Card-Inhalt gerendert. Verschachtelte Interaktionen sind nicht erlaubt.
+
+### Card-Interaktionen
+
+`Card` kapselt Rahmen, Schatten, Hover, Focus und Full-Card-Link-Verhalten. Sections wie `FeatureGrid` duerfen diese Mechanik nicht erneut nachbauen, sondern reichen Ziel und Linklabel an `Card` weiter.
+
 ## Projektbezogene Richtung Baumpflege Busse
 
-Die erste Kundenfassung nutzt eine ruhige, regionale und fachliche Gestaltung. Die semantischen Farbtokens wurden auf sehr dunkles Waldgruen, gedämpftes Salbeigruen, warme helle Flaechen und zurueckhaltende Rahmen abgestimmt. Der warme Akzent wird sparsam ueber Fokus- und Statusrollen eingesetzt und ersetzt keine eigenstaendige Schmuckfarbe.
+Die erste Kundenfassung nutzt eine ruhige, regionale und fachliche Gestaltung. Die semantischen Farbtokens wurden auf sehr dunkles Waldgruen, gedaempftes Salbeigruen, warme helle Flaechen und zurueckhaltende Rahmen abgestimmt. Der warme Akzent wird sparsam ueber Fokus- und Statusrollen eingesetzt und ersetzt keine eigenstaendige Schmuckfarbe.
 
 Die Typografie bleibt bewusst bei System-Fonts. Ueberschriften sind kraeftig und ruhig gesetzt, Fliesstext bleibt neutral und gut lesbar. Es werden keine externen Fonts geladen.
 
 Oberflaechen verwenden moderate Radien, dezente Schatten und klare Rahmen. Es gibt keine Glas-, Verlauf- oder Dekorformen als zentrales Stilmittel. Echte Bildsprache wird spaeter ueber lokale Medien in `public/images/` ersetzt.
+
+## Favicons, Theme-Color und Social Preview
+
+Die technische SEO-Basis nutzt `--color-primary` als dokumentierte Theme-Color (`#163f2a`). Favicons, Apple-/Manifest-Icons und das vorlaeufige Social-Preview-Bild greifen dieselbe ruhige Waldgruen-/Salbei-/Warmakzent-Richtung auf. Icons bleiben stark vereinfacht, ohne kleine Texte, externe Logos oder echte Bildmotive.
+
+Das aktuelle `public/images/seo/og-default.png` ist ein lokales Platzhalter-Preview fuer Social Sharing und soll vor Veroeffentlichung durch finales, freigegebenes Bildmaterial ersetzt werden.

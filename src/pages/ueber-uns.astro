@@ -1,0 +1,507 @@
+---
+import { siteConfig } from "../config/site";
+import { qualifications } from "../content/qualifications";
+import Layout from "../layouts/Layout.astro";
+import QualificationsList from "../components/about/QualificationsList.astro";
+import FeatureGrid from "../components/sections/FeatureGrid.astro";
+import Hero from "../components/sections/Hero.astro";
+import ImageText from "../components/sections/ImageText.astro";
+import ButtonLink from "../components/ui/ButtonLink.astro";
+import Heading from "../components/ui/Heading.astro";
+import Section from "../components/ui/Section.astro";
+
+const phoneHref = `tel:${siteConfig.contact.phone}`;
+const emailHref = `mailto:${siteConfig.contact.email}`;
+
+const workingPrinciples = [
+  {
+    title: "Fachgerechte Baumpflege",
+    description:
+      "Maßnahmen werden mit Blick auf Baum, Standort, Vitalität und Verkehrssicherheit eingeordnet.",
+  },
+  {
+    title: "Sichere Arbeitsweise",
+    description:
+      "Arbeiten am Baum werden vorbereitet, damit Umfeld, Grundstück und Beteiligte angemessen berücksichtigt werden.",
+  },
+  {
+    title: "Passende Technik",
+    description:
+      "Je nach Situation kommen Seilklettertechnik, Maschinen oder handwerkliche Verfahren zum Einsatz.",
+    href: "/maschinenpark",
+    linkLabel: "Zum Maschinenpark",
+  },
+  {
+    title: "Individuelle Beratung",
+    description:
+      "Vor der Ausführung steht eine nachvollziehbare Einschaetzung, welche Schritte vor Ort sinnvoll sind.",
+  },
+  {
+    title: "Kontinuierliche Weiterbildung",
+    description:
+      "Aus- und Weiterbildungen bilden die Grundlage für fachliche Entwicklung und verantwortungsvolle Arbeit.",
+  },
+];
+
+const targetGroups = [
+  {
+    title: "Privatkunden",
+    description: "Baumpflege, Fällungen, Beratung und Pflegearbeiten auf privaten Grundstücken.",
+  },
+  {
+    title: "Gewerbliche Kunden",
+    description: "Arbeiten an Bäumen und Grünstrukturen für Unternehmen und gewerbliche Flächen.",
+  },
+  {
+    title: "Staedte und Kommunen",
+    description: "Fachliche Unterstuetzung bei Baumbestand, Verkehrssicherheit und Pflege kommunaler Flächen.",
+  },
+  {
+    title: "Oeffentliche Auftraggeber",
+    description: "Baumfachliche Einordnung und Ausführung für öffentliche Auftraggeber nach Aufgabenstellung.",
+  },
+  {
+    title: "Forst- und Landwirtschaft",
+    description: "Forstwirtschaftliche Erfahrung und Beratung für Wald, Flächen und angrenzende Arbeiten.",
+  },
+];
+
+const historyItems = [
+  {
+    date: "Vor der Selbststaendigkeit",
+    title: "Erfahrung als angestellter Baumkletterer",
+    text:
+      "Tristan Busse sammelte praktische Erfahrung als angestellter Baumkletterer und entwickelte den fachlichen Schwerpunkt rund um Baumarbeiten weiter.",
+  },
+  {
+    date: "2017",
+    title: "Start der selbststaendigen Taetigkeit",
+    text:
+      "Die selbststaendige Taetigkeit begann unter der alten Firmierung T.J. Busse Baumfällung & Baumpflege.",
+  },
+  {
+    date: "Fachliche Entwicklung",
+    title: "Aus- und Weiterbildungen",
+    text:
+      "Weiterbildungen und formale Qualifikationen aus der zentral gepflegten Qualifikationsliste praegen die fachliche Ausrichtung.",
+  },
+  {
+    date: "Heute",
+    title: "Baumpflege Busse GmbH",
+    text:
+      "Heute tritt der Betrieb als Baumpflege Busse GmbH auf und verbindet praktische Erfahrung, Weiterbildung und ein breites Leistungsspektrum rund um Baum, Forst und Grundstück.",
+  },
+];
+
+const trustItems = [
+  {
+    title: "Ganzheitliche Baumbetrachtung",
+    description:
+      "Baum, Standort, Nutzung und Umgebung werden gemeinsam betrachtet, bevor eine Massnahme empfohlen wird.",
+  },
+  {
+    title: "Baumkontrolle und Beratung",
+    description:
+      "FLL-Baumkontrolle und fachliche Beratung helfen dabei, Pflegebedarf und Verkehrssicherheit einzuordnen.",
+  },
+  {
+    title: "Seilklettertechnik",
+    description:
+      "Die dokumentierte Seilklettertechnik ist besonders bei schwer zugänglichen Baumarbeiten und Problembaumfällungen relevant.",
+  },
+  {
+    title: "Ausbilder- und Prüferrollen",
+    description:
+      "Die dokumentierten Prüfer- und Ausbilderrollen bleiben vor Veröffentlichung zu bestätigen.",
+  },
+];
+---
+
+<Layout
+  cmsPageSource="src/pages/ueber-uns.astro"
+  title="Über uns"
+  description="Baumpflege Busse GmbH in Porta Westfalica: Tristan Busse, fachlicher Hintergrund, Qualifikationen, Arbeitsweise und Entwicklung des Betriebs."
+>
+  <main>
+    <Hero
+      eyebrow="Über uns"
+      title="Baumpflege mit Erfahrung, Fachwissen und Verantwortung"
+      description="Baumpflege Busse GmbH steht für fachgerechte Arbeiten rund um Baum, Forst und Grundstück. Tristan Busse verbindet praktische Erfahrung mit Aus- und Weiterbildungen in Baumpflege und Forstwirtschaft."
+      primaryAction={{ label: "Leistungen ansehen", href: "/leistungen" }}
+      secondaryAction={{ label: "Projekt anfragen", href: "/kontakt" }}
+      image={{
+        src: "/images/about/ueber-uns-hero-placeholder.svg",
+        alt: "Neutraler Platzhalter für die Über-uns-Seite von Baumpflege Busse",
+      }}
+      layout="split"
+      tone="default"
+      spacing="large"
+    />
+
+    <ImageText
+      id="unternehmen"
+      eyebrow="Unternehmen"
+      title="Wer hinter Baumpflege Busse steht"
+      text="Ansprechpartner hinter Baumpflege Busse ist Tristan Busse. Sein fachlicher Hintergrund liegt in Baumpflege und Forstwirtschaft: praktische Erfahrung als Baumkletterer, formale Qualifikationen und kontinuierliche Weiterbildung fliessen in Beratung und Ausführung ein. Im Mittelpunkt stehen professionelle Arbeit, ein sorgfaeltiger Umgang mit Bäumen, Grundstücken und Umgebung sowie eine nachvollziehbare Planung der nächsten Schritte."
+      image={{
+        src: "/images/about/tristan-busse-placeholder.svg",
+        alt: "Neutraler Platzhalter für ein späteres Foto von Tristan Busse",
+      }}
+      imagePosition="left"
+      tone="muted"
+      spacing="large"
+      action={{ label: "Leistungen ansehen", href: "/leistungen" }}
+    />
+
+    <Section spacing="large" tone="default" class="about-history-section">
+      <div class="about-section-header">
+        <Heading eyebrow="Entwicklung" level={2} size="lg">Vom Start der Selbststaendigkeit zur Baumpflege Busse GmbH</Heading>
+        <p>
+          Die bisherige Website beschreibt die Entwicklung von praktischer Erfahrung ueber die Gruendung der selbststaendigen Taetigkeit bis zum heutigen Betrieb. Nicht eindeutig dokumentierte Zeitpunkte werden bewusst neutral formuliert.
+        </p>
+      </div>
+
+      <ol class="history-list">
+        {
+          historyItems.map((item) => (
+            <li>
+              <article class="history-item">
+                <p class="history-item__date">{item.date}</p>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </article>
+            </li>
+          ))
+        }
+      </ol>
+    </Section>
+
+    <FeatureGrid
+      eyebrow="Arbeitsweise"
+      title="Fachlich einordnen, sorgfaeltig planen, passend ausführen"
+      description="Die Arbeitsweise verbindet baumfachliche Betrachtung, sichere Ausführung und einen verantwortungsvollen Umgang mit Natur und Eigentum."
+      items={workingPrinciples}
+      columns={3}
+      tone="muted"
+      spacing="large"
+    />
+
+    <FeatureGrid
+      id="zielgruppen"
+      eyebrow="Zielgruppen"
+      title="Ansprechpartner für private, gewerbliche und öffentliche Auftraggeber"
+      description="Die dokumentierten Zielgruppen werden ohne Erweiterung übernommen und kompakt dargestellt."
+      items={targetGroups}
+      columns={3}
+      tone="default"
+      spacing="compact"
+    />
+
+    <Section spacing="large" tone="muted" class="qualifications-section">
+      <div class="qualifications-section__layout">
+        <div class="qualifications-section__content">
+          <Heading eyebrow="Qualifikationen" level={2} size="lg">Fachliche Grundlage aus zentral gepflegten Daten</Heading>
+          <p>
+            Die Qualifikationen werden ausschließlich aus der zentralen Datenquelle src/content/qualifications.ts gerendert, damit Startseite und spätere Unternehmensseiten keine widerspruechlichen Angaben pflegen.
+          </p>
+          <figure class="qualifications-section__media">
+            <img
+              src="/images/about/qualifikationen-placeholder.svg"
+              alt="Neutraler Platzhalter für Qualifikationen von Baumpflege Busse"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        </div>
+        <QualificationsList qualifications={qualifications} />
+      </div>
+    </Section>
+
+    <Section spacing="default" tone="default" class="trust-section">
+      <div class="trust-section__layout">
+        <div class="about-section-header">
+          <Heading eyebrow="Vertrauen" level={2} size="lg">Fachkompetenz, die auf der alten Website als Vertrauensbasis genannt wird</Heading>
+          <p>
+            Die folgenden Punkte fassen dokumentierte Vertrauenselemente zusammen. Mitgliedschaften, Rollen und Zertifizierungen bleiben vor Veröffentlichung zu bestätigen.
+          </p>
+        </div>
+        <ul class="trust-list">
+          {
+            trustItems.map((item) => (
+              <li>
+                <article class="trust-item">
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </article>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </Section>
+
+    <ImageText
+      id="anspruch"
+      eyebrow="Anspruch"
+      title="Sorgfaeltiger Umgang mit Baum, Grundstück und Umgebung"
+      text="Baumpflege Busse betrachtet Bäume nicht isoliert. Standort, Nutzung, Umgebung und weitere Entwicklung werden in die Beratung einbezogen. So lassen sich Pflege, Fällung, Neuanpflanzung oder weiterfuehrende Arbeiten nachvollziehbar auf die Situation vor Ort abstimmen."
+      image={{
+        src: "/images/about/arbeitsweise-placeholder.svg",
+        alt: "Neutraler Platzhalter für sorgfaeltige Arbeitsweise in der Baumpflege",
+      }}
+      imagePosition="right"
+      tone="muted"
+      spacing="large"
+    />
+
+    <Section spacing="default" tone="default" class="about-contact-section">
+      <div class="about-contact-section__content site-cta-panel">
+        <Heading eyebrow="Kontakt" level={2} size="lg">Sie möchten Ihr Vorhaben besprechen?</Heading>
+        <p>
+          Schildern Sie kurz die Situation vor Ort. Gemeinsam lässt sich klaeren, welche Arbeiten sinnvoll und notwendig sind.
+        </p>
+        <div class="about-contact-section__actions" aria-label="Kontaktmöglichkeiten">
+          <ButtonLink href={phoneHref} variant="secondary">Jetzt anrufen</ButtonLink>
+          <ButtonLink href={emailHref} variant="ghost">E-Mail schreiben</ButtonLink>
+          <ButtonLink href="/leistungen" variant="ghost">Leistungen ansehen</ButtonLink>
+        </div>
+      </div>
+    </Section>
+  </main>
+</Layout>
+
+<style>
+  .about-section-header,
+  .about-contact-section__content {
+    display: grid;
+    gap: var(--space-5);
+    max-width: var(--container-md);
+  }
+
+  .about-section-header p,
+  .qualifications-section__content p,
+  .about-contact-section__content p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .history-list {
+    position: relative;
+    display: grid;
+    gap: var(--space-6);
+    margin: var(--space-8) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .history-list::before {
+    content: "";
+    position: absolute;
+    inset-block: var(--space-3);
+    inset-inline-start: 0.55rem;
+    width: 1px;
+    background: color-mix(in srgb, var(--color-border) 76%, transparent);
+  }
+
+  .history-list li {
+    position: relative;
+    min-width: 0;
+    padding-inline-start: var(--space-8);
+  }
+
+  .history-list li::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0.35rem;
+    inset-inline-start: 0.18rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 2px solid var(--color-primary);
+    border-radius: var(--radius-full);
+    background: var(--color-background);
+  }
+
+  .history-item {
+    display: grid;
+    gap: var(--space-3);
+    padding-block-end: var(--space-2);
+  }
+
+  .history-item p,
+  .history-item h3 {
+    margin: 0;
+  }
+
+  .history-item__date {
+    color: var(--color-primary);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .history-item h3 {
+    color: var(--color-heading);
+    font-size: var(--font-size-xl);
+  }
+
+  .history-item > p:last-child {
+    color: var(--color-text-muted);
+  }
+
+  .qualifications-section__layout {
+    display: grid;
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  .qualifications-section__content {
+    display: grid;
+    gap: var(--space-5);
+    max-width: var(--container-md);
+  }
+
+  .qualifications-section__media {
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: 0 8px 24px rgb(16 38 27 / 0.08);
+  }
+
+  .qualifications-section__media img {
+    width: 100%;
+  }
+
+  .trust-section__layout {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .trust-list {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .trust-list li {
+    min-width: 0;
+  }
+
+  .trust-item {
+    position: relative;
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-4) 0 var(--space-4) var(--space-6);
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .trust-item::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 1.45rem;
+    inset-inline-start: 0;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: var(--radius-full);
+    background: var(--color-primary);
+  }
+
+  .trust-item h3,
+  .trust-item p {
+    margin: 0;
+  }
+
+  .trust-item h3 {
+    color: var(--color-heading);
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-tight);
+  }
+
+  .trust-item p {
+    color: var(--color-text-muted);
+  }
+
+  .about-contact-section :global(.heading-eyebrow) {
+    color: color-mix(in srgb, var(--color-primary-contrast) 78%, transparent);
+  }
+
+  .about-contact-section__content p {
+    color: color-mix(in srgb, var(--color-primary-contrast) 86%, transparent);
+  }
+
+  .about-contact-section__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  :global(#unternehmen .image-text-section__content) {
+    gap: var(--space-4);
+  }
+
+  :global(#unternehmen .image-text-section__action) {
+    margin-block-start: var(--space-1);
+  }
+
+  :global(#zielgruppen .card) {
+    padding: clamp(var(--space-5), 2.2vw, var(--space-6));
+  }
+
+  :global(#zielgruppen .feature-card),
+  :global(#zielgruppen .feature-card__body) {
+    gap: var(--space-3);
+  }
+
+  :global(#zielgruppen .feature-card h3) {
+    font-size: var(--font-size-lg);
+  }
+
+  @media (max-width: 36rem) {
+    .about-contact-section__actions :global(.button) {
+      width: 100%;
+    }
+  }
+
+  @media (min-width: 44rem) {
+    .history-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-8) var(--space-6);
+    }
+
+    .history-list::before {
+      display: none;
+    }
+
+    .history-list li {
+      padding-block-start: var(--space-6);
+      padding-inline-start: 0;
+      border-block-start: 1px solid color-mix(in srgb, var(--color-border) 82%, transparent);
+    }
+
+    .history-list li::before {
+      inset-block-start: -0.45rem;
+      inset-inline-start: 0;
+    }
+
+    .trust-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-3) var(--space-8);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .qualifications-section__layout {
+      grid-template-columns: minmax(17rem, 0.68fr) minmax(0, 1.32fr);
+      gap: var(--space-10);
+    }
+
+    :global(#unternehmen .image-text-section__layout),
+    :global(#anspruch .image-text-section__layout) {
+      grid-template-columns: minmax(0, 1fr) minmax(20rem, 1fr);
+    }
+  }
+</style>

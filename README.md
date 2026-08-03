@@ -1,10 +1,10 @@
-# Baumpflege Busse GmbH Website
+# Website Blueprint
 
 ## Zweck
 
-Dieses Repository ist das aktuelle Astro-Kundenprojekt fuer die neue Website der Baumpflege Busse GmbH aus Porta Westfalica. Es basiert auf einem wiederverwendbaren Website-Blueprint, wurde aber auf echte Stammdaten, lokale Bildplatzhalterstruktur und eine projektspezifische Designrichtung umgestellt.
+Dieses Repository ist die technische Grundlage fuer wiederverwendbare, contentgetriebene Websites kleiner Unternehmen und Organisationen. Es basiert auf Astro, TypeScript im Strict Mode und statischem Rendering.
 
-Die Website ist noch nicht veroeffentlichungsfertig. Echte Bildmedien, weitere Unterseiten, finale Leistungsredaktion und gepruefte Rechtstexte stehen noch aus.
+Die aktuelle Arbeitsfassung enthaelt weiterhin Demo- und Kundenreferenzinhalte aus dem Baumpflege-Busse-Projekt. Diese Inhalte sind nicht als generische Blueprint-Vorgaben zu verstehen und muessen vor einer Ableitung ersetzt oder bewusst als Referenz entfernt werden.
 
 ## Lokale Entwicklung
 
@@ -13,7 +13,7 @@ npm install
 npm run dev
 ```
 
-Der Dev-Server soll gemaess Projektanweisung im Hintergrundmodus genutzt werden, wenn er durch Codex gestartet wird:
+Wenn Codex den Dev-Server startet, wird gemaess Projektanweisung der Hintergrundmodus genutzt:
 
 ```bash
 astro dev --background
@@ -22,57 +22,57 @@ astro dev --background
 ## Pruefungen
 
 ```bash
+npm run test
 npm run check
 npm run build
 npm run check:placeholders
 npm run check:release
 ```
 
-`npm run check:release` bleibt bis zur fachlichen und rechtlichen Fertigstellung erwartbar blockierend. Platzhalter und Rechtsseiten duerfen nicht durch Fake-Werte ersetzt werden.
+`npm run check:placeholders` laeuft im Informationsmodus. `npm run check:release` ist vor einer Veroeffentlichung verpflichtend und darf in einer Demo- oder unfertigen Kundenfassung wegen Platzhaltern, Demo-Markern oder nicht freigegebenen Rechtsseiten fehlschlagen.
 
-## Aktueller Website-Stand
+## Konfiguration
 
-Vorhandene Routen:
+Zentrale Website-Daten liegen in `src/config/site.ts` und werden ueber `src/schemas/site-config.ts` validiert. Blueprint-interne Metadaten liegen getrennt in `src/config/blueprint-metadata.ts` und duerfen nicht als kundenseitige Konfiguration behandelt werden.
 
-- `/`: erste echte Startseitenfassung fuer Baumpflege Busse.
-- `/leistungen`: strukturierte Leistungsseite mit bekannten Leistungsthemen und lokalen Platzhalterbildern.
-- `/impressum`: technische Rechtsseite, noch nicht freigegeben.
-- `/datenschutz`: technische Rechtsseite, noch nicht freigegeben.
+Modelliert sind aktuell:
 
-Die Startseite nutzt aktuell:
+- Site-Name, Beschreibung, Base URL, Sprache und Locale.
+- SEO-Defaults inklusive OG-Bild, Theme-Color und Manifest-Daten.
+- Kontakt mit mindestens E-Mail oder Telefon.
+- optionale Adresse.
+- Navigation und globale CTA.
+- optionales Business-Profil inklusive optionaler Structured-Data-Ausgabe.
+- Header-, Footer- und Motion-Konfiguration.
 
-- `Hero`: Einstieg fuer Baumpflege Busse mit lokalem Hero-Platzhalterbild.
-- `FeatureGrid`: Hauptleistungen und fachliche Kompetenzpunkte.
-- `ImageText`: Unternehmens- und Vertrauensabschnitt mit lokalem About-Platzhalterbild.
-- vorhandene UI-Primitives fuer Einsatzgebiet und Kontaktabschluss.
+## Projektinitialisierung
 
-Die Leistungsseite nutzt `Hero`, `ImageText`, `FeatureGrid`, `Section`, `Heading`, `Card` und `ButtonLink`. Es wurde keine neue generische Service-Section eingefuehrt.
+Neue Projekte werden dateibasiert initialisiert. Der erste Lauf ist immer eine Vorschau:
 
-Die Navigation verweist auf `/leistungen`; `Ueber uns` und `Kontakt` bleiben bis zur Umsetzung eigener Unterseiten Startseitenanker.
+```bash
+npm run init:project -- --input ./project-input.json
+```
 
-## Verfuegbare Sections
+Schreiben ist nur mit explizitem Flag moeglich:
 
-Das Projekt enthaelt aktuell diese produktionsnahen, generischen Sections:
+```bash
+npm run init:project -- --input ./project-input.json --write
+```
 
-- `Hero`: Seiteneinstieg mit genau einem sichtbaren `h1`, optionalen Aktionen und optionalem Bild.
-- `FeatureGrid`: semantische Liste gleichwertiger Features, Leistungen, Vorteile oder Einsatzbereiche.
-- `ImageText`: zweispaltiger Bild-Text-Abschnitt fuer Unternehmens-, Vertrauens- oder Kontextinhalte.
-
-Sections liegen in `src/components/sections/`, verwenden die gemeinsame Variantensprache `tone = "default" | "muted" | "accent" | "dark"` und `spacing = "compact" | "default" | "large"` und enthalten standardmaessig kein Client-JavaScript.
+Der Initialisierer darf ausschliesslich `src/config/site.ts` und `package.json` veraendern. Er nutzt zentrale Blueprint-Metadaten, blockiert bekannte Demo-Werte, schuetzt bereits individualisierte Ziele und rollt bei Schreibfehlern zurueck.
 
 ## Dokumentation
 
 Wichtige Dokumente:
 
 - `AGENTS.md`: verbindliche Arbeitsregeln fuer Codex-Aufgaben.
-- `docs/project-plan.md`: Projektplan fuer Baumpflege Busse GmbH.
-- `docs/01-architecture.md`: technische Architektur.
-- `docs/03-design-system.md`: Designsystem und aktuelle Token-Richtung.
+- `docs/initialization.md`: Initialisierungsvertrag fuer abgeleitete Projekte.
+- `docs/01-architecture.md`: technische Architektur und Trennung der Verantwortlichkeiten.
 - `docs/04-components.md`: Komponenten- und Section-Vertrag.
 - `docs/07-agent-readiness.md`: Regeln fuer spaetere Agentenoperationen.
-- `docs/implementation/022-first-client-homepage.md`: Dokumentation der ersten echten Startseitenfassung.
-- `docs/implementation/023-services-page.md`: Dokumentation der Leistungsseite.
+- `docs/blueprint-extraction-report.md`: Audit und Plan fuer die Blueprint-Extraction.
+- `docs/implementation/043-blueprint-config-init-foundation.md`: Umsetzung der Phase-1-Foundation.
 
-## Wichtiger Veroeffentlichungsstatus
+## Veroeffentlichungsstatus
 
-Die Rechtsseiten `/impressum` und `/datenschutz` sind weiterhin nicht als rechtlich freigegeben zu behandeln. Eine erfolgreiche technische Pruefung bedeutet nicht, dass die Website veroeffentlichungsbereit ist.
+Eine erfolgreiche technische Initialisierung ist keine Veroeffentlichungsfreigabe. Rechtstexte, Datenschutz, finale Inhalte, Medien, Branding, Deployment-Konfiguration und fachliche Aussagen benoetigen weiterhin menschliche Pruefung und Freigabe.

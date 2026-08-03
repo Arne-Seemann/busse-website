@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Karriere Hero Platzhalter</title>
+  <desc id="desc">Abstrakter lokaler Platzhalter für Arbeit draußen im Team.</desc>
+  <rect width="1200" height="800" fill="#eef3ec"/>
+  <path d="M0 600 C210 520 370 650 590 575 C805 502 980 555 1200 485 L1200 800 L0 800 Z" fill="#d8e5d3"/>
+  <path d="M0 680 C250 610 410 720 665 640 C865 578 1010 610 1200 565 L1200 800 L0 800 Z" fill="#b8cfaf"/>
+  <g fill="#274331">
+    <rect x="256" y="352" width="72" height="178" rx="36"/>
+    <circle cx="292" cy="300" r="50"/>
+    <rect x="520" y="325" width="78" height="205" rx="39"/>
+    <circle cx="559" cy="268" r="54"/>
+    <rect x="792" y="365" width="70" height="165" rx="35"/>
+    <circle cx="827" cy="315" r="48"/>
+  </g>
+  <g fill="none" stroke="#6f8e64" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M208 520 L405 395"/>
+    <path d="M655 510 L725 360 L878 438"/>
+    <path d="M860 500 L1000 410"/>
+  </g>
+  <g fill="#f3b35b">
+    <rect x="390" y="555" width="250" height="42" rx="8"/>
+    <rect x="455" y="622" width="250" height="42" rx="8"/>
+  </g>
+</svg>

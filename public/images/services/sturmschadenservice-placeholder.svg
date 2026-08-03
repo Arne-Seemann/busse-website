@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Platzhalter Sturmschadenservice</title>
+  <desc id="desc">Abstrakter lokaler Platzhalter für Sturmschadenbeseitigung.</desc>
+  <rect width="1200" height="900" fill="#e7eadf"/>
+  <rect x="90" y="90" width="1020" height="720" rx="32" fill="#fffdf7" stroke="#d2cbbb" stroke-width="4"/>
+  <path d="M680 230 430 520h155l-65 185 250-300H615Z" fill="#9b6408"/>
+  <path d="M300 635c130-50 220-50 350 0s220 50 350 0" fill="none" stroke="#163f2a" stroke-width="26" stroke-linecap="round"/>
+  <path d="M335 430c80-70 170-100 270-92" fill="none" stroke="#5f735d" stroke-width="30" stroke-linecap="round"/>
+</svg>

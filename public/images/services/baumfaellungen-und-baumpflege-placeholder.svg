@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Platzhalter Baumpflege und Baumfällungen</title>
+  <desc id="desc">Abstrakter lokaler Platzhalter ohne reale Personen oder Marken.</desc>
+  <rect width="1200" height="900" fill="#e7eadf"/>
+  <rect x="90" y="90" width="1020" height="720" rx="32" fill="#fffdf7" stroke="#d2cbbb" stroke-width="4"/>
+  <path d="M600 190c-95 0-172 77-172 172 0 73 45 135 109 160v118h126V522c64-25 109-87 109-160 0-95-77-172-172-172Z" fill="#5f735d"/>
+  <path d="M600 300v340M510 370l90 85 92-100" stroke="#163f2a" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M390 690h420" stroke="#9b6408" stroke-width="20" stroke-linecap="round"/>
+</svg>

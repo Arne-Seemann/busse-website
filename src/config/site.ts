@@ -1,4 +1,4 @@
-import { siteConfigSchema } from "../schemas/site-config";
+import { siteConfigSchema } from "../schemas/site-config.ts";
 
 export const siteConfig = siteConfigSchema.parse({
   site: {
@@ -9,10 +9,44 @@ export const siteConfig = siteConfigSchema.parse({
     locale: "de-DE",
     url: "https://www.baumpflege-busse.de",
   },
+  seo: {
+    defaultTitle: "Baumpflege Busse GmbH",
+    titleTemplate: "%s | Baumpflege Busse GmbH",
+    defaultDescription:
+      "Baumpflege Busse GmbH in Porta Westfalica: fachgerechte Baumpflege, Baumfaellungen, Beratung, Landschaftspflege und Hilfe bei Sturmschaeden.",
+    defaultOgImage: "/images/seo/og-default.png",
+    themeColor: "#163f2a",
+    robotsDefault: "index, follow",
+    ogLocale: "de_DE",
+    manifest: {
+      display: "browser",
+      backgroundColor: "#f5f1e8",
+      icons: [
+        {
+          src: "/icon-192.png",
+          sizes: "192x192",
+          type: "image/png",
+        },
+        {
+          src: "/icon-512.png",
+          sizes: "512x512",
+          type: "image/png",
+        },
+      ],
+    },
+  },
   business: {
     legalName: "Baumpflege Busse GmbH",
     tagline: "Fachgerechte Baumpflege aus Porta Westfalica.",
     representative: "Tristan Busse",
+    profile: {
+      structuredData: {
+        enabled: true,
+        type: "LocalBusiness",
+        areaServed: "Kreis Minden-Luebbecke und Umgebung",
+        logoPath: "/favicon.svg",
+      },
+    },
   },
   contact: {
     email: "baumpflege-busse@gmx.net",
@@ -20,31 +54,61 @@ export const siteConfig = siteConfigSchema.parse({
     phoneDisplay: "0177 8998813",
   },
   address: {
-    street: "Eisberger Straße 209",
+    street: "Eisberger Strasse 209",
     postalCode: "32457",
     city: "Porta Westfalica",
     country: "Deutschland",
   },
   navigation: [
     {
-      label: "Startseite",
-      href: "/",
-    },
-    {
       label: "Leistungen",
       href: "/leistungen",
     },
     {
-      label: "Über uns",
-      href: "/#ueber-uns",
+      label: "Ueber uns",
+      href: "/ueber-uns",
     },
     {
-      label: "Kontakt",
-      href: "/#kontakt",
+      label: "Maschinenpark",
+      href: "/maschinenpark",
+    },
+    {
+      label: "Partner",
+      href: "/partner",
+    },
+    {
+      label: "Karriere",
+      href: "/karriere",
     },
   ],
   defaultCta: {
-    label: "Anfrage stellen",
-    href: "/#kontakt",
+    label: "Projekt anfragen",
+    href: "/kontakt",
+  },
+  header: {
+    showNavigation: true,
+    showDefaultCta: true,
+    contactLink: {
+      enabled: true,
+      type: "phone",
+      label: "24h-Notdienst",
+    },
+  },
+  footer: {
+    navigationLabel: "Wichtige Seiten",
+    contactLabel: "Kontakt",
+    legalLinks: [
+      {
+        label: "Impressum",
+        href: "/impressum",
+      },
+      {
+        label: "Datenschutz",
+        href: "/datenschutz",
+      },
+    ],
+  },
+  features: {
+    motion: true,
   },
 });

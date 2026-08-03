@@ -1,0 +1,425 @@
+---
+import { siteConfig } from "../config/site";
+import { featuredMachinery, machineryCategoryMeta, machineryGroups, machineryItems } from "../content/machinery";
+import Layout from "../layouts/Layout.astro";
+import MachineryGrid from "../components/machinery/MachineryGrid.astro";
+import FeatureGrid from "../components/sections/FeatureGrid.astro";
+import Hero from "../components/sections/Hero.astro";
+import ButtonLink from "../components/ui/ButtonLink.astro";
+import Card from "../components/ui/Card.astro";
+import Heading from "../components/ui/Heading.astro";
+import Section from "../components/ui/Section.astro";
+
+const phoneHref = `tel:${siteConfig.contact.phone}`;
+const emailHref = `mailto:${siteConfig.contact.email}`;
+
+const overviewItems = machineryGroups.map((group) => ({
+  title: group.title,
+  description: `${group.description} Enthalten: ${group.items.map((item) => item.name).join(", ")}.`,
+}));
+
+const serviceConnections = [
+  {
+    title: "Baumpflege und Fällungen",
+    description: "Hubarbeitsbuehne, Seilklettertechnik-nahe Ausrüstung, Motorsägen und Verkehrssicherung können je nach Situation relevant sein.",
+    href: "/leistungen/baumfaellungen-und-baumpflege",
+    linkLabel: "Zur Leistung Baumpflege",
+  },
+  {
+    title: "Boden- und Erdarbeiten",
+    description: "Stubbenfraese und Minibagger mit Anbaugeraeten stehen in Bezug zu Wurzel-, Stubben- und Standortarbeiten.",
+    href: "/leistungen/boden-und-erdarbeiten",
+    linkLabel: "Zu Boden- und Erdarbeiten",
+  },
+  {
+    title: "Hackschnitzel und Häckselarbeiten",
+    description: "Heizohack, Raupenhaecksler und weitere Häckseltechnik sind mit Häckselarbeiten und Hackschnitzeln verbunden.",
+    href: "/leistungen/hackschnitzel",
+    linkLabel: "Zu Hackschnitzeln",
+  },
+  {
+    title: "Sturmschadenservice",
+    description: "Bei Sturmschäden können Sicherung, Abfuhr, Baumarbeiten und passende Technik zusammenkommen.",
+    href: "/leistungen/sturmschadenservice",
+    linkLabel: "Zum Sturmschadenservice",
+  },
+];
+---
+
+<Layout
+  cmsPageSource="src/pages/maschinenpark.astro"
+  title="Maschinenpark"
+  description="Maschinenpark von Baumpflege Busse: eingesetzte Technik für Baumpflege, Fällarbeiten, Erdarbeiten, Häckselarbeiten, Transport und Verkehrssicherung."
+>
+  <main>
+    <Hero
+      eyebrow="Maschinenpark"
+      title="Passende Technik für unterschiedliche Aufgaben"
+      description="Je nach Aufgabe, Standort und Zugänglichkeit werden unterschiedliche Maschinen und Arbeitsverfahren eingesetzt. Die Auswahl richtet sich nach der fachlichen Einordnung vor Ort."
+      primaryAction={{ label: "Leistungen ansehen", href: "/leistungen" }}
+      secondaryAction={{ label: "Projekt anfragen", href: "/kontakt" }}
+      image={{
+        src: "/images/machinery/maschinenpark-hero-placeholder.svg",
+        alt: "Neutraler Platzhalter für den Maschinenpark von Baumpflege Busse",
+      }}
+      layout="split"
+      tone="default"
+      spacing="large"
+    />
+
+    <Section spacing="large" tone="muted" class="machinery-intro-section">
+      <div class="machinery-intro">
+        <div class="machinery-intro__content">
+          <Heading eyebrow="Einordnung" level={2} size="lg">Technik ersetzt nicht die fachliche Beurteilung</Heading>
+          <p>
+            Der Maschinenpark unterstützt sichere und strukturierte Arbeitsablaeufe rund um Baum, Forst, Grundstück und Material. Unterschiedliche Grundstücksgrößen, Zugänge, Untergruende und Umfelder erfordern unterschiedliche Loesungen.
+          </p>
+          <p>
+            Entscheidend bleibt die fachliche Einschaetzung: Nicht jeder Einsatz erfordert große Technik, und nicht jedes Gerät ist für jede Situation sinnvoll. Die Auswahl wird anhand der Aufgabe, der Zugänglichkeit und des Umfelds abgestimmt.
+          </p>
+        </div>
+        <Card class="machinery-intro__note" variant="outlined">
+          <p class="machinery-intro__note-label">Prüfhinweis</p>
+          <p>
+            Maschinenmodelle und technische Angaben werden aus der dokumentierten Quellseite übernommen und müssen vor Veröffentlichung aktuell bestätigt werden.
+          </p>
+        </Card>
+      </div>
+    </Section>
+
+    <FeatureGrid
+      id="maschinen-aufgabenbereiche"
+      eyebrow="Uebersicht"
+      title="Maschinen und Ausrüstung nach Aufgabenbereichen"
+      description="Die Kategorien halten den Maschinenpark übersichtlich, ohne für jede Maschine eine kuenstliche eigene Rubrik zu erzeugen."
+      items={overviewItems}
+      columns={3}
+      tone="default"
+      spacing="compact"
+    />
+
+    <Section spacing="large" tone="muted" class="featured-machinery-section">
+      <div class="section-header">
+        <Heading eyebrow="Wichtige Maschinen" level={2} size="lg">Ausführlicher dargestellte Technik</Heading>
+        <p>
+          Die folgenden Maschinen sind in der dokumentierten Maschinenparkseite mit konkretem Aufgabenbezug oder technischen Angaben hervorgehoben. Die Angaben bleiben vor Veröffentlichung zu bestätigen.
+        </p>
+      </div>
+
+      <ul class="featured-machinery-list">
+        {
+          featuredMachinery.map((item) => (
+            <li>
+              <Card class="featured-machinery-card" variant="default" padding="lg">
+                <article class="featured-machinery-card__layout">
+                  <figure class="featured-machinery-card__media">
+                    <img src={item.image.src} alt={item.image.alt} loading="lazy" decoding="async" />
+                  </figure>
+                  <div class="featured-machinery-card__content">
+                    <p class="featured-machinery-card__category">{machineryCategoryMeta[item.category].title}</p>
+                    <h3>{item.name}</h3>
+                    <p>{item.description}</p>
+                    <div class="featured-machinery-card__lists">
+                      <div>
+                        <p>Stichpunkte</p>
+                        <ul>
+                          {item.highlights.map((highlight) => (
+                            <li>{highlight}</li>
+                          ))}
+                        </ul>
+                      </div>
+                      {item.technicalDetails && item.technicalDetails.length > 0 && (
+                        <div>
+                          <p>Dokumentierte technische Angabe</p>
+                          <ul>
+                            {item.technicalDetails.map((detail) => (
+                              <li>{detail}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              </Card>
+            </li>
+          ))
+        }
+      </ul>
+    </Section>
+
+    <Section spacing="default" tone="default" class="machinery-overview-section">
+      <div class="section-header">
+        <Heading eyebrow="Maschinenbestand" level={2} size="lg">Vollständige Maschinenuebersicht</Heading>
+        <p>
+          Alle in der Migrationsmatrix dokumentierten Maschinen und Ausrüstungsgruppen sind hier mit Kategorie, Beschreibung, Stichpunkten, Bildplatzhalter und passenden Leistungsbezuegen erfasst.
+        </p>
+      </div>
+      <MachineryGrid groups={machineryGroups} />
+    </Section>
+
+    <Section spacing="compact" tone="muted" class="equipment-safety-section">
+      <div class="equipment-safety">
+        <div>
+          <Heading eyebrow="Ergänzende Ausrüstung" level={2} size="lg">Sicherheit, Transport und Kleingeraete mitdenken</Heading>
+          <p>
+            Neben den großen Maschinen sind Transport, Verkehrssicherung, Motorsägen, Spillwinde, Remarc LS EPS und Kleingeraete Teil der dokumentierten Ausrüstung. Diese Ausstattung unterstützt die eigentlichen Arbeiten, ersetzt aber nicht die fachliche Planung des Einsatzes.
+          </p>
+        </div>
+        <ul class="equipment-safety__list">
+          {
+            machineryItems
+              .filter((item) => ["allrad-sprinter", "motorsaegen", "spillwinde", "verkehrssicherung", "kleingeraete", "remarc"].includes(item.id))
+              .map((item) => (
+                <li>{item.name}</li>
+              ))
+          }
+        </ul>
+      </div>
+    </Section>
+
+    <FeatureGrid
+      eyebrow="Leistungsbezug"
+      title="Welche Leistung passt zur Technik?"
+      description="Maschinen werden nicht isoliert angeboten, sondern im Zusammenhang mit konkreten Arbeiten rund um Baum, Boden, Material und Sicherheit eingesetzt."
+      items={serviceConnections}
+      columns={4}
+      tone="default"
+      spacing="compact"
+      action={{ label: "Alle Leistungen ansehen", href: "/leistungen" }}
+    />
+
+    <Section spacing="compact" tone="muted" class="machinery-note-section">
+      <Card class="machinery-note" variant="outlined" padding="lg">
+        <Heading eyebrow="Hinweis zur Technik" level={2} size="md">Auswahl nach Aufgabe, Zugänglichkeit und Umfeld</Heading>
+        <p>
+          Welche Maschine oder welches Arbeitsverfahren sinnvoll ist, hängt von Aufgabe, Zugänglichkeit, Untergrund, Umfeld und Sicherheitsanforderungen ab. Nicht jeder Einsatz erfordert große Technik. Vor Ort wird geprüft, welches Vorgehen fachlich sinnvoll ist.
+        </p>
+      </Card>
+    </Section>
+
+    <Section spacing="default" tone="default" class="machinery-contact-section">
+      <div class="machinery-contact-section__content site-cta-panel">
+        <Heading eyebrow="Kontakt" level={2} size="lg">Sie möchten den passenden Einsatz besprechen?</Heading>
+        <p>
+          Schildern Sie kurz die Situation vor Ort. Baumpflege Busse stimmt mit Ihnen ab, welche Arbeiten und welches Vorgehen sinnvoll sind.
+        </p>
+        <div class="machinery-contact-section__actions" aria-label="Kontaktmöglichkeiten">
+          <ButtonLink href={phoneHref} variant="secondary">Jetzt anrufen</ButtonLink>
+          <ButtonLink href={emailHref} variant="ghost">E-Mail schreiben</ButtonLink>
+          <ButtonLink href="/leistungen" variant="ghost">Leistungen ansehen</ButtonLink>
+        </div>
+      </div>
+    </Section>
+  </main>
+</Layout>
+
+<style>
+  .section-header,
+  .machinery-contact-section__content {
+    display: grid;
+    gap: var(--space-4);
+    max-width: var(--container-md);
+  }
+
+  .section-header p,
+  .machinery-intro__content p,
+  .equipment-safety p,
+  .machinery-note p,
+  .machinery-contact-section__content p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .machinery-intro,
+  .equipment-safety {
+    display: grid;
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .machinery-intro__content,
+  .equipment-safety > div {
+    display: grid;
+    gap: var(--space-4);
+    max-width: var(--container-md);
+  }
+
+  :global(.machinery-intro__note) {
+    align-self: start;
+  }
+
+  .machinery-intro__note p {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+
+  .machinery-intro__note-label {
+    margin-block-end: var(--space-3) !important;
+    color: var(--color-primary) !important;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .featured-machinery-list {
+    display: grid;
+    gap: var(--space-5);
+    margin: var(--space-6) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .featured-machinery-list li {
+    min-width: 0;
+  }
+
+  :global(.featured-machinery-card) {
+    padding: clamp(var(--space-5), 3vw, var(--space-8));
+  }
+
+  .featured-machinery-card__layout {
+    display: grid;
+    gap: var(--space-5);
+    align-items: center;
+  }
+
+  .featured-machinery-card__media {
+    margin: 0;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-muted);
+  }
+
+  .featured-machinery-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .featured-machinery-card__content {
+    display: grid;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .featured-machinery-card__content h3,
+  .featured-machinery-card__content p,
+  .featured-machinery-card__lists p {
+    margin: 0;
+  }
+
+  .featured-machinery-card__content h3 {
+    color: var(--color-heading);
+    font-size: var(--font-size-2xl);
+    overflow-wrap: anywhere;
+  }
+
+  .featured-machinery-card__content > p:not(.featured-machinery-card__category),
+  .featured-machinery-card__lists li {
+    color: var(--color-text-muted);
+  }
+
+  .featured-machinery-card__category,
+  .featured-machinery-card__lists p {
+    color: var(--color-primary);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .featured-machinery-card__lists {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .featured-machinery-card__lists div {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .featured-machinery-card__lists ul,
+  .equipment-safety__list {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding-inline-start: var(--space-5);
+  }
+
+  .equipment-safety__list {
+    padding: clamp(var(--space-5), 2.5vw, var(--space-6));
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: 0 8px 24px rgb(16 38 27 / 0.08);
+    color: var(--color-text-muted);
+  }
+
+  :global(#maschinen-aufgabenbereiche .card) {
+    padding: clamp(var(--space-5), 2.2vw, var(--space-6));
+  }
+
+  :global(#maschinen-aufgabenbereiche .feature-card),
+  :global(#maschinen-aufgabenbereiche .feature-card__body) {
+    gap: var(--space-3);
+  }
+
+  :global(#maschinen-aufgabenbereiche .feature-card h3) {
+    font-size: var(--font-size-lg);
+  }
+
+  :global(.machinery-note) {
+    max-width: var(--container-md);
+  }
+
+  .machinery-note p {
+    margin-block-start: var(--space-4);
+  }
+
+  .machinery-contact-section :global(.heading-eyebrow) {
+    color: color-mix(in srgb, var(--color-primary-contrast) 78%, transparent);
+  }
+
+  .machinery-contact-section__content p {
+    color: color-mix(in srgb, var(--color-primary-contrast) 86%, transparent);
+  }
+
+  .machinery-contact-section__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  @media (max-width: 36rem) {
+    .machinery-contact-section__actions :global(.button) {
+      width: 100%;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .machinery-intro,
+    .equipment-safety {
+      grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.85fr);
+      gap: clamp(var(--space-6), 4vw, var(--space-10));
+    }
+  }
+
+  @media (min-width: 44rem) {
+    .featured-machinery-card__layout {
+      grid-template-columns: minmax(15rem, 0.72fr) minmax(0, 1.28fr);
+    }
+
+    .featured-machinery-list li:nth-child(even) .featured-machinery-card__media {
+      order: 2;
+    }
+  }
+
+  @media (min-width: 72rem) {
+    .featured-machinery-card__lists {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
+  }
+</style>

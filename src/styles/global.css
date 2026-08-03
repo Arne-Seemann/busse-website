@@ -1,4 +1,4 @@
-﻿@import "./tokens.css";
+@import "./tokens.css";
 
 *,
 *::before,
@@ -95,9 +95,95 @@ p {
 
 ::selection {
   background: var(--color-primary);
-  color: var(--color-primary-contrast);
+  color: var(--color-surface-inverse-text);
 }
 
+.site-cta-panel {
+  display: grid;
+  gap: var(--space-4);
+  max-width: var(--container-lg);
+  margin-inline: auto;
+  padding: clamp(var(--space-6), 4vw, var(--space-10));
+  border-radius: var(--radius-lg);
+  background: var(--color-primary);
+  color: var(--color-surface-inverse-text);
+  box-shadow: var(--shadow-md);
+}
+
+.site-cta-panel.site-cta-panel.site-cta-panel {
+  max-width: var(--container-lg);
+}
+
+.site-cta-panel :where(h1, h2, h3, h4, h5, h6),
+.site-cta-panel :where(.heading) {
+  color: var(--color-surface-inverse-text);
+}
+
+.site-cta-panel :where(p) {
+  color: var(--color-surface-inverse-muted);
+}
+
+.site-cta-panel :where(.heading-eyebrow) {
+  color: var(--color-surface-inverse-subtle);
+}
+
+
+html.motion-enabled .motion-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity var(--duration-reveal) var(--easing-reveal),
+    transform var(--duration-reveal) var(--easing-reveal);
+  transition-delay: var(--motion-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+html.motion-enabled .motion-reveal[data-motion="image"] {
+  transform: translateY(22px) scale(0.98);
+}
+
+html.motion-enabled .motion-reveal[data-motion="cta"] {
+  transform: translateY(22px);
+}
+
+html.motion-enabled .motion-reveal.motion-reveal--visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  will-change: auto;
+}
+
+.motion-image-hover {
+  overflow: hidden;
+}
+
+.motion-image-hover img {
+  transition: transform 180ms var(--easing-standard);
+  transform-origin: center;
+}
+
+.motion-image-hover:hover img,
+.motion-image-hover:focus-within img {
+  transform: scale(1.02);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.motion-enabled .motion-reveal,
+  html.motion-enabled .motion-reveal[data-motion="image"],
+  html.motion-enabled .motion-reveal[data-motion="cta"] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    transition-delay: 0ms;
+    will-change: auto;
+  }
+
+  .motion-image-hover img,
+  .motion-image-hover:hover img,
+  .motion-image-hover:focus-within img {
+    transform: none;
+    transition: none;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

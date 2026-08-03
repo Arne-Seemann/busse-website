@@ -63,3 +63,18 @@ Die gemeinsame Variantensprache fuer Sections lautet:
 - `spacing`: `compact`, `default`, `large`
 
 Aeltere `Section`-Props wie `background="primary"` und `spacing="md"` bleiben fuer bestehende Aufrufe rueckwaertskompatibel, neue Sections sollen aber die gemeinsame Sprache verwenden.
+
+## Technische SEO- und Release-Basis
+
+Technische Metadaten werden zentral im Layout gerendert. `src/config/site.ts` ist die Single Source of Truth fuer Site-URL, Default-Description, Title-Template, Theme-Color und Default-OG-Bild; `src/schemas/site-config.ts` validiert diese oeffentlichen Werte. `astro.config.mjs` importiert dieselbe Site-URL, damit Canonicals und statische Endpunkte konsistent bleiben.
+
+Sitemap, robots.txt und Web-App-Manifest werden als statische Astro-Endpunkte unter `src/pages/` erzeugt. Die Sitemap importiert die Service-Daten und enthaelt nur indexierbare fachliche Zielrouten. Rechtsseiten mit noindex und die 404-Seite werden nicht aufgenommen.
+
+Strukturierte Daten werden als globales LocalBusiness-JSON-LD im Layout ausgegeben und duerfen nur bestaetigte zentrale Daten verwenden. Spezifische Schemas wie FAQ, JobPosting, Review, Service oder Breadcrumb werden nicht ohne belegten Bedarf ergaenzt.
+## Blueprint-Metadaten und Site-Konfiguration
+
+Blueprint-interne Metadaten liegen getrennt von der oeffentlichen Website-Konfiguration in `src/config/blueprint-metadata.ts`. Diese Datei beschreibt interne Marker, erwartete Template-Dateien und erlaubte Initialisierungsziele. Sie ist keine kundenseitige Konfiguration.
+
+`src/config/site.ts` bleibt die laufende oeffentliche Site-Konfiguration. Sie enthaelt keine internen Blueprint-Regeln, sondern nur Werte, die fuer Rendering, SEO, Header, Footer, Kontakt, optionales Business-Profil und vorhandene Feature-Flags benoetigt werden.
+
+Structured Data ist optional. Das Layout rendert JSON-LD nur, wenn `siteConfig.business.profile.structuredData.enabled` gesetzt ist. Ein lokaler Betrieb, eine physische Adresse, ein Notdienst und eine hervorgehobene Telefonnummer sind keine universellen Architekturannahmen.

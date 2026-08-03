@@ -6,22 +6,27 @@ Ziel ist eine professionelle, responsive und wartbare Website fuer die Baumpfleg
 
 ## 2. Aktueller Ausgangsstand
 
-Das Projekt basiert auf einem Astro-Blueprint. Die technische Grundlage ist vorhanden: Layout, Header, Footer, Site-Konfiguration, Design-Tokens, UI-Primitives und die generischen Sections `Hero`, `FeatureGrid` und `ImageText`.
+Das Projekt basiert auf einem Astro-Blueprint. Die technische Grundlage ist vorhanden: Layout, Header, Footer, Site-Konfiguration, Design-Tokens, UI-Primitives, die generischen Sections `Hero`, `FeatureGrid` und `ImageText` sowie zentrale Datenquellen fuer Services und Qualifikationen unter `src/content/`.
 
 Die Startseite wurde in eine erste echte Kundenfassung ueberfuehrt. Die Route `/leistungen` ist als technisch und gestalterisch vollstaendige erste Leistungsseite umgesetzt. Sichtbare Blueprint-Demo-Inhalte auf Startseite und Leistungsseite wurden entfernt. Echte Bilder, weitere Unterseiten und rechtlich gepruefte Texte fehlen noch.
 
+Der vollstaendige Umfang der bestehenden Website wurde in `docs/content-migration.md` erfasst. Diese Migrationsmatrix ist ab sofort die verbindliche Grundlage fuer weitere Seitenumsetzungen.
+
 ## 3. Empfohlene Sitemap
 
-Fuer die erste Website-Version bleibt folgende Struktur sinnvoll:
+Fuer die vollstaendige Migration bleibt folgende Struktur sinnvoll:
 
 - `/` - umgesetzt
-- `/leistungen` - umgesetzt
-- `/ueber-uns` - offen
-- `/kontakt` - offen
+- `/leistungen` - umgesetzt, verlinkt alle Detailseiten
+- `/ueber-uns` - umgesetzt, inhaltlich pruefpflichtig
+- `/maschinenpark` - umgesetzt, technische Angaben pruefpflichtig
+- `/partner` - umgesetzt, Partnerbeziehung und RAL-GZ-Angaben pruefpflichtig
+- `/karriere` - umgesetzt, Stellenstatus, Bewerbungsweg und Formular-Backend pruefpflichtig
+- `/kontakt` - umgesetzt, Formularuebermittlung und Datenschutzfreigabe offen
 - `/impressum` - technische Platzhalterseite, rechtlich offen
 - `/datenschutz` - technische Platzhalterseite, rechtlich offen
 
-Die Hauptnavigation verweist auf `/leistungen`. `Ueber uns` und `Kontakt` bleiben bis zur Unterseitenumsetzung funktionierende Startseitenanker: `/#ueber-uns` und `/#kontakt`.
+Zusaetzlich sind elf Leistungsdetailseiten unter `/leistungen/...` technisch umgesetzt und werden statisch aus zentralen Service-Daten generiert. Die Hauptnavigation verweist aktuell auf `/leistungen`, `/ueber-uns`, `/maschinenpark`, `/partner` und `/karriere`. Kontakt ist als hervorgehobener Header-CTA umgesetzt; das Logo fuehrt zur Startseite.
 
 ## 4. Startseitenstruktur
 
@@ -29,11 +34,12 @@ Die Hauptnavigation verweist auf `/leistungen`. `Ueber uns` und `Kontakt` bleibe
 2. Hauptleistungen
 3. Ueber Baumpflege Busse
 4. Fachliche Kompetenz
-5. Einsatzgebiet
-6. Kontaktabschluss
-7. Footer
+5. Weitere Einblicke zu Maschinenpark, Partner und Karriere
+6. Einsatzgebiet
+7. Kontaktabschluss
+8. Footer
 
-Diese Struktur vermeidet Dopplungen: Leistungen erklaeren das Angebot, der Unternehmensabschnitt schafft Vertrauen, Kompetenz nennt Qualifikationen und Arbeitsweise, Einsatzgebiet klaert die regionale Verortung, Kontakt loest die Anfrage aus.
+Diese Struktur vermeidet Dopplungen: Leistungen erklaeren das Angebot, der Unternehmensabschnitt schafft Vertrauen, Kompetenz nennt Qualifikationen und Arbeitsweise, weitere Einblicke fuehren zu vorhandenen Unterseiten, Einsatzgebiet klaert die regionale Verortung, Kontakt loest die Anfrage aus.
 
 ## 5. Inhaltsmatrix
 
@@ -80,11 +86,10 @@ Aktuell zwingend fehlt keine weitere generische Section fuer Startseite oder Lei
 
 ## 8. Prioritaeten
 
-1. Unterseite `/ueber-uns` mit vorhandenen Unternehmensinhalten, Qualifikationen und Platzhalterbildern aufbauen.
-2. Unterseite `/kontakt` erstellen und klaeren, ob ein Formular gewuenscht und datenschutzrechtlich abgedeckt ist.
-3. Echte Fotos und Logo einpflegen.
-4. Rechtliche Seiten mit geprueften Angaben fertigstellen.
-5. SEO-, Accessibility-, Performance- und Release-Pruefungen abschliessen.
+1. Vollstaendigen visuellen Responsive-, Accessibility- und Polish-Pass im Browser ausfuehren.
+2. Startseite und `/leistungen` redaktionell final auf vollstaendigen Altumfang pruefen.
+3. Rechtliche Seiten mit geprueften Angaben fertigstellen.
+4. Rechtsseiten und finalen Release-Pass nach Freigabe ausfuehren.
 
 ## 9. Design-Grundrichtung
 
@@ -142,8 +147,12 @@ Status: umgesetzt als erste Kundenfassung.
 ### Phase 2 - Seitenstruktur
 
 - `/leistungen`: umgesetzt
-- `/ueber-uns`: offen
-- `/kontakt`: offen
+- `/ueber-uns`: umgesetzt, inhaltlich pruefpflichtig
+- `/kontakt`: umgesetzt, Formularuebermittlung und Datenschutzfreigabe offen
+- `/maschinenpark`: umgesetzt, technische Angaben pruefpflichtig
+- `/partner`: umgesetzt, Partnerbeziehung und RAL-GZ-Angaben pruefpflichtig
+- `/karriere`: umgesetzt, Stellenstatus, Bewerbungsweg und Formular-Backend pruefpflichtig
+- Leistungsdetailseiten: technisch umgesetzt
 
 ### Phase 3 - Vertrauens- und Zusatzinhalte
 
@@ -190,6 +199,31 @@ Status: offen.
 - Echte Fotos fehlen.
 - Logo oder finale Wortmarke fehlen.
 - Finale Leistungsredaktion fehlt.
-- Unterseiten `/ueber-uns` und `/kontakt` sind noch nicht umgesetzt.
+- Formularuebermittlung, Datenschutzfreigabe, Erreichbarkeitszeiten und Einsatzgebietsgrenzen fuer `/kontakt` sind pruefpflichtig.
+- Stellenstatus, Anforderungen, Arbeitszeit, Weiterbildung, Bewerbungsadresse, Datenschutzfreigabe und Backend-Anbindung fuer die Direktbewerbung auf `/karriere` sind pruefpflichtig.
+- Partnerbeziehung, RAL-GZ-Angaben und externe URL fuer `/partner` sind pruefpflichtig.
+- Elf Leistungsdetailseiten sind technisch umgesetzt und inhaltlich weiterhin pruefpflichtig.
+- Vollstaendige Migrationsmatrix liegt in `docs/content-migration.md`.
 - Einsatzgebiet ist bewusst nur regional und ohne erfundene Ortsliste beschrieben.
 - `docs/implementation/019-client-project-planning.md` fehlt im aktuellen Arbeitsbaum.
+
+
+
+
+### Stand nach Iteration 031
+
+- Navigation wurde bereinigt: Logo als Startseitenlink, flache Hauptnavigation fuer Inhaltsseiten, Kontakt als hervorgehobener CTA.
+- Footer wurde als Unternehmensblock, wichtige Seiten, Kontaktblock sowie Recht unten bestaetigt.
+- CTA-Vokabular wurde reduziert: Projektanfragen laufen ueber `/kontakt`, Leistungslinks ueber `/leistungen`, direkte Telefon-/E-Mail-Links bleiben klar benannt.
+- Startseite enthaelt einen kompakten Verweisblock zu Maschinenpark, Partner und Karriere.
+- Projektweite HTML- und interne-Link-Pruefung ueber `dist` war erfolgreich; 20 statische Seiten werden gebaut.
+- Visuelle Browser-Viewport-Pruefung konnte in dieser Sitzung mangels Browser-REPL nicht ausgefuehrt werden; statische Responsive-Pruefung ergab keine festen Breiten-/Hoehenrisiken.
+### Stand nach Iteration 032
+
+- `astro.config.mjs` nutzt `siteConfig.site.url` als zentrale Site-URL.
+- Das zentrale Layout rendert Canonical, Robots, Open Graph, Twitter/X Card, Theme-Color, Favicon-/Manifest-Links und LocalBusiness-JSON-LD.
+- `/sitemap.xml`, `/robots.txt` und `/site.webmanifest` werden als statische Astro-Endpunkte erzeugt.
+- `/404.html` ist als technische noindex-Fehlerseite umgesetzt.
+- Lokale Favicons, Manifest-Icons und ein vorlaeufiges 1200x630-OG-Bild liegen im `public/`-Bereich.
+- Der Release-Checker prueft neben Blueprint-Platzhaltern nun auch zentrale technische SEO-Basisdateien und Layout-Metadaten.
+- Release bleibt ausschliesslich wegen Impressum und Datenschutz blockiert.

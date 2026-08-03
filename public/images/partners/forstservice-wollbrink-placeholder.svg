@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-labelledby="title desc">
+  <title id="title">Forstservice Wollbrink Platzhalter</title>
+  <desc id="desc">Neutraler lokaler Logo-Platzhalter ohne echtes Markenlogo.</desc>
+  <rect width="900" height="600" rx="24" fill="#f6f2ea"/>
+  <rect x="72" y="72" width="756" height="456" rx="18" fill="#eef3ec" stroke="#c9d8c3" stroke-width="6"/>
+  <circle cx="300" cy="275" r="96" fill="#6f8e64"/>
+  <circle cx="250" cy="238" r="62" fill="#8fac80"/>
+  <circle cx="354" cy="226" r="68" fill="#4f7352"/>
+  <path d="M302 360 L302 210" stroke="#274331" stroke-width="22" stroke-linecap="round"/>
+  <path d="M302 290 C255 282 222 250 210 210" stroke="#274331" stroke-width="16" stroke-linecap="round" fill="none"/>
+  <path d="M302 312 C354 304 390 270 410 226" stroke="#274331" stroke-width="16" stroke-linecap="round" fill="none"/>
+  <rect x="455" y="210" width="250" height="18" rx="9" fill="#274331" opacity=".9"/>
+  <rect x="455" y="260" width="315" height="18" rx="9" fill="#6f8e64"/>
+  <rect x="455" y="310" width="285" height="18" rx="9" fill="#6f8e64" opacity=".75"/>
+  <rect x="455" y="382" width="190" height="42" rx="21" fill="#f3b35b"/>
+</svg>

@@ -1,12 +1,10 @@
 ---
-import type { ButtonVariant } from "../../types/component-variants";
+import type { ButtonVariant, SectionSpacing, SectionTone } from "../../types/component-variants";
 import ButtonLink from "../ui/ButtonLink.astro";
 import Heading from "../ui/Heading.astro";
 import Section from "../ui/Section.astro";
 
 type ImagePosition = "left" | "right";
-type SectionTone = "default" | "muted" | "accent" | "dark";
-type SectionSpacing = "compact" | "default" | "large";
 
 interface ImageTextImage {
   src: string;
@@ -35,6 +33,11 @@ interface Props {
   tone?: SectionTone;
   spacing?: SectionSpacing;
   action?: ImageTextAction;
+  cmsId?: string;
+  cmsSource?: string;
+  cmsFields?: string;
+  cmsVariants?: string;
+  cmsLabel?: string;
 }
 
 const {
@@ -47,7 +50,12 @@ const {
   tone = "default",
   spacing = "default",
   action,
-} = Astro.props;
+  cmsId,
+  cmsSource,
+  cmsFields,
+  cmsVariants,
+  cmsLabel,
+} = Astro.props as Props;
 
 const trimmedId = id?.trim();
 const trimmedTitle = title.trim();
@@ -91,6 +99,7 @@ const normalizeAction = (sectionAction: ImageTextAction | undefined): Normalized
 };
 
 const normalizedAction = normalizeAction(action);
+const cmsEnabled = Boolean(cmsId);
 const hasEyebrow = Boolean(eyebrow?.trim());
 const classes = [
   "image-text-section",
@@ -99,19 +108,30 @@ const classes = [
 ].join(" ");
 ---
 
-<Section id={trimmedId || undefined} tone={tone} spacing={spacing} class={classes}>
+<Section
+  id={trimmedId || undefined}
+  tone={tone}
+  spacing={spacing}
+  class={classes}
+  cmsComponent={cmsEnabled ? "ImageText" : undefined}
+  cmsId={cmsId}
+  cmsSource={cmsSource}
+  cmsFields={cmsFields}
+  cmsVariants={cmsVariants}
+  cmsLabel={cmsLabel}
+>
   <div class="image-text-section__layout">
-    <div class="image-text-section__content">
-      <Heading level={2} size="lg" eyebrow={hasEyebrow ? eyebrow?.trim() : undefined}>
+    <div class="image-text-section__content motion-reveal" data-motion="block">
+      <Heading level={2} size="lg" eyebrow={hasEyebrow ? eyebrow?.trim() : undefined} cmsEyebrowField={cmsEnabled ? "eyebrow" : undefined} cmsField={cmsEnabled ? "title" : undefined}>
         {trimmedTitle}
       </Heading>
 
-      <p class="image-text-section__text">{trimmedText}</p>
+      <p class="image-text-section__text" data-cms-field={cmsEnabled ? "text" : undefined}>{trimmedText}</p>
 
       {
         normalizedAction && (
           <div class="image-text-section__action">
-            <ButtonLink href={normalizedAction.href} variant={normalizedAction.variant}>
+            <ButtonLink href={normalizedAction.href} variant={normalizedAction.variant} cmsField={cmsEnabled ? "action.label" : undefined}>
               {normalizedAction.label}
             </ButtonLink>
           </div>
@@ -119,8 +139,8 @@ const classes = [
       }
     </div>
 
-    <figure class="image-text-section__media">
-      <img src={imageSrc} alt={imageAlt} loading="lazy" decoding="async" />
+    <figure class="image-text-section__media motion-reveal motion-image-hover" data-motion="image" data-cms-field={cmsEnabled ? "image" : undefined}>
+      <img src={imageSrc} alt={imageAlt} loading="lazy" decoding="async" data-cms-field={cmsEnabled ? "image.alt" : undefined} />
     </figure>
   </div>
 </Section>
@@ -139,13 +159,13 @@ const classes = [
 
   .image-text-section__layout {
     display: grid;
-    gap: clamp(var(--space-8), 6vw, var(--space-16));
+    gap: clamp(var(--space-6), 5vw, var(--space-12));
     align-items: center;
   }
 
   .image-text-section__content {
     display: grid;
-    gap: var(--space-6);
+    gap: var(--space-5);
     max-width: var(--container-md);
   }
 
@@ -153,8 +173,8 @@ const classes = [
     max-width: var(--content-measure);
     margin: 0;
     color: var(--image-text-copy-color);
-    font-size: var(--font-size-lg);
-    line-height: var(--line-height-relaxed);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-normal);
   }
 
   :global(.image-text-section.image-text-section) :global(.heading-eyebrow) {
@@ -172,6 +192,7 @@ const classes = [
     min-width: 0;
     margin: 0;
     overflow: hidden;
+    aspect-ratio: 16 / 11;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     background: var(--color-surface-muted);
@@ -181,12 +202,13 @@ const classes = [
   .image-text-section__media img {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
   }
 
   @media (min-width: 56rem) {
     .image-text-section__layout {
-      grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.9fr);
+      grid-template-columns: minmax(0, 0.95fr) minmax(20rem, 1.05fr);
     }
 
     .image-text-section__media {

@@ -1,0 +1,381 @@
+---
+import type { Service, ServiceSection } from "../../content/services";
+import { getRelatedServices } from "../../content/services";
+import { siteConfig } from "../../config/site";
+import ButtonLink from "../ui/ButtonLink.astro";
+import Card from "../ui/Card.astro";
+import Heading from "../ui/Heading.astro";
+import Section from "../ui/Section.astro";
+
+interface Props {
+  service: Service;
+}
+
+const { service } = Astro.props;
+const relatedServices = getRelatedServices(service);
+const phoneHref = `tel:${siteConfig.contact.phone}`;
+const emailHref = `mailto:${siteConfig.contact.email}`;
+
+const getSectionId = (section: ServiceSection) =>
+  section.id ?? section.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+---
+
+<Section spacing="compact" tone="default" class="service-intro-section">
+  <div class="service-intro motion-reveal" data-motion="block">
+    {service.intro.map((paragraph) => <p>{paragraph}</p>)}
+
+    {
+      service.highlights && (
+        <Card padding="lg" class="service-highlights">
+          <h2>Auf einen Blick</h2>
+          <ul>
+            {service.highlights.map((item) => <li>{item}</li>)}
+          </ul>
+        </Card>
+      )
+    }
+  </div>
+</Section>
+
+{
+  service.sections.map((section, index) => (
+    <Section
+      id={getSectionId(section)}
+      spacing="compact"
+      tone={index % 2 === 0 ? "muted" : "default"}
+      class="service-content-section"
+    >
+      {section.type === "text" && (
+        <div class="service-text-block">
+          <Heading level={2} size="lg">{section.title}</Heading>
+          <div class="service-copy motion-reveal" data-motion="block">
+            {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+        </div>
+      )}
+
+      {section.type === "bulletList" && (
+        <div class="service-text-block">
+          <Heading level={2} size="lg">{section.title}</Heading>
+          {section.intro && <p class="service-section-intro">{section.intro}</p>}
+          <Card padding="lg" class="service-list-card">
+            <ul>
+              {section.items.map((item) => <li>{item}</li>)}
+            </ul>
+          </Card>
+        </div>
+      )}
+
+      {section.type === "imageText" && (
+        <div class="service-image-text">
+          <div class="service-image-text__content motion-reveal" data-motion="block">
+            <Heading level={2} size="lg">{section.title}</Heading>
+            <p>{section.text}</p>
+          </div>
+          <figure class="service-image-text__media motion-reveal motion-image-hover" data-motion="image">
+            <img src={section.image.src} alt={section.image.alt} loading="lazy" decoding="async" />
+          </figure>
+        </div>
+      )}
+
+      {section.type === "notice" && (
+        <Card padding="lg" class="service-notice-card">
+          <h2>{section.title}</h2>
+          <p>{section.text}</p>
+        </Card>
+      )}
+    </Section>
+  ))
+}
+
+{
+  service.notice && (
+    <Section spacing="compact" tone="default" class="service-notice-section">
+      <Card padding="lg" class="service-notice-card">
+        <h2>Hinweis</h2>
+        <p>{service.notice}</p>
+      </Card>
+    </Section>
+  )
+}
+
+<Section spacing="compact" tone="muted" class="related-services-section">
+  <div class="related-services">
+    <header class="related-services__header motion-reveal" data-motion="block">
+      <Heading eyebrow="Verwandte Leistungen" level={2} size="lg">Weitere passende Themen</Heading>
+      <p>Diese Leistungen stehen fachlich in direktem Zusammenhang mit {service.shortTitle}.</p>
+    </header>
+    <ul class="related-services__list">
+      {
+        relatedServices.map((relatedService) => (
+          <li>
+            <Card padding="lg" class="related-services__card related-services__card--linked" interactive>
+              <a class="related-services__link" href={`/leistungen/${relatedService.slug}`}>
+                <div class="related-services__body">
+                  <h3 class="related-services__title">{relatedService.shortTitle}</h3>
+                  <p class="related-services__description">{relatedService.description}</p>
+                </div>
+                <span class="related-services__more">
+                  Mehr zu {relatedService.shortTitle}
+                  <span class="related-services__arrow" aria-hidden="true">→</span>
+                </span>
+              </a>
+            </Card>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Section>
+
+<Section id="kontakt" spacing="default" tone="default" class="service-contact-section">
+  <div class="service-contact site-cta-panel">
+    <Heading eyebrow="Kontakt" level={2} size="lg">Sie möchten diese Leistung anfragen?</Heading>
+    <p>
+      Schildern Sie kurz die Situation vor Ort. Baumpflege Busse stimmt mit Ihnen die nächsten sinnvollen Schritte ab.
+    </p>
+    {service.slug === "sturmschadenservice" && <p class="service-contact__notice">24-Stunden-Notdienst bei Sturmschäden</p>}
+    {service.contactHint && <p>{service.contactHint}</p>}
+    <div class="service-contact__actions" aria-label="Kontaktmöglichkeiten">
+      <ButtonLink href={phoneHref} variant="secondary">Jetzt anrufen</ButtonLink>
+      <ButtonLink href={emailHref} variant="ghost">E-Mail schreiben</ButtonLink>
+    </div>
+  </div>
+</Section>
+
+<style>
+  :global(.service-intro-section) {
+    padding-block-start: clamp(var(--space-8), 4vw, var(--space-10));
+    padding-block-end: clamp(var(--space-8), 4vw, var(--space-12));
+  }
+
+  :global(.service-content-section) {
+    padding-block: clamp(var(--space-8), 5vw, var(--space-12));
+  }
+
+  :global(.service-notice-section) {
+    padding-block: clamp(var(--space-6), 4vw, var(--space-10));
+  }
+
+  :global(.related-services-section) {
+    padding-block: clamp(var(--space-8), 5vw, var(--space-12));
+  }
+
+
+  .service-intro,
+  .service-text-block,
+  .related-services,
+  .service-contact {
+    display: grid;
+    gap: var(--space-4);
+    max-width: var(--container-lg);
+  }
+
+  .service-intro,
+  .service-text-block,
+  .service-contact {
+    max-width: var(--container-md);
+  }
+
+  .service-intro > p,
+  .service-copy p,
+  .service-section-intro,
+  .service-image-text__content p,
+  .related-services__header p,
+  .related-services__card p,
+  .service-contact p,
+  .service-notice-card p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-normal);
+  }
+
+  .service-copy {
+    display: grid;
+    gap: var(--space-3);
+    max-width: var(--content-measure);
+  }
+
+  .service-highlights {
+    max-width: var(--container-sm);
+    border-color: color-mix(in srgb, var(--color-primary) 20%, var(--color-border));
+  }
+
+  .service-highlights.service-highlights,
+  .service-list-card.service-list-card,
+  .service-notice-card.service-notice-card {
+    padding: clamp(var(--space-5), 3vw, var(--space-8));
+  }
+
+  .service-highlights h2,
+  .service-notice-card h2,
+  .related-services__card h3 {
+    margin: 0 0 var(--space-3);
+    color: var(--color-heading);
+    font-size: var(--font-size-xl);
+    line-height: var(--line-height-tight);
+  }
+
+  .service-highlights ul,
+  .service-list-card ul {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding-inline-start: var(--space-5);
+    color: var(--color-text-muted);
+    line-height: 1.55;
+  }
+
+  .service-highlights li::marker,
+  .service-list-card li::marker {
+    color: var(--color-primary);
+  }
+
+  .service-image-text {
+    display: grid;
+    gap: clamp(var(--space-5), 4vw, var(--space-10));
+    align-items: center;
+  }
+
+  .service-image-text__content {
+    display: grid;
+    gap: var(--space-4);
+    max-width: var(--container-sm);
+  }
+
+  .service-image-text__media {
+    margin: 0;
+    overflow: hidden;
+    aspect-ratio: 16 / 11;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-muted);
+    box-shadow: var(--shadow-md);
+  }
+
+  .service-image-text__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .related-services__header {
+    display: grid;
+    gap: var(--space-3);
+    max-width: var(--container-md);
+  }
+
+  .related-services__list {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .related-services__card {
+    height: 100%;
+  }
+
+  .related-services__card--linked {
+    cursor: pointer;
+  }
+
+  .related-services__link {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .related-services__link:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  .related-services__body {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .related-services__title {
+    display: block;
+    font-weight: var(--font-weight-bold);
+  }
+
+  .related-services__more {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    align-self: flex-start;
+    margin-block-start: auto;
+    color: color-mix(in srgb, var(--color-primary) 82%, var(--color-text-muted));
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.2em;
+  }
+
+  .related-services__link:hover .related-services__more,
+  .related-services__link:focus-visible .related-services__more {
+    color: var(--color-primary-hover);
+  }
+
+  .related-services__arrow {
+    display: inline-block;
+    line-height: 1;
+    transition: transform var(--duration-normal) var(--easing-standard);
+  }
+
+  .related-services__link:hover .related-services__arrow,
+  .related-services__link:focus-visible .related-services__arrow {
+    transform: translateX(0.18rem);
+  }
+
+  .service-contact :global(.heading-eyebrow) {
+    color: color-mix(in srgb, var(--color-primary-contrast) 78%, transparent);
+  }
+
+  .service-contact p {
+    max-width: var(--container-sm);
+    color: color-mix(in srgb, var(--color-primary-contrast) 86%, transparent);
+  }
+
+  .service-contact__notice {
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .service-contact__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-3);
+    margin-block-start: var(--space-1);
+  }
+
+
+  @media (min-width: 44rem) {
+    .related-services__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .related-services__link {
+      min-height: 11rem;
+    }
+  }
+
+  @media (min-width: 56rem) {
+    .service-image-text {
+      grid-template-columns: minmax(0, 0.95fr) minmax(20rem, 1.05fr);
+    }
+  }
+
+  @media (min-width: 72rem) {
+    .related-services__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

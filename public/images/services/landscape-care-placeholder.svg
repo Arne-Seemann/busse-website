@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" role="img" aria-labelledby="title desc">
-  <title id="title">Platzhalter fuer Gehoelz- und Landschaftspflege</title>
-  <desc id="desc">Abstrakter Platzhalter mit Hecken- und Flaechenformen.</desc>
+  <title id="title">Platzhalter für Gehölz- und Landschaftspflege</title>
+  <desc id="desc">Abstrakter Platzhalter mit Hecken- und Flächenformen.</desc>
   <rect width="960" height="720" fill="#e7eadf"/>
   <rect x="58" y="58" width="844" height="604" rx="24" fill="#fffdf7" stroke="#d2cbbb" stroke-width="2"/>
   <path d="M120 502 C222 442 300 468 398 408 C520 334 620 362 826 232 L826 662 L120 662 Z" fill="#d8dece"/>

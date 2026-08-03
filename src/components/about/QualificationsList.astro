@@ -1,0 +1,138 @@
+---
+import type { Qualification, QualificationCategory } from "../../content/qualifications";
+
+interface Props {
+  qualifications: readonly Qualification[];
+}
+
+const { qualifications } = Astro.props;
+
+const categoryLabels = {
+  "formal-degree": "Abschluesse",
+  certification: "Zertifizierungen",
+  "course-qualification": "Lehrgangsqualifikationen",
+  "examiner-or-instructor": "Prüfer- und Ausbilderrollen",
+} satisfies Record<QualificationCategory, string>;
+
+const categoryOrder: QualificationCategory[] = [
+  "formal-degree",
+  "certification",
+  "course-qualification",
+  "examiner-or-instructor",
+];
+
+const groupedQualifications = categoryOrder
+  .map((category) => ({
+    category,
+    label: categoryLabels[category],
+    items: qualifications.filter((qualification) => qualification.category === category),
+  }))
+  .filter((group) => group.items.length > 0);
+---
+
+<div class="qualifications-list">
+  {
+    groupedQualifications.map((group) => (
+      <section class="qualifications-list__group" aria-labelledby={`qualifications-${group.category}`}>
+        <h3 id={`qualifications-${group.category}`}>{group.label}</h3>
+        <ul class="qualifications-list__items">
+          {group.items.map((qualification) => (
+            <li>
+              <article class="qualification-entry">
+                <div>
+                  <h4>{qualification.title}</h4>
+                  <p>{qualification.description}</p>
+                </div>
+                {qualification.needsVerification && <p class="qualification-entry__note">Vor Veröffentlichung bestätigen.</p>}
+              </article>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .qualifications-list {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .qualifications-list__group {
+    display: grid;
+    gap: var(--space-4);
+    padding: clamp(var(--space-5), 2.5vw, var(--space-6));
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: 0 1px 0 rgb(16 38 27 / 0.04);
+  }
+
+  .qualifications-list__group h3 {
+    margin: 0;
+    color: var(--color-heading);
+    font-size: var(--font-size-xl);
+  }
+
+  .qualifications-list__items {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .qualifications-list__items li {
+    min-width: 0;
+  }
+
+  .qualifications-list__items li + li {
+    border-block-start: 1px solid color-mix(in srgb, var(--color-border) 78%, transparent);
+  }
+
+  .qualification-entry {
+    display: grid;
+    gap: var(--space-2);
+    min-width: 0;
+    padding-block: var(--space-4);
+  }
+
+  .qualifications-list__items li:first-child .qualification-entry {
+    padding-block-start: 0;
+  }
+
+  .qualifications-list__items li:last-child .qualification-entry {
+    padding-block-end: 0;
+  }
+
+  .qualification-entry h4,
+  .qualification-entry p {
+    margin: 0;
+  }
+
+  .qualification-entry h4 {
+    color: var(--color-heading);
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-tight);
+    overflow-wrap: anywhere;
+  }
+
+  .qualification-entry p {
+    color: var(--color-text-muted);
+  }
+
+  .qualification-entry__note {
+    color: var(--color-warning);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  @media (min-width: 44rem) {
+    .qualifications-list__group {
+      grid-template-columns: minmax(10rem, 0.34fr) minmax(0, 0.66fr);
+      gap: var(--space-6);
+      align-items: start;
+    }
+  }
+</style>

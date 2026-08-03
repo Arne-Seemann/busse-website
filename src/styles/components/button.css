@@ -1,14 +1,14 @@
-﻿.button {
+.button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
   width: auto;
   border: 1px solid transparent;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   font-family: var(--font-family-body);
   font-weight: var(--font-weight-semibold);
-  line-height: var(--line-height-normal);
+  line-height: 1.2;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
@@ -60,8 +60,41 @@
   color: var(--color-text);
 }
 
+.section--tone-accent .button--secondary,
+.section--tone-accent .button--ghost,
+.section--tone-dark .button--secondary,
+.section--tone-dark .button--ghost,
+.cta-panel--tone-dark .button--secondary,
+.cta-panel--tone-dark .button--ghost,
+.site-cta-panel .button--secondary,
+.site-cta-panel .button--ghost {
+  background: transparent;
+  border-color: var(--color-surface-inverse-text);
+  color: var(--color-surface-inverse-text);
+}
+
+.section--tone-accent .button--secondary:hover,
+.section--tone-accent .button--secondary:focus-visible,
+.section--tone-accent .button--ghost:hover,
+.section--tone-accent .button--ghost:focus-visible,
+.section--tone-dark .button--secondary:hover,
+.section--tone-dark .button--secondary:focus-visible,
+.section--tone-dark .button--ghost:hover,
+.section--tone-dark .button--ghost:focus-visible,
+.cta-panel--tone-dark .button--secondary:hover,
+.cta-panel--tone-dark .button--secondary:focus-visible,
+.cta-panel--tone-dark .button--ghost:hover,
+.cta-panel--tone-dark .button--ghost:focus-visible,
+.site-cta-panel .button--secondary:hover,
+.site-cta-panel .button--secondary:focus-visible,
+.site-cta-panel .button--ghost:hover,
+.site-cta-panel .button--ghost:focus-visible {
+  background: var(--color-surface-inverse-text);
+  border-color: var(--color-surface-inverse-text);
+  color: var(--color-primary);
+}
 .button--sm {
-  min-height: 2.5rem;
+  min-height: 2.375rem;
   padding-block: var(--space-2);
   padding-inline: var(--space-4);
   font-size: var(--font-size-sm);

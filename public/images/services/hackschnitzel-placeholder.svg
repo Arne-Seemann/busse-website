@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Platzhalter Hackschnitzel</title>
+  <desc id="desc">Abstrakter lokaler Platzhalter für Hackschnitzel.</desc>
+  <rect width="1200" height="900" fill="#e7eadf"/>
+  <rect x="90" y="90" width="1020" height="720" rx="32" fill="#fffdf7" stroke="#d2cbbb" stroke-width="4"/>
+  <path d="M300 650c55-165 168-248 300-248s245 83 300 248Z" fill="#9b6408"/>
+  <g fill="#5f735d">
+    <rect x="390" y="445" width="76" height="28" rx="14" transform="rotate(-18 428 459)"/>
+    <rect x="525" y="505" width="92" height="28" rx="14" transform="rotate(14 571 519)"/>
+    <rect x="680" y="455" width="82" height="28" rx="14" transform="rotate(-10 721 469)"/>
+    <rect x="455" y="575" width="86" height="28" rx="14" transform="rotate(10 498 589)"/>
+    <rect x="660" y="585" width="95" height="28" rx="14" transform="rotate(-16 707 599)"/>
+  </g>
+  <path d="M300 650h600" stroke="#163f2a" stroke-width="22" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,296 @@
+---
+import { siteConfig } from "../config/site";
+import { services } from "../content/services";
+import ContactForm from "../components/forms/ContactForm.astro";
+import Layout from "../layouts/Layout.astro";
+import FeatureGrid from "../components/sections/FeatureGrid.astro";
+import Hero from "../components/sections/Hero.astro";
+import ImageText from "../components/sections/ImageText.astro";
+import ButtonLink from "../components/ui/ButtonLink.astro";
+import Card from "../components/ui/Card.astro";
+import Heading from "../components/ui/Heading.astro";
+import Section from "../components/ui/Section.astro";
+
+const phoneHref = siteConfig.contact.phone ? `tel:${siteConfig.contact.phone}` : undefined;
+const emailHref = siteConfig.contact.email ? `mailto:${siteConfig.contact.email}` : undefined;
+const businessName = siteConfig.business?.legalName ?? siteConfig.site.name;
+const representative = siteConfig.business?.representative;
+const address = siteConfig.address;
+const addressLines = address
+  ? [address.street, [address.postalCode, address.city].filter(Boolean).join(" "), address.country].filter(Boolean)
+  : [];
+
+const inquiryHints = [
+  "Art der gewuenschten Arbeit",
+  "Ort beziehungsweise Einsatzadresse",
+  "Anzahl oder Art der BÃƒÂ¤ume beziehungsweise FlÃƒÂ¤chen",
+  "ZugÃƒÂ¤nglichkeit des GrundstÃƒÂ¼cks",
+  "Fotos, falls mÃƒÂ¶glich",
+  "gewuenschter Zeitraum",
+];
+
+interface ContactOption {
+  title: string;
+  description?: string;
+  href?: string;
+  linkLabel?: string;
+}
+
+const contactOptions: ContactOption[] = [];
+
+if (phoneHref && siteConfig.contact.phone) {
+  contactOptions.push({
+    title: "Telefon",
+    description: siteConfig.contact.phoneDisplay ?? siteConfig.contact.phone,
+    href: phoneHref,
+    linkLabel: "Baumpflege Busse anrufen",
+  });
+}
+
+if (emailHref && siteConfig.contact.email) {
+  contactOptions.push({
+    title: "E-Mail",
+    description: siteConfig.contact.email,
+    href: emailHref,
+    linkLabel: "E-Mail an Baumpflege Busse schreiben",
+  });
+}
+
+if (addressLines.length > 0) {
+  contactOptions.push({
+    title: "Anschrift",
+    description: addressLines.join(", "),
+  });
+}
+const selectedServices = services.filter((service) =>
+  ["baumfaellungen-und-baumpflege", "beratung", "landschaftspflege"].includes(service.slug),
+);
+
+const serviceLinks = selectedServices.map((service) => ({
+  title: service.shortTitle,
+  description: service.description,
+  href: `/leistungen/${service.slug}`,
+  linkLabel: `Zur Leistung ${service.shortTitle}`,
+}));
+---
+
+<Layout
+  cmsPageSource="src/pages/kontakt.astro"
+  title="Kontakt"
+  description="Kontakt zu Baumpflege Busse fÃƒÂ¼r Anfragen zu Baumpflege, FÃƒÂ¤llarbeiten, Landschaftspflege und weiteren Leistungen per Telefon, E-Mail oder vorbereitetem Anfrageformular."
+>
+  <main>
+    <Hero
+      eyebrow="Kontakt"
+      title="Ihr Projekt beginnt mit einem Gespraech"
+      description="Schildern Sie kurz Ihr geplantes Vorhaben. Fotos, Standort und eine knappe Beschreibung kÃƒÂ¶nnen bei der ersten Einordnung helfen, ersetzen aber keine fachliche Pruefung vor Ort."
+      primaryAction={{ label: "Projekt beschreiben", href: "#kontaktformular" }}
+      secondaryAction={{ label: "Leistungen ansehen", href: "/leistungen" }}
+      image={{
+        src: "/images/contact/kontakt-hero-placeholder.svg",
+        alt: "Neutraler Platzhalter fÃƒÂ¼r Kontakt und Projektanfrage bei Baumpflege Busse",
+      }}
+      layout="split"
+      tone="default"
+      spacing="large"
+    />
+
+    <FeatureGrid
+      eyebrow="Direkt erreichbar"
+      title="KontaktmÃƒÂ¶glichkeiten auf einen Blick"
+      description="Telefon und E-Mail sind die aktuell nutzbaren Kontaktwege. Die Kontaktdaten stammen aus der zentralen Website-Konfiguration."
+      items={contactOptions}
+      columns={3}
+      tone="muted"
+      spacing="large"
+    />
+
+    <Section spacing="default" tone="default" class="contact-details-section">
+      <div class="contact-details">
+        <div class="contact-details__content">
+          <Heading eyebrow="Unternehmen" level={2} size="lg">Kontaktdaten der Baumpflege Busse GmbH</Heading>
+          <address class="contact-details__address">
+            <strong>{businessName}</strong>
+            {representative && <span>Geschaeftsfuehrer: {representative}</span>}
+            {addressLines.map((line) => <span>{line}</span>)}
+          </address>
+        </div>
+        <Card class="contact-details__card" variant="outlined">
+          <p class="contact-details__label">Erreichbarkeit</p>
+          <p>
+            WÃƒÂ¤hrend laufender EinsÃƒÂ¤tze sind wir nicht immer direkt telefonisch erreichbar. Hinterlassen Sie gerne eine Nachricht oder senden Sie eine kurze E-Mail. Eine konkrete RÃƒÂ¼ckmeldefrist wird nicht versprochen.
+          </p>
+        </Card>
+      </div>
+    </Section>
+
+    <ImageText
+      eyebrow="Anfrage vorbereiten"
+      title="Welche Angaben bei der ersten Einordnung helfen"
+      text="Je genauer die Situation beschrieben ist, desto besser lÃƒÂ¤sst sich einschaetzen, welche nÃƒÂ¤chsten Schritte sinnvoll sind. Hilfreich sind Art der Arbeit, Ort, Zugang, betroffene BÃƒÂ¤ume oder FlÃƒÂ¤chen und Fotos, sofern sie vorliegen. Eine fachliche Ferndiagnose wird dadurch nicht ersetzt."
+      image={{
+        src: "/images/contact/kontakt-beratung-placeholder.svg",
+        alt: "Neutraler Platzhalter fÃƒÂ¼r Beratung und Einsatzplanung",
+      }}
+      imagePosition="left"
+      tone="muted"
+      spacing="large"
+    />
+
+    <Section id="kontaktformular" spacing="large" tone="default" class="contact-form-section">
+      <div class="contact-form-section__layout">
+        <div class="contact-form-section__content">
+          <Heading eyebrow="Projektanfrage" level={2} size="lg">Schlank vorbereitetes Kontaktformular</Heading>
+          <p>
+            Das Formular bildet die spÃƒÂ¤ter benÃƒÂ¶tigten Angaben ab. Da noch kein bestÃƒÂ¤tigter Versandweg und keine Datenschutzfreigabe vorliegen, ist die Online-ÃƒÅ“bermittlung bewusst deaktiviert.
+          </p>
+          <ul class="contact-form-section__hint-list">
+            {inquiryHints.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <Card class="contact-form-section__form-card" variant="default" padding="lg">
+          <ContactForm services={services} />
+        </Card>
+      </div>
+    </Section>
+
+    <Section spacing="default" tone="muted" class="contact-area-section">
+      <div class="contact-area">
+        <div>
+          <Heading eyebrow="Einsatzgebiet" level={2} size="lg">Regional von Porta Westfalica aus</Heading>
+          <p>
+            Dokumentiert ist der Einsatz in und um den Kreis Minden-Luebbecke sowie der Standort Porta Westfalica. Ob ein Einsatz an Ihrem Standort mÃƒÂ¶glich ist, klaeren wir gerne im persoenlichen Kontakt.
+          </p>
+        </div>
+        <Card class="contact-area__card" variant="outlined">
+          <p class="contact-area__label">Standort</p>
+          {address && <p>{[address.postalCode, address.city].filter(Boolean).join(" ")}</p>}
+        </Card>
+      </div>
+    </Section>
+
+    <FeatureGrid
+      eyebrow="Leistungen"
+      title="Vorab passende Leistungsbereiche ansehen"
+      description="Wenn Sie Ihr Anliegen noch einordnen mÃƒÂ¶chten, fuehren diese Seiten zu hÃƒÂ¤ufig relevanten Leistungsbereichen. Die vollstÃƒÂ¤ndige Uebersicht bleibt unter `/leistungen` erreichbar."
+      items={serviceLinks}
+      columns={3}
+      tone="default"
+      spacing="default"
+      action={{ label: "Alle Leistungen ansehen", href: "/leistungen" }}
+    />
+
+    <Section spacing="default" tone="default" class="contact-cta-section">
+      <div class="contact-cta-section__content site-cta-panel">
+        <Heading eyebrow="Direkter Kontakt" level={2} size="lg">Sie mÃƒÂ¶chten lieber direkt schreiben oder anrufen?</Heading>
+        <p>
+          Nutzen Sie Telefon oder E-Mail, solange die Online-ÃƒÅ“bermittlung des Formulars vorbereitet wird.
+        </p>
+        <div class="contact-cta-section__actions" aria-label="Direkte KontaktmÃƒÂ¶glichkeiten">
+          {phoneHref && <ButtonLink href={phoneHref} variant="secondary">Jetzt anrufen</ButtonLink>}
+          {emailHref && <ButtonLink href={emailHref} variant="ghost">E-Mail schreiben</ButtonLink>}
+          <ButtonLink href="/leistungen" variant="ghost">Leistungen ansehen</ButtonLink>
+        </div>
+      </div>
+    </Section>
+  </main>
+</Layout>
+
+<style>
+  .contact-details,
+  .contact-area {
+    display: grid;
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .contact-details__content,
+  .contact-form-section__content,
+  .contact-area > div,
+  .contact-cta-section__content {
+    display: grid;
+    gap: var(--space-5);
+    max-width: var(--container-md);
+  }
+
+  .contact-details__address {
+    display: grid;
+    gap: var(--space-2);
+    color: var(--color-text-muted);
+    font-style: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-details__address strong {
+    color: var(--color-heading);
+  }
+
+  .contact-details__card p,
+  .contact-area__card p,
+  .contact-form-section__content p,
+  .contact-form-section__hint-list,
+  .contact-area p,
+  .contact-cta-section__content p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .contact-details__label,
+  .contact-area__label {
+    margin-block-end: var(--space-3) !important;
+    color: var(--color-primary) !important;
+    font-size: var(--font-size-sm) !important;
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .contact-form-section__layout {
+    display: grid;
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .contact-form-section__hint-list {
+    display: grid;
+    gap: var(--space-2);
+    padding-inline-start: var(--space-5);
+  }
+
+  :global(.contact-form-section__form-card) {
+    min-width: 0;
+  }
+
+  .contact-cta-section :global(.heading-eyebrow) {
+    color: color-mix(in srgb, var(--color-primary-contrast) 78%, transparent);
+  }
+
+  .contact-cta-section__content p {
+    color: color-mix(in srgb, var(--color-primary-contrast) 86%, transparent);
+  }
+
+  .contact-cta-section__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  @media (max-width: 36rem) {
+    .contact-cta-section__actions :global(.button) {
+      width: 100%;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .contact-details,
+    .contact-area {
+      grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.85fr);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .contact-form-section__layout {
+      grid-template-columns: minmax(18rem, 0.7fr) minmax(0, 1.3fr);
+    }
+  }
+</style>

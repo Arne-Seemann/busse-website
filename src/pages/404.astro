@@ -1,0 +1,71 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/sections/Hero.astro";
+import ButtonLink from "../components/ui/ButtonLink.astro";
+import Heading from "../components/ui/Heading.astro";
+import Section from "../components/ui/Section.astro";
+---
+
+<Layout
+  cmsPageSource="src/pages/404.astro"
+  title="Seite nicht gefunden"
+  description="Die angeforderte Seite wurde nicht gefunden. Von hier gelangen Sie zur Startseite, Leistungsuebersicht oder Kontaktseite von Baumpflege Busse."
+  robots="noindex, follow"
+>
+  <main>
+    <Hero
+      eyebrow="404"
+      title="Diese Seite wurde nicht gefunden"
+      description="Die aufgerufene Adresse existiert nicht oder wurde verschoben. Nutzen Sie die Navigation oder wechseln Sie zu den zentralen Seiten von Baumpflege Busse."
+      primaryAction={{ label: "Zur Startseite", href: "/" }}
+      secondaryAction={{ label: "Leistungen ansehen", href: "/leistungen" }}
+      image={{
+        src: "/images/seo/not-found-placeholder.svg",
+        alt: "Abstrakte Baumlandschaft als Platzhalter für die 404-Seite",
+      }}
+      layout="split"
+      tone="default"
+      spacing="large"
+    />
+
+    <Section spacing="large" tone="muted" class="not-found-section">
+      <div class="not-found-section__content">
+        <Heading eyebrow="Naechster Schritt" level={2} size="lg">Schnell zur richtigen Stelle</Heading>
+        <p>
+          Wenn es um ein konkretes Vorhaben rund um Baum, Grundstück oder Sturmschaden geht, können Sie direkt Kontakt aufnehmen.
+        </p>
+        <div class="not-found-section__actions" aria-label="Weitere Ziele">
+          <ButtonLink href="/kontakt">Projekt anfragen</ButtonLink>
+          <ButtonLink href="/ueber-uns" variant="ghost">Unternehmen kennenlernen</ButtonLink>
+        </div>
+      </div>
+    </Section>
+  </main>
+</Layout>
+
+<style>
+  .not-found-section__content {
+    display: grid;
+    gap: var(--space-5);
+    max-width: var(--container-md);
+  }
+
+  .not-found-section__content p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .not-found-section__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  @media (max-width: 36rem) {
+    .not-found-section__actions :global(.button) {
+      width: 100%;
+    }
+  }
+</style>

@@ -1,0 +1,340 @@
+---
+import { siteConfig } from "../config/site";
+import { primaryPartner } from "../content/partners";
+import { getServiceBySlug } from "../content/services";
+import Layout from "../layouts/Layout.astro";
+import FeatureGrid from "../components/sections/FeatureGrid.astro";
+import Hero from "../components/sections/Hero.astro";
+import ImageText from "../components/sections/ImageText.astro";
+import ButtonLink from "../components/ui/ButtonLink.astro";
+import Card from "../components/ui/Card.astro";
+import Heading from "../components/ui/Heading.astro";
+import Section from "../components/ui/Section.astro";
+
+const phoneHref = `tel:${siteConfig.contact.phone}`;
+const emailHref = `mailto:${siteConfig.contact.email}`;
+const partner = primaryPartner;
+
+const collaborationItems = partner.collaboration.map((item) => ({
+  title: item,
+  description: "Dokumentierter Teil der Zusammenarbeit mit Forstservice Wollbrink.",
+}));
+
+const serviceLinks = partner.services.map((slug) => {
+  const service = getServiceBySlug(slug);
+
+  if (!service) {
+    throw new Error(`Partner page references unknown service slug "${slug}".`);
+  }
+
+  return {
+    title: service.shortTitle,
+    description: service.description,
+    href: `/leistungen/${service.slug}`,
+    linkLabel: `Zur Leistung ${service.shortTitle}`,
+  };
+});
+
+const trustItems = [
+  {
+    title: "Nachhaltige Waldbewirtschaftung",
+    description:
+      "Die dokumentierte Partnerseite stellt Nachhaltigkeit und sinnvolle Holzverwertung als Zusammenhang der Zusammenarbeit dar.",
+  },
+  {
+    title: "Ganzheitliche Baumfällung",
+    description:
+      "Baumarbeiten werden in der Inhaltsgrundlage mit Aufarbeitung, Rückearbeiten und Weiterverarbeitung zusammengedacht.",
+  },
+  {
+    title: "Weiterverarbeitung von Holz",
+    description:
+      "Brennholz und Hackschnitzel werden als dokumentierte Verwertungswege genannt, ohne Verfügbarkeit oder Preise zu versprechen.",
+  },
+];
+---
+
+<Layout
+  cmsPageSource="src/pages/partner.astro"
+  title="Partner"
+  description="Partner von Baumpflege Busse: Forstservice Wollbrink, Zusammenarbeit im Forstservice, Rückearbeiten, Holzaufarbeitung, Brennholz und Hackschnitzel."
+>
+  <main class="partner-page">
+    <Hero
+      eyebrow="Partner"
+      title="Zusammenarbeit im Forstservice und in der Holzverarbeitung"
+      description="Baumpflege Busse arbeitet laut dokumentierter Quellwebsite mit Forstservice Wollbrink zusammen. Die Partnerschaft wird sachlich im Kontext von Waldbewirtschaftung, Rückearbeiten und Holzverwertung dargestellt."
+      primaryAction={{ label: "Leistungen ansehen", href: "/leistungen" }}
+      secondaryAction={{ label: "Projekt anfragen", href: "/kontakt" }}
+      image={{
+        src: "/images/partners/partner-hero-placeholder.svg",
+        alt: "Neutraler Platzhalter für die Partnerseite von Baumpflege Busse",
+      }}
+      layout="split"
+      tone="default"
+      spacing="default"
+      class="partner-hero"
+    />
+
+    <Section spacing="default" tone="muted" class="partner-intro-section">
+      <div class="partner-intro">
+        <div class="partner-intro__content">
+          <Heading eyebrow="Einordnung" level={2} size="lg">Partnerinformationen ohne erfundene Erweiterungen</Heading>
+          <p>
+            Die Partnerseite übernimmt ausschließlich den dokumentierten Partner Forstservice Wollbrink. Nicht bestätigte Angaben wie externe URL, aktueller Zertifizierungsstatus und genaue Partnerbeziehung bleiben vor Veröffentlichung prüfpflichtig.
+          </p>
+        </div>
+        <Card class="partner-intro__note" variant="outlined">
+          <p class="partner-intro__note-label">Prüfhinweis</p>
+          <p>
+            RAL-GZ-Angaben und Partnerbeziehung sind in der Migrationsmatrix dokumentiert, müssen aber mit Baumpflege Busse beziehungsweise dem Partner bestätigt werden.
+          </p>
+        </Card>
+      </div>
+    </Section>
+
+    <ImageText
+      eyebrow={partner.eyebrow}
+      title={partner.name}
+      text={partner.description.join(" ")}
+      image={partner.image}
+      imagePosition="left"
+      tone="default"
+      spacing="default"
+      action={{ label: "Leistungen ansehen", href: "/leistungen" }}
+    />
+
+    <Section spacing="default" tone="muted" class="partner-profile-section">
+      <div class="partner-profile">
+        <figure class="partner-profile__logo">
+          <img src={partner.logo.src} alt={partner.logo.alt} loading="lazy" decoding="async" />
+        </figure>
+        <div class="partner-profile__content">
+          <Heading eyebrow="Zusammenarbeit" level={2} size="lg">Dokumentierte Leistungsbereiche der Zusammenarbeit</Heading>
+          <p>{partner.shortDescription}</p>
+          <ul class="partner-profile__list">
+            {partner.collaboration.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      </div>
+    </Section>
+
+    <FeatureGrid
+      eyebrow="Leistungsbereiche"
+      title="Was laut Quellseite zur Zusammenarbeit gehoert"
+      description="Die folgenden Punkte sind auf der alten Partnerseite dokumentiert und werden ohne erweiterte Leistungsversprechen übernommen."
+      items={collaborationItems}
+      columns={3}
+      tone="default"
+      spacing="default"
+    />
+
+    {
+      partner.qualifications && partner.qualifications.length > 0 && (
+        <Section spacing="default" tone="muted" class="partner-qualification-section">
+          <div class="partner-qualification">
+            <Heading eyebrow="Nachweise" level={2} size="lg">Dokumentierte RAL-GZ-Angaben</Heading>
+            <p>
+              Die alte Partnerseite nennt folgende RAL-GZ-Angaben für Forstservice Wollbrink. Der aktuelle Status ist vor Veröffentlichung zu bestätigen.
+            </p>
+            <ul class="partner-qualification__list">
+              {partner.qualifications.map((qualification) => <li>{qualification}</li>)}
+            </ul>
+          </div>
+        </Section>
+      )
+    }
+
+    <FeatureGrid
+      eyebrow="Vertrauen"
+      title="Warum der Partnerbezug auf der Website sichtbar bleibt"
+      description="Die Inhalte stellen die dokumentierte Zusammenarbeit fachlich ein, ohne neue Partner, Zertifikate, Preise oder Verfügbarkeiten zu behaupten."
+      items={trustItems}
+      columns={3}
+      tone="default"
+      spacing="default"
+    />
+
+    <FeatureGrid
+      eyebrow="Leistungsbezug"
+      title="Passende Leistungen von Baumpflege Busse"
+      description="Die Partnerinhalte stehen in Verbindung mit bestehenden Leistungsseiten. Alle Links fuehren auf bereits generierte Service-Routen."
+      items={serviceLinks}
+      columns={3}
+      tone="muted"
+      spacing="default"
+      action={{ label: "Alle Leistungen ansehen", href: "/leistungen" }}
+    />
+
+    <Section spacing="default" tone="default" class="partner-contact-section">
+      <div class="partner-contact-section__content site-cta-panel">
+        <Heading eyebrow="Kontakt" level={2} size="lg">Sie möchten ein Vorhaben besprechen?</Heading>
+        <p>
+          Schildern Sie kurz die Situation vor Ort. Baumpflege Busse stimmt mit Ihnen ab, welche Arbeiten und welches Vorgehen sinnvoll sind.
+        </p>
+        <div class="partner-contact-section__actions" aria-label="Kontaktmöglichkeiten">
+          <ButtonLink href={phoneHref} variant="secondary">Jetzt anrufen</ButtonLink>
+          <ButtonLink href={emailHref} variant="ghost">E-Mail schreiben</ButtonLink>
+          <ButtonLink href="/leistungen" variant="ghost">Leistungen ansehen</ButtonLink>
+        </div>
+      </div>
+    </Section>
+  </main>
+</Layout>
+
+<style>
+  :global(.partner-hero .hero-section__layout) {
+    gap: clamp(var(--space-5), 3vw, var(--space-8));
+  }
+
+  :global(.partner-hero .hero-section__content) {
+    gap: clamp(var(--space-3), 1.6vw, var(--space-4));
+  }
+
+  :global(.partner-hero .hero-section__actions) {
+    gap: var(--space-2) var(--space-3);
+    margin-block-start: var(--space-1);
+  }
+
+  :global(.partner-page .image-text-section),
+  :global(.partner-page .feature-grid-section),
+  :global(.partner-intro-section),
+  :global(.partner-profile-section),
+  :global(.partner-qualification-section) {
+    padding-block: clamp(var(--space-8), 5vw, var(--space-12));
+  }
+
+  :global(.partner-contact-section) {
+    padding-block: clamp(var(--space-10), 6vw, var(--space-16));
+  }
+
+  :global(.partner-page .feature-grid-section__layout) {
+    gap: var(--space-5);
+  }
+
+  :global(.partner-page .feature-grid-section__header),
+  :global(.partner-page .image-text-section__content) {
+    gap: var(--space-3);
+  }
+
+  :global(.partner-page .feature-grid-section__list) {
+    gap: var(--space-4);
+  }
+
+  :global(.partner-page .feature-card) {
+    gap: var(--space-3);
+    min-height: 10.5rem;
+  }
+
+  :global(.partner-page .feature-card__body) {
+    gap: var(--space-3);
+  }
+
+  :global(.partner-page .feature-card__link) {
+    font-size: var(--font-size-sm);
+    text-underline-offset: 0.2em;
+  }
+
+  :global(.partner-page .image-text-section__layout) {
+    gap: clamp(var(--space-5), 4vw, var(--space-10));
+  }
+
+  .partner-intro,
+  .partner-profile {
+    display: grid;
+    gap: clamp(var(--space-5), 4vw, var(--space-8));
+    align-items: center;
+  }
+
+  .partner-intro__content,
+  .partner-profile__content,
+  .partner-qualification,
+  .partner-contact-section__content {
+    display: grid;
+    gap: var(--space-4);
+    max-width: var(--container-md);
+  }
+
+  .partner-intro__content p,
+  .partner-intro__note p,
+  .partner-profile__content p,
+  .partner-profile__list,
+  .partner-qualification p,
+  .partner-qualification__list,
+  .partner-contact-section__content p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-base);
+    line-height: 1.58;
+  }
+
+  .partner-intro__note.partner-intro__note {
+    align-self: center;
+    padding: clamp(var(--space-5), 3vw, var(--space-6));
+    box-shadow: var(--shadow-sm);
+  }
+
+  .partner-intro__note-label {
+    margin-block-end: var(--space-2) !important;
+    color: var(--color-primary) !important;
+    font-size: var(--font-size-sm) !important;
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .partner-profile__logo {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: 0 8px 24px rgb(16 38 27 / 0.08);
+  }
+
+  .partner-profile__logo img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .partner-profile__list,
+  .partner-qualification__list {
+    display: grid;
+    gap: var(--space-2);
+    padding-inline-start: var(--space-5);
+  }
+
+  :global(.partner-contact-section .heading-eyebrow) {
+    color: color-mix(in srgb, var(--color-primary-contrast) 78%, transparent);
+  }
+
+  .partner-contact-section__content p {
+    color: color-mix(in srgb, var(--color-primary-contrast) 86%, transparent);
+  }
+
+  .partner-contact-section__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-3);
+    margin-block-start: var(--space-1);
+  }
+
+  @media (max-width: 36rem) {
+    :global(.partner-contact-section__actions .button) {
+      width: 100%;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .partner-intro,
+    .partner-profile {
+      grid-template-columns: minmax(0, 1.08fr) minmax(17rem, 0.92fr);
+    }
+
+    .partner-profile__logo {
+      order: 2;
+    }
+  }
+</style>

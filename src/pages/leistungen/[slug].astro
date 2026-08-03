@@ -1,0 +1,41 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Hero from "../../components/sections/Hero.astro";
+import ServiceContent from "../../components/services/ServiceContent.astro";
+import { services, type Service } from "../../content/services";
+
+interface Props {
+  service: Service;
+}
+
+export function getStaticPaths() {
+  return services.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+---
+
+<Layout cmsPageSource="src/pages/leistungen/[slug].astro" title={service.seoTitle} description={service.seoDescription}>
+  <main>
+    <Hero
+      eyebrow={service.eyebrow}
+      title={service.title}
+      description={service.description}
+      primaryAction={{ label: "Projekt anfragen", href: "/kontakt" }}
+      secondaryAction={{ label: "ZurÃ¼ck zu Leistungen", href: "/leistungen", variant: "ghost" }}
+      image={{
+        src: service.heroImage,
+        alt: service.heroImageAlt,
+      }}
+      layout="split"
+      tone="default"
+      spacing="default"
+      class="hero-section--service-detail"
+    />
+
+    <ServiceContent service={service} />
+  </main>
+</Layout>

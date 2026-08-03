@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
   <title id="title">ImageText Platzhalterbild</title>
-  <desc id="desc">Neutraler lokaler Platzhalter fuer einen spaeter zu ersetzenden Bild-Text-Abschnitt.</desc>
+  <desc id="desc">Neutraler lokaler Platzhalter für einen später zu ersetzenden Bild-Text-Abschnitt.</desc>
   <rect width="1200" height="800" fill="#eef3ed"/>
   <rect x="64" y="64" width="1072" height="672" rx="28" fill="#ffffff" stroke="#cfd8cf" stroke-width="3"/>
   <path d="M190 586 396 380l130 130 86-86 398 162H190Z" fill="#cfd8cf"/>

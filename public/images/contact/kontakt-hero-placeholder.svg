@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Kontakt Hero Platzhalter</title>
+  <desc id="desc">Abstrakter lokaler Platzhalter für Gespräch und Projektanfrage.</desc>
+  <rect width="1200" height="800" fill="#eef3ec"/>
+  <path d="M0 610 C230 535 395 665 600 590 C825 508 1010 565 1200 500 L1200 800 L0 800 Z" fill="#d8e5d3"/>
+  <path d="M0 690 C245 615 435 720 650 650 C850 586 1005 620 1200 575 L1200 800 L0 800 Z" fill="#b8cfaf"/>
+  <rect x="250" y="205" width="700" height="360" rx="28" fill="#fffdf7" stroke="#c9d8c3" stroke-width="8"/>
+  <path d="M302 282 H775" stroke="#274331" stroke-width="24" stroke-linecap="round"/>
+  <path d="M302 360 H890" stroke="#6f8e64" stroke-width="18" stroke-linecap="round"/>
+  <path d="M302 430 H710" stroke="#6f8e64" stroke-width="18" stroke-linecap="round" opacity=".75"/>
+  <circle cx="840" cy="438" r="66" fill="#f3b35b"/>
+  <path d="M810 438 L832 462 L878 410" fill="none" stroke="#274331" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

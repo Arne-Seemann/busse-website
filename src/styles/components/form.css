@@ -1,0 +1,151 @@
+.form-shell {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.form-shell__notice {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border: 1px solid color-mix(in srgb, var(--color-warning) 35%, var(--color-border));
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-warning) 10%, var(--color-surface));
+  color: var(--color-text-muted);
+}
+
+.form-shell__notice strong {
+  color: var(--color-heading);
+}
+
+.form-shell__grid {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.form-shell__field,
+.form-shell__fieldset,
+.form-shell__upload-group {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.form-shell label,
+.form-shell legend,
+.form-shell__select-label {
+  color: var(--color-heading);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.form-shell label span,
+.form-shell legend span {
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-normal);
+}
+
+.form-shell input,
+.form-shell select,
+.form-shell textarea {
+  width: 100%;
+  min-height: 2.875rem;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.form-shell input[type="file"] {
+  min-height: 3rem;
+  padding: var(--space-2) var(--space-3);
+  cursor: pointer;
+}
+
+.form-shell textarea {
+  min-height: 10rem;
+  resize: vertical;
+}
+
+.form-shell input:focus-visible,
+.form-shell select:focus-visible,
+.form-shell textarea:focus-visible,
+.form-shell button:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.form-shell__field p,
+.form-shell__fieldset p,
+.form-shell__privacy-note,
+.form-shell__upload-help {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+}
+
+.form-shell__choice-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+}
+
+.form-shell__choice-group label,
+.form-shell__checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-height: 2.75rem;
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-normal);
+}
+
+.form-shell__choice-group input,
+.form-shell__checkbox input {
+  width: 1.15rem;
+  min-width: 1.15rem;
+  min-height: 1.15rem;
+  margin-block-start: 0.2rem;
+  padding: 0;
+}
+
+.form-shell__privacy-note a,
+.form-shell__notice a {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.form-shell__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.form-shell__submit {
+  display: inline-flex;
+  min-height: 2.875rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.15rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-semibold);
+}
+
+.form-shell__submit:disabled {
+  opacity: 0.86;
+  cursor: not-allowed;
+}
+
+@media (min-width: 44rem) {
+  .form-shell__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

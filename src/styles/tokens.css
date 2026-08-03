@@ -21,8 +21,8 @@
 
   --font-family-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-family-heading: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-size-xs: 0.75rem;
-  --font-size-sm: 0.875rem;
+  --font-size-xs: 0.8125rem;
+  --font-size-sm: 0.9375rem;
   --font-size-base: 1rem;
   --font-size-lg: 1.125rem;
   --font-size-xl: 1.25rem;
@@ -51,10 +51,10 @@
   --space-24: 6rem;
 
   --container-sm: 40rem;
-  --container-md: 48rem;
-  --container-lg: 64rem;
-  --container-xl: 80rem;
-  --content-measure: 68ch;
+  --container-md: 54rem;
+  --container-lg: 72rem;
+  --container-xl: 90rem;
+  --content-measure: 72ch;
   --header-height: 4rem;
 
   --radius-sm: 0.25rem;
@@ -63,10 +63,18 @@
   --radius-full: 9999px;
 
   --shadow-sm: 0 1px 2px rgb(16 38 27 / 0.08);
+  --shadow-xs: 0 1px 0 rgb(16 38 27 / 0.04);
   --shadow-md: 0 10px 28px rgb(16 38 27 / 0.12);
   --shadow-lg: 0 20px 56px rgb(16 38 27 / 0.16);
 
-  --duration-fast: 120ms;
+  --color-surface-inverse: var(--color-heading);
+  --color-surface-inverse-text: var(--color-primary-contrast);
+  --color-surface-inverse-muted: color-mix(in srgb, var(--color-primary-contrast) 86%, transparent);
+  --color-surface-inverse-subtle: color-mix(in srgb, var(--color-primary-contrast) 78%, transparent);
+
+  --duration-fast: 160ms;
   --duration-normal: 200ms;
+  --duration-reveal: 520ms;
   --easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --easing-reveal: ease-out;
 }

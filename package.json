@@ -11,9 +11,10 @@
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
-    "check:placeholders": "node scripts/check-placeholders.mjs",
-    "check:release": "node scripts/check-placeholders.mjs --strict",
-    "init:project": "node --experimental-strip-types scripts/init-project.mjs"
+    "check:placeholders": "node --experimental-strip-types scripts/check-placeholders.mjs",
+    "check:release": "node --experimental-strip-types scripts/check-placeholders.mjs --strict",
+    "init:project": "node --experimental-strip-types scripts/init-project.mjs",
+    "test": "node --experimental-strip-types tests/blueprint-config-init.test.mjs"
   },
   "dependencies": {
     "astro": "^7.1.1",

@@ -1,12 +1,10 @@
-﻿---
-import type { ButtonVariant } from "../../types/component-variants";
+---
+import type { ButtonVariant, SectionSpacing, SectionTone } from "../../types/component-variants";
 import ButtonLink from "../ui/ButtonLink.astro";
 import Heading from "../ui/Heading.astro";
 import Section from "../ui/Section.astro";
 
 type HeroLayout = "centered" | "split" | "split-reversed";
-type SectionTone = "default" | "muted" | "accent" | "dark";
-type SectionSpacing = "compact" | "default" | "large";
 
 interface HeroAction {
   label: string;
@@ -37,6 +35,12 @@ interface Props {
   layout?: HeroLayout;
   tone?: SectionTone;
   spacing?: SectionSpacing;
+  class?: string;
+  cmsId?: string;
+  cmsSource?: string;
+  cmsFields?: string;
+  cmsVariants?: string;
+  cmsLabel?: string;
 }
 
 const {
@@ -49,7 +53,13 @@ const {
   layout,
   tone = "default",
   spacing = "large",
-} = Astro.props;
+  class: className,
+  cmsId,
+  cmsSource,
+  cmsFields,
+  cmsVariants,
+  cmsLabel,
+} = Astro.props as Props;
 
 const trimmedTitle = title.trim();
 
@@ -93,6 +103,7 @@ const actions = [normalizedPrimaryAction, normalizedSecondaryAction].filter(
 const resolvedLayout: HeroLayout = image ? layout ?? "split" : "centered";
 const safeLayout: HeroLayout = image || resolvedLayout === "centered" ? resolvedLayout : "centered";
 const hasActions = actions.length > 0;
+const cmsEnabled = Boolean(cmsId);
 const hasDescription = Boolean(description?.trim());
 const hasEyebrow = Boolean(eyebrow?.trim());
 
@@ -101,23 +112,36 @@ const classes = [
   `hero-section--layout-${safeLayout}`,
   `hero-section--tone-${tone}`,
   image ? "hero-section--has-image" : "hero-section--no-image",
-].join(" ");
+  className,
+]
+  .filter(Boolean)
+  .join(" ");
 ---
 
-<Section tone={tone} spacing={spacing} class={classes}>
+<Section
+  tone={tone}
+  spacing={spacing}
+  class={classes}
+  cmsComponent={cmsEnabled ? "Hero" : undefined}
+  cmsId={cmsId}
+  cmsSource={cmsSource}
+  cmsFields={cmsFields}
+  cmsVariants={cmsVariants}
+  cmsLabel={cmsLabel}
+>
   <div class="hero-section__layout">
-    <div class="hero-section__content">
-      <Heading level={1} size="xl" eyebrow={hasEyebrow ? eyebrow?.trim() : undefined}>
+    <div class="hero-section__content motion-reveal" data-motion="block">
+      <Heading level={1} size="xl" eyebrow={hasEyebrow ? eyebrow?.trim() : undefined} cmsEyebrowField={cmsEnabled ? "eyebrow" : undefined} cmsField={cmsEnabled ? "title" : undefined}>
         {trimmedTitle}
       </Heading>
 
-      {hasDescription && <p class="hero-section__description">{description?.trim()}</p>}
+      {hasDescription && <p class="hero-section__description" data-cms-field={cmsEnabled ? "description" : undefined}>{description?.trim()}</p>}
 
       {
         hasActions && (
           <div class="hero-section__actions">
             {actions.map((action) => (
-              <ButtonLink href={action.href} variant={action.variant}>
+              <ButtonLink href={action.href} variant={action.variant} cmsField={cmsEnabled ? (action === normalizedPrimaryAction ? "primaryAction.label" : "secondaryAction.label") : undefined}>
                 {action.label}
               </ButtonLink>
             ))}
@@ -128,8 +152,8 @@ const classes = [
 
     {
       image && (
-        <div class="hero-section__media">
-          <div class="hero-section__media-frame">
+        <div class="hero-section__media motion-reveal" data-motion="image" data-cms-field={cmsEnabled ? "image" : undefined}>
+          <div class="hero-section__media-frame motion-image-hover">
             <img
               src={image.src}
               alt={image.alt.trim()}
@@ -137,6 +161,7 @@ const classes = [
               height={image.height}
               loading="eager"
               decoding="async"
+              data-cms-field={cmsEnabled ? "image.alt" : undefined}
             />
           </div>
         </div>
@@ -157,29 +182,37 @@ const classes = [
     --hero-description-color: var(--color-primary-contrast);
     --hero-eyebrow-color: var(--color-primary-contrast);
   }
-
+  :global(.hero-section--tone-dark) :global(.button--secondary),
   :global(.hero-section--tone-dark) :global(.button--ghost),
+  :global(.hero-section--tone-accent) :global(.button--secondary),
   :global(.hero-section--tone-accent) :global(.button--ghost) {
+    background: transparent;
+    border-color: var(--color-primary-contrast);
     color: var(--color-primary-contrast);
-    border-color: currentColor;
   }
 
+  :global(.hero-section--tone-dark) :global(.button--secondary:hover),
+  :global(.hero-section--tone-dark) :global(.button--secondary:focus-visible),
   :global(.hero-section--tone-dark) :global(.button--ghost:hover),
-  :global(.hero-section--tone-accent) :global(.button--ghost:hover) {
-    background: transparent;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+  :global(.hero-section--tone-dark) :global(.button--ghost:focus-visible),
+  :global(.hero-section--tone-accent) :global(.button--secondary:hover),
+  :global(.hero-section--tone-accent) :global(.button--secondary:focus-visible),
+  :global(.hero-section--tone-accent) :global(.button--ghost:hover),
+  :global(.hero-section--tone-accent) :global(.button--ghost:focus-visible) {
+    background: var(--color-primary-contrast);
+    border-color: var(--color-primary-contrast);
+    color: var(--color-primary);
   }
 
   .hero-section__layout {
     display: grid;
     align-items: center;
-    gap: clamp(var(--space-8), 6vw, var(--space-16));
+    gap: clamp(var(--space-6), 4vw, var(--space-10));
   }
 
   .hero-section__content {
     display: grid;
-    gap: var(--space-6);
+    gap: clamp(var(--space-4), 2vw, var(--space-5));
     max-width: var(--hero-content-max-width);
   }
 
@@ -193,8 +226,8 @@ const classes = [
     max-width: 42rem;
     margin: 0;
     color: var(--hero-description-color);
-    font-size: var(--font-size-lg);
-    line-height: var(--line-height-relaxed);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-normal);
   }
 
   :global(.hero-section.hero-section) :global(.heading-eyebrow) {
@@ -218,10 +251,11 @@ const classes = [
 
   .hero-section__media-frame {
     overflow: hidden;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 10;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     background: var(--color-surface-muted);
+    box-shadow: var(--shadow-md);
   }
 
   .hero-section__media-frame img {
@@ -229,6 +263,19 @@ const classes = [
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  :global(.hero-section--service-detail) .hero-section__layout {
+    gap: clamp(var(--space-5), 3vw, var(--space-8));
+  }
+
+  :global(.hero-section--service-detail) .hero-section__content {
+    gap: clamp(var(--space-3), 1.6vw, var(--space-4));
+  }
+
+  :global(.hero-section--service-detail) .hero-section__actions {
+    gap: var(--space-2) var(--space-3);
+    margin-block-start: var(--space-1);
   }
 
   @media (max-width: 36rem) {
@@ -243,7 +290,11 @@ const classes = [
 
   @media (min-width: 56rem) {
     :global(.hero-section--has-image) .hero-section__layout {
-      grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.9fr);
+      grid-template-columns: minmax(0, 0.84fr) minmax(24rem, 1.16fr);
+    }
+
+    :global(.hero-section--service-detail.hero-section--has-image) .hero-section__layout {
+      grid-template-columns: minmax(0, 0.78fr) minmax(25rem, 1.22fr);
     }
 
     :global(.hero-section--layout-split-reversed) .hero-section__media {
@@ -251,6 +302,3 @@ const classes = [
     }
   }
 </style>
-
-
-

@@ -1,0 +1,101 @@
+---
+import type { Service } from "../../content/services";
+import "../../styles/components/form.css";
+
+interface Props {
+  services: readonly Service[];
+  privacyHref?: string;
+}
+
+const { services, privacyHref = "/datenschutz" } = Astro.props;
+---
+
+<form class="contact-form form-shell" aria-describedby="contact-form-status contact-form-privacy-note">
+  <div class="contact-form__notice form-shell__notice" id="contact-form-status" role="note">
+    <strong>Online-Übermittlung in Vorbereitung.</strong>
+    <span>Das Formular ist bereits als Oberflaeche vorbereitet, sendet aber noch nicht. Nutzen Sie für Ihre Anfrage bitte Telefon oder E-Mail.</span>
+  </div>
+
+  <div class="contact-form__grid form-shell__grid">
+    <div class="contact-form__field form-shell__field">
+      <label for="contact-name">Name</label>
+      <input id="contact-name" name="name" type="text" autocomplete="name" required />
+    </div>
+
+    <div class="contact-form__field form-shell__field">
+      <label for="contact-email">E-Mail-Adresse</label>
+      <input id="contact-email" name="email" type="email" autocomplete="email" required />
+    </div>
+
+    <div class="contact-form__field form-shell__field">
+      <label for="contact-phone">Telefon <span>optional</span></label>
+      <input id="contact-phone" name="phone" type="tel" autocomplete="tel" />
+    </div>
+
+    <div class="contact-form__field form-shell__field">
+      <label for="contact-location">Ort oder Einsatzort</label>
+      <input
+        id="contact-location"
+        name="location"
+        type="text"
+        autocomplete="street-address"
+        aria-describedby="contact-location-help"
+      />
+      <p id="contact-location-help">Eine grobe Ortsangabe hilft bei der ersten Einordnung.</p>
+    </div>
+  </div>
+
+  <fieldset class="contact-form__fieldset form-shell__fieldset">
+    <legend>Anliegen oder Leistungsbereich</legend>
+    <label for="contact-service" class="contact-form__select-label form-shell__select-label">Auswahl</label>
+    <select id="contact-service" name="service" autocomplete="off" aria-describedby="contact-service-help">
+      <option value="general">Allgemeine Anfrage</option>
+      {services.map((service) => <option value={service.slug}>{service.shortTitle}</option>)}
+      <option value="other">Sonstiges</option>
+    </select>
+    <p id="contact-service-help">Die Auswahl ist eine Orientierung und keine Pflicht zur fachlichen Festlegung.</p>
+  </fieldset>
+
+  <div class="contact-form__field form-shell__field">
+    <label for="contact-message">Nachricht</label>
+    <textarea
+      id="contact-message"
+      name="message"
+      rows="7"
+      required
+      aria-describedby="contact-message-help"
+    ></textarea>
+    <p id="contact-message-help">Beschreiben Sie kurz Aufgabe, Standort, Zugang und Fotos, falls vorhanden.</p>
+  </div>
+
+  <fieldset class="contact-form__fieldset contact-form__fieldset--compact form-shell__fieldset">
+    <legend>Bevorzugte Kontaktart <span>optional</span></legend>
+    <div class="contact-form__choice-group form-shell__choice-group">
+      <label><input type="radio" name="preferred_contact" value="email" /> E-Mail</label>
+      <label><input type="radio" name="preferred_contact" value="phone" /> Telefon</label>
+      <label><input type="radio" name="preferred_contact" value="either" /> Beides möglich</label>
+    </div>
+  </fieldset>
+
+  <label class="contact-form__checkbox form-shell__checkbox" for="contact-privacy">
+    <input id="contact-privacy" name="privacy" type="checkbox" required aria-describedby="contact-form-privacy-note" />
+    <span>
+      Ich habe den vorlaeufigen Datenschutzhinweis gelesen. Die rechtliche Freigabe der Datenschutzseite steht noch aus.
+    </span>
+  </label>
+  <p id="contact-form-privacy-note" class="contact-form__privacy-note form-shell__privacy-note">
+    Informationen finden Sie in der <a href={privacyHref}>Datenschutzerklaerung</a>. Die Formulierung und die technische Formularverarbeitung müssen vor produktiver Nutzung rechtlich freigegeben werden.
+  </p>
+
+  <div class="contact-form__actions form-shell__actions">
+    <button type="submit" class="contact-form__submit form-shell__submit" disabled aria-describedby="contact-form-status">
+      Online-Anfrage noch nicht aktiv
+    </button>
+  </div>
+</form>
+
+<style>
+  .contact-form__fieldset--compact {
+    gap: var(--space-3);
+  }
+</style>

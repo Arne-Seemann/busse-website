@@ -3,466 +3,161 @@ import { siteConfig } from "../config/site";
 import Layout from "../layouts/Layout.astro";
 import FeatureGrid from "../components/sections/FeatureGrid.astro";
 import Hero from "../components/sections/Hero.astro";
-import ImageText from "../components/sections/ImageText.astro";
 import ButtonLink from "../components/ui/ButtonLink.astro";
-import Card from "../components/ui/Card.astro";
 import Heading from "../components/ui/Heading.astro";
 import Section from "../components/ui/Section.astro";
+import { additionalServices, primaryServices, services } from "../content/services";
 
-const phoneHref = "tel:+491778998813";
+const phoneHref = `tel:${siteConfig.contact.phone}`;
 const emailHref = `mailto:${siteConfig.contact.email}`;
 
-const overviewLinks = [
-  { label: "Baumpflege", href: "#baumpflege" },
-  { label: "Baumfaellungen", href: "#baumfaellungen" },
-  { label: "Baumkontrolle", href: "#baumkontrolle" },
-  { label: "Landschaftspflege", href: "#landschaftspflege" },
-  { label: "Forst- und Spezialarbeiten", href: "#forst-und-spezialarbeiten" },
-  { label: "Naturschutz", href: "#naturschutz" },
-  { label: "Produkte und Zaunbau", href: "#produkte-und-zaunbau" },
-  { label: "Motorsaegenkurse", href: "#motorsaegenkurse" },
-  { label: "Sturmschaeden", href: "#sturmschaeden" },
-];
-
-const careDetails = [
-  "Kronenpflege und vergleichbare Pflegearbeiten",
-  "Einschaetzung von Pflegebedarf nach Baum, Standort und Zustand",
-  "Massnahmen zur Erhaltung von Vitalitaet, Sicherheit und natuerlicher Entwicklung",
-];
-
-const fellingDetails = [
-  "Planung nach Standort, Umfeld und Zugänglichkeit",
-  "Abstimmung der sinnvollen Vorgehensweise vor der Ausfuehrung",
-  "Verantwortungsvolle Entfernung, wenn der Erhalt nicht moeglich oder nicht sinnvoll ist",
-];
-
-const controlItems = [
-  {
-    title: "Zustand einschaetzen",
-    description: "Baum, Standort und sichtbarer Pflegebedarf werden fachlich betrachtet und nachvollziehbar eingeordnet.",
-  },
-  {
-    title: "Massnahmen abstimmen",
-    description: "Moegliche Arbeiten werden mit Blick auf Sicherheit, Erhalt und die konkrete Situation vor Ort besprochen.",
-  },
-  {
-    title: "Qualifiziert beraten",
-    description:
-      "Tristan Busse bringt seine Qualifikation als Forstwirtschaftsmeister und staatlich gepruefter Fachagrarwirt fuer Baumpflege in die Beratung ein.",
-  },
-];
-
-const landscapeDetails = [
-  "Hecken- und Strauchschnitt",
-  "Pflege von Gehoelzen und Gruenstrukturen",
-  "Arbeiten auf Grundstuecken, Flaechen und im direkten Baumumfeld",
-];
-
-const forestItems = [
-  {
-    title: "Forstarbeiten",
-    description: "Arbeiten im forstlichen Kontext werden passend zur jeweiligen Aufgabe und Flaeche eingeordnet.",
-  },
-  {
-    title: "Bodenarbeiten",
-    description: "Bodenarbeiten rund um Baum und Standort koennen Bestandteil der abgestimmten Massnahmen sein.",
-  },
-  {
-    title: "Standortverbesserung",
-    description: "Wenn der Standort die Entwicklung eines Baumes beeinflusst, werden sinnvolle Verbesserungen fachlich besprochen.",
-  },
-];
-
-const productItems = [
-  {
-    title: "Brennholz",
-    description: "Der Verkauf von Brennholz wird individuell abgestimmt. Verfuegbarkeit, Menge und Abholung oder Lieferung muessen konkret geklaert werden.",
-  },
-  {
-    title: "Hackschnitzel",
-    description: "Auch Hackschnitzel gehoeren zum bekannten Angebot. Details zur Verfuegbarkeit werden direkt besprochen.",
-  },
-  {
-    title: "Zaunbau",
-    description: "Zaunbau wird als zusaetzliche Leistung rund um Grundstueck und Flaeche angeboten und nach Aufgabenstellung abgestimmt.",
-  },
-];
+const toFeatureItem = (service: (typeof services)[number]) => ({
+  title: service.shortTitle,
+  description: service.description,
+  href: `/leistungen/${service.slug}`,
+  linkLabel: `Mehr zu ${service.shortTitle}`,
+});
 ---
 
 <Layout
-  title="Leistungen | Baumpflege Busse"
-  description="Leistungen von Baumpflege Busse in Porta Westfalica: Baumpflege, Baumfaellungen, Beratung, Landschaftspflege, Forstarbeiten und Hilfe bei Sturmschaeden."
+  cmsPageSource="src/pages/leistungen.astro"
+  title="Leistungen"
+  description="Leistungen von Baumpflege Busse in Porta Westfalica: Baumpflege, Baumfällungen, Beratung, Landschaftspflege, Motorsägenkurse, Brennholz und Sturmschadenservice."
 >
-  <Hero
-    eyebrow="Leistungen"
-    title="Fachgerechte Arbeiten rund um Baum, Gehoelz und Grundstueck"
-    description="Von der regelmaessigen Baumpflege ueber anspruchsvolle Faellungen bis zur Landschaftspflege bietet Baumpflege Busse verschiedene Leistungen fuer private und gewerbliche Auftraggeber."
-    primaryAction={{ label: "Anfrage stellen", href: "#kontakt" }}
-    secondaryAction={{ label: "Leistungen im Ueberblick", href: "#leistungsuebersicht" }}
-    image={{
-      src: "/images/services/services-hero-placeholder.svg",
-      alt: "Platzhalter fuer ein spaeteres Arbeitsfoto aus dem Leistungsbereich von Baumpflege Busse",
-    }}
-    layout="split"
-    tone="default"
-    spacing="large"
-  />
+  <main>
+    <Hero
+      eyebrow="Leistungen"
+      title="Fachgerechte Arbeiten rund um Baum, Gehölz und Grundstück"
+      description="Von der Baumpflege ueber anspruchsvolle Fällungen bis zu Beratung, Landschaftspflege, Kursen und Holzprodukten sind alle bekannten Leistungsbereiche hier vollständig erreichbar."
+      primaryAction={{ label: "Projekt anfragen", href: "/kontakt" }}
+      secondaryAction={{ label: "Uebersicht ansehen", href: "#leistungsuebersicht" }}
+      image={{
+        src: "/images/services/services-hero-placeholder.svg",
+        alt: "Platzhalter für ein späteres Arbeitsfoto aus dem Leistungsbereich von Baumpflege Busse",
+      }}
+      layout="split"
+      tone="default"
+      spacing="default"
+    />
 
-  <Section id="leistungsuebersicht" spacing="compact" tone="muted" class="overview-section">
-    <div class="overview-section__layout">
-      <header class="overview-section__header">
-        <Heading eyebrow="Ueberblick" level={2} size="md">Leistungsbereiche direkt ansteuern</Heading>
-        <p>Die wichtigsten Themen sind hier kompakt verlinkt. Jede Leistung wird je nach Baum, Standort und Aufgabenstellung individuell eingeordnet.</p>
-      </header>
-      <nav class="service-nav" aria-label="Leistungsbereiche">
-        <ul>
-          {overviewLinks.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
-        </ul>
-      </nav>
-    </div>
-  </Section>
+    <FeatureGrid
+      id="leistungsuebersicht"
+      eyebrow="Überblick"
+      title="Hauptleistungen"
+      description="Diese Leistungsbereiche bilden den Kern der Arbeit rund um Baum, Standort, Fläche und Sicherheit. Jede Leistung fuehrt auf eine eigene Detailseite."
+      items={primaryServices.map(toFeatureItem)}
+      columns={3}
+      tone="muted"
+      spacing="default"
+    />
 
-  <ImageText
-    id="baumpflege"
-    eyebrow="Baumpflege"
-    title="Baumpflege und Kronenarbeiten"
-    text="Baumpflege Busse uebernimmt fachgerechte Pflegearbeiten an Baeumen. Im Mittelpunkt stehen Vitalitaet, Sicherheit und eine natuerliche weitere Entwicklung. Welche Massnahme sinnvoll ist, haengt vom Baum, seinem Zustand und dem Standort ab."
-    image={{
-      src: "/images/services/tree-care-placeholder.svg",
-      alt: "Platzhalter fuer ein spaeteres Foto von Baumpflege und Kronenarbeiten",
-    }}
-    imagePosition="right"
-    tone="default"
-    spacing="large"
-  />
+    <FeatureGrid
+      id="ergaenzende-leistungen"
+      eyebrow="Ergänzende Leistungen"
+      title="Weitere Angebote und Produkte"
+      description="Weitere bekannte Angebote bleiben sichtbar, werden aber nach Verfügbarkeit, Kursstand oder konkreter Aufgabenstellung abgestimmt."
+      items={additionalServices.map(toFeatureItem)}
+      columns={4}
+      tone="default"
+      spacing="compact"
+    />
 
-  <Section spacing="compact" tone="default" class="detail-list-section">
-    <Card padding="lg" class="detail-list-card">
-      <h3>Typische Pflegeaspekte</h3>
-      <ul>
-        {careDetails.map((item) => <li>{item}</li>)}
-      </ul>
-    </Card>
-  </Section>
-
-  <ImageText
-    id="baumfaellungen"
-    eyebrow="Baumfaellungen"
-    title="Sichere Entfernung, wenn ein Baum nicht erhalten werden kann"
-    text="Eine Baumfaellung wird notwendig, wenn der Erhalt nicht moeglich oder nicht sinnvoll ist. Baumpflege Busse plant die Arbeit nach Standort und Umfeld und stimmt die sinnvolle Vorgehensweise vor der Ausfuehrung ab."
-    image={{
-      src: "/images/services/tree-felling-placeholder.svg",
-      alt: "Platzhalter fuer ein spaeteres Foto von Baumfaellungen",
-    }}
-    imagePosition="left"
-    tone="muted"
-    spacing="large"
-  />
-
-  <Section spacing="compact" tone="muted" class="detail-list-section">
-    <Card padding="lg" class="detail-list-card">
-      <h3>Worauf es bei Faellungen ankommt</h3>
-      <ul>
-        {fellingDetails.map((item) => <li>{item}</li>)}
-      </ul>
-    </Card>
-  </Section>
-
-  <FeatureGrid
-    id="baumkontrolle"
-    eyebrow="Beratung"
-    title="Baumkontrolle und beratende Dienstleistungen"
-    description="Vor einer Massnahme steht eine fachliche Einschaetzung. Baumpflege Busse bespricht Zustand, Pflegebedarf und moegliche Schritte nachvollziehbar mit Ihnen."
-    items={controlItems}
-    columns={3}
-    tone="default"
-    spacing="large"
-  />
-
-  <ImageText
-    id="landschaftspflege"
-    eyebrow="Gehoelz- und Landschaftspflege"
-    title="Pflege von Hecken, Straeuchern und Flaechen"
-    text="Neben Arbeiten direkt am Baum gehoeren auch Hecken- und Strauchschnitt, Gehoelzpflege und weitere Pflegearbeiten auf Grundstuecken und Flaechen zum bekannten Leistungsspektrum. Umfang und Vorgehen werden nach der konkreten Situation abgestimmt."
-    image={{
-      src: "/images/services/landscape-care-placeholder.svg",
-      alt: "Platzhalter fuer ein spaeteres Foto von Gehoelz- und Landschaftspflege",
-    }}
-    imagePosition="right"
-    tone="muted"
-    spacing="large"
-  />
-
-  <Section spacing="compact" tone="muted" class="detail-list-section">
-    <Card padding="lg" class="detail-list-card">
-      <h3>Bekannte Arbeiten in diesem Bereich</h3>
-      <ul>
-        {landscapeDetails.map((item) => <li>{item}</li>)}
-      </ul>
-    </Card>
-  </Section>
-
-  <FeatureGrid
-    id="forst-und-spezialarbeiten"
-    eyebrow="Forst, Boden und Standort"
-    title="Forst-, Boden- und Spezialarbeiten"
-    description="Einige Leistungen liegen zwischen Baum, Flaeche und Standort. Diese Arbeiten werden transparent nach Aufgabenstellung zusammengefasst und abgestimmt."
-    items={forestItems}
-    columns={3}
-    tone="default"
-    spacing="large"
-  />
-
-  <Section id="naturschutz" spacing="large" tone="muted" class="text-card-section">
-    <div class="text-card-section__layout">
-      <header class="text-card-section__header">
-        <Heading eyebrow="Naturschutz" level={2} size="lg">Naturschutz und oekologische Baubegleitung</Heading>
+    <Section id="kontakt" spacing="default" tone="default" class="contact-section">
+      <div class="contact-section__content site-cta-panel">
+        <Heading eyebrow="Kontakt" level={2} size="lg">Welche Arbeiten sind bei Ihnen erforderlich?</Heading>
         <p>
-          Baumpflege Busse beruecksichtigt im bekannten Leistungskontext auch oekologische Anforderungen. Dazu gehoert eine fachliche Begleitung, wenn Arbeiten am Baum oder auf Flaechen mit naturschutzfachlichen Fragen verbunden sind.
+          Schildern Sie kurz die Situation vor Ort. Baumpflege Busse stimmt mit Ihnen ab, welche nächsten Schritte sinnvoll sind.
         </p>
-      </header>
-      <Card padding="lg" class="text-card-section__card">
-        <h3>Einordnung statt Rechtsberatung</h3>
-        <p>
-          Der Abschnitt beschreibt eine fachliche Begleitung im Rahmen der bekannten Leistungen. Behoerdliche Anerkennungen, besondere Zertifizierungen oder rechtliche Beratung werden damit nicht behauptet.
-        </p>
-      </Card>
-    </div>
-  </Section>
-
-  <FeatureGrid
-    id="produkte-und-zaunbau"
-    eyebrow="Produkte und Grundstueck"
-    title="Brennholz, Hackschnitzel und Zaunbau"
-    description="Neben Baum- und Flaechenarbeiten sind auch Brennholz, Hackschnitzel und Zaunbau als bekannte Themen enthalten. Verfuegbarkeit und konkrete Ausfuehrung werden individuell abgestimmt."
-    items={productItems}
-    columns={3}
-    tone="default"
-    spacing="large"
-  />
-
-  <Section id="motorsaegenkurse" spacing="default" tone="muted" class="text-card-section">
-    <div class="text-card-section__layout">
-      <header class="text-card-section__header">
-        <Heading eyebrow="Kurse" level={2} size="lg">Motorsaegenkurse nach individueller Abstimmung</Heading>
-        <p>
-          Baumpflege Busse bietet nach individueller Abstimmung auch Motorsaegenkurse an. Einzelheiten zu Inhalten, Terminen und Voraussetzungen werden direkt abgestimmt.
-        </p>
-      </header>
-      <Card padding="lg" class="text-card-section__card">
-        <h3>Keine festen Kursdaten auf dieser Seite</h3>
-        <p>
-          Da aktuell keine freigegebenen Angaben zu Terminen, Dauer, Preisen oder Berechtigungen vorliegen, werden diese Punkte nicht pauschal veroeffentlicht.
-        </p>
-      </Card>
-    </div>
-  </Section>
-
-  <Section id="sturmschaeden" spacing="large" tone="dark" class="storm-section">
-    <div class="storm-section__layout">
-      <div class="storm-section__content">
-        <Heading eyebrow="Sturmschadenservice" level={2} size="lg">Hilfe bei beschaedigten oder umgestuerzten Baeumen</Heading>
-        <p>
-          Bei Sturmschaeden unterstuetzt Baumpflege Busse bei beschaedigten, gebrochenen oder umgestuerzten Baeumen. Fuer solche Faelle ist ein 24-Stunden-Notdienst benannt.
-        </p>
-        <p class="storm-section__phone">Telefon: <a href={phoneHref}>{siteConfig.contact.phoneDisplay}</a></p>
-        <div class="storm-section__actions">
-          <ButtonLink href={phoneHref} variant="secondary">Notdienst anrufen</ButtonLink>
+        <p class="contact-section__notice">24-Stunden-Notdienst bei Sturmschäden</p>
+        <div class="contact-section__actions" aria-label="Kontaktmöglichkeiten">
+          <ButtonLink href={phoneHref} variant="secondary">Jetzt anrufen</ButtonLink>
+          <ButtonLink href={emailHref} variant="ghost">E-Mail schreiben</ButtonLink>
         </div>
       </div>
-      <figure class="storm-section__media">
-        <img
-          src="/images/services/storm-damage-placeholder.svg"
-          alt="Platzhalter fuer ein spaeteres Foto zur Beseitigung von Sturmschaeden"
-          loading="lazy"
-          decoding="async"
-        />
-      </figure>
-    </div>
-  </Section>
-
-  <Section id="kontakt" spacing="large" tone="accent" class="contact-section">
-    <div class="contact-section__content">
-      <Heading eyebrow="Kontakt" level={2} size="lg">Welche Arbeiten sind bei Ihnen erforderlich?</Heading>
-      <p>
-        Schildern Sie kurz die Situation vor Ort. Baumpflege Busse stimmt mit Ihnen ab, welche naechsten Schritte sinnvoll sind.
-      </p>
-      <p class="contact-section__notice">24-Stunden-Notdienst bei Sturmschaeden</p>
-      <div class="contact-section__actions" aria-label="Kontaktmoeglichkeiten">
-        <ButtonLink href={phoneHref} variant="secondary">Jetzt anrufen</ButtonLink>
-        <ButtonLink href={emailHref} variant="ghost">E-Mail schreiben</ButtonLink>
-      </div>
-    </div>
-  </Section>
+    </Section>
+  </main>
 </Layout>
 
 <style>
-  .overview-section__layout {
-    display: grid;
-    gap: var(--space-6);
-  }
-
-  .overview-section__header {
+  .contact-section__content {
     display: grid;
     gap: var(--space-4);
     max-width: var(--container-md);
   }
 
-  .overview-section__header p,
-  .text-card-section__header p,
-  .storm-section__content p,
-  .contact-section__content p {
-    margin: 0;
-    color: var(--color-text-muted);
-    font-size: var(--font-size-lg);
-    line-height: var(--line-height-relaxed);
-  }
-
-  .service-nav ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .service-nav a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.5rem;
-    padding-block: var(--space-2);
-    padding-inline: var(--space-4);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-full);
-    background: var(--color-surface);
-    color: var(--color-heading);
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-semibold);
-    text-decoration: none;
-  }
-
-  .service-nav a:hover {
-    border-color: var(--color-primary);
-    color: var(--color-primary);
-    text-decoration: underline;
-    text-decoration-thickness: 0.08em;
-    text-underline-offset: 0.2em;
-  }
-
-  .detail-list-card {
-    max-width: var(--container-lg);
-  }
-
-  .detail-list-card h3,
-  .text-card-section__card h3 {
-    margin: 0 0 var(--space-4);
-    color: var(--color-heading);
-    font-size: var(--font-size-xl);
-  }
-
-  .detail-list-card ul {
-    display: grid;
-    gap: var(--space-3);
-    margin: 0;
-    padding-inline-start: var(--space-5);
-    color: var(--color-text-muted);
-  }
-
-  .text-card-section__layout {
-    display: grid;
-    gap: var(--space-8);
-    align-items: start;
-  }
-
-  .text-card-section__header {
-    display: grid;
-    gap: var(--space-5);
-    max-width: var(--container-md);
-  }
-
-  .text-card-section__card p {
-    margin: 0;
-    color: var(--color-text-muted);
-    line-height: var(--line-height-relaxed);
-  }
-
-  .storm-section__layout {
-    display: grid;
-    gap: clamp(var(--space-8), 6vw, var(--space-16));
-    align-items: center;
-  }
-
-  .storm-section__content {
-    display: grid;
-    gap: var(--space-6);
-    max-width: var(--container-md);
-  }
-
-  .storm-section :global(.heading-eyebrow),
   .contact-section :global(.heading-eyebrow) {
     color: color-mix(in srgb, var(--color-primary-contrast) 78%, transparent);
   }
 
-  .storm-section__content p,
   .contact-section__content p {
-    color: color-mix(in srgb, var(--color-primary-contrast) 86%, transparent);
-  }
-
-  .storm-section__phone {
-    font-weight: var(--font-weight-semibold);
-  }
-
-  .storm-section__phone a {
-    color: var(--color-primary-contrast);
-  }
-
-  .storm-section__actions,
-  .contact-section__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-  }
-
-  .storm-section__media {
     margin: 0;
-    overflow: hidden;
-    border: 1px solid color-mix(in srgb, var(--color-primary-contrast) 24%, transparent);
-    border-radius: var(--radius-lg);
-    background: var(--color-surface-muted);
-    box-shadow: var(--shadow-lg);
-  }
-
-  .storm-section__media img {
-    width: 100%;
-    height: auto;
-  }
-
-  .contact-section__content {
-    display: grid;
-    gap: var(--space-5);
-    max-width: var(--container-md);
+    color: color-mix(in srgb, var(--color-primary-contrast) 86%, transparent);
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-relaxed);
   }
 
   .contact-section__notice {
     font-weight: var(--font-weight-semibold);
   }
 
-  .contact-section :global(.button--ghost) {
-    border-color: color-mix(in srgb, var(--color-primary-contrast) 48%, transparent);
-    color: var(--color-primary-contrast);
+  .contact-section__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-block-start: var(--space-1);
   }
 
-  .contact-section :global(.button--ghost:hover) {
-    background: color-mix(in srgb, var(--color-primary-contrast) 12%, transparent);
-    border-color: var(--color-primary-contrast);
-    color: var(--color-primary-contrast);
+  :global(#leistungsuebersicht .feature-grid-section__layout) {
+    gap: var(--space-7, var(--space-6));
   }
 
-  @media (min-width: 56rem) {
-    .text-card-section__layout,
-    .storm-section__layout {
-      grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.85fr);
+  :global(#leistungsuebersicht .feature-grid-section__list) {
+    gap: var(--space-6);
+  }
+
+  :global(#leistungsuebersicht .feature-card) {
+    min-height: 15rem;
+  }
+
+  :global(#leistungsuebersicht .feature-card__body),
+  :global(#ergaenzende-leistungen .feature-card__body) {
+    gap: var(--space-3);
+  }
+
+  :global(#leistungsuebersicht .feature-card__link),
+  :global(#ergaenzende-leistungen .feature-card__link) {
+    color: color-mix(in srgb, var(--feature-grid-link-color) 82%, var(--color-text-muted));
+    font-size: var(--font-size-sm);
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.22em;
+  }
+
+  :global(#leistungsuebersicht .feature-card__link:hover),
+  :global(#ergaenzende-leistungen .feature-card__link:hover) {
+    color: var(--color-primary-hover);
+  }
+
+  :global(#ergaenzende-leistungen .card) {
+    padding: clamp(var(--space-5), 2.5vw, var(--space-6));
+  }
+
+  :global(#ergaenzende-leistungen .feature-card) {
+    gap: var(--space-3);
+    min-height: 12.5rem;
+  }
+
+  :global(#ergaenzende-leistungen .feature-card h3) {
+    font-size: var(--font-size-lg);
+  }
+
+  @media (max-width: 36rem) {
+    .contact-section__actions :global(.button) {
+      width: 100%;
+    }
+
+    :global(#leistungsuebersicht .feature-card),
+    :global(#ergaenzende-leistungen .feature-card) {
+      min-height: auto;
     }
   }
 </style>

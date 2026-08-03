@@ -1,0 +1,192 @@
+---
+import ButtonLink from "../ui/ButtonLink.astro";
+import "../../styles/components/form.css";
+
+interface Props {
+  interestOptions: readonly string[];
+  workModelOptions: readonly string[];
+  email: string;
+  contactHref?: string;
+  privacyHref?: string;
+}
+
+const {
+  interestOptions,
+  workModelOptions,
+  email,
+  contactHref = "/kontakt",
+  privacyHref = "/datenschutz",
+} = Astro.props;
+const emailHref = `mailto:${email}`;
+const documentAccept = ".pdf,.doc,.docx,.odt,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.oasis.opendocument.text";
+const attachmentAccept = ".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp";
+---
+
+<form class="application-form form-shell" aria-describedby="application-form-status application-form-privacy-note">
+  <div class="application-form__notice form-shell__notice" id="application-form-status" role="note">
+    <strong>Direkte Online-Bewerbung in Vorbereitung.</strong>
+    <span>
+      Die Formularoberflaeche ist vorbereitet, sendet aber noch nicht. Bis zur technischen Backend-Anbindung ist eine Vorstellung ueber die Kontaktseite oder per E-Mail an <a href={emailHref}>{email}</a> moeglich.
+    </span>
+  </div>
+
+  <fieldset class="application-form__fieldset form-shell__fieldset">
+    <legend>Kontaktangaben</legend>
+    <div class="application-form__grid form-shell__grid">
+      <div class="application-form__field form-shell__field">
+        <label for="application-name">Name</label>
+        <input id="application-name" name="name" type="text" autocomplete="name" required />
+      </div>
+
+      <div class="application-form__field form-shell__field">
+        <label for="application-email">E-Mail-Adresse</label>
+        <input id="application-email" name="email" type="email" autocomplete="email" required />
+      </div>
+
+      <div class="application-form__field form-shell__field">
+        <label for="application-phone">Telefon <span>optional</span></label>
+        <input id="application-phone" name="phone" type="tel" autocomplete="tel" />
+      </div>
+
+      <div class="application-form__field form-shell__field">
+        <label for="application-location">Wohnort <span>optional</span></label>
+        <input id="application-location" name="location" type="text" autocomplete="address-level2" />
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="application-form__fieldset form-shell__fieldset">
+    <legend>Gewuenschter Bereich</legend>
+    <div class="application-form__grid form-shell__grid">
+      <div class="application-form__field form-shell__field">
+        <label for="application-interest">Gewuenschter Taetigkeitsbereich <span>optional</span></label>
+        <select id="application-interest" name="interest" autocomplete="off" aria-describedby="application-interest-help">
+          <option value="">Noch offen</option>
+          {interestOptions.map((option) => <option value={option}>{option}</option>)}
+        </select>
+        <p id="application-interest-help">Die Auswahl dient nur als Orientierung und legt keine konkrete Stelle fest.</p>
+      </div>
+
+      <div class="application-form__field form-shell__field">
+        <label for="application-work-model">Gewuenschtes Arbeitsmodell <span>optional</span></label>
+        <select id="application-work-model" name="work_model" autocomplete="off" aria-describedby="application-work-model-help">
+          <option value="">Bitte auswaehlen</option>
+          {workModelOptions.map((option) => <option value={option}>{option}</option>)}
+        </select>
+        <p id="application-work-model-help">Die Arbeitszeit bleibt bis zur persoenlichen Abstimmung offen.</p>
+      </div>
+    </div>
+  </fieldset>
+
+  <div class="application-form__field form-shell__field">
+    <label for="application-message">Kurze Vorstellung</label>
+    <textarea
+      id="application-message"
+      name="message"
+      rows="7"
+      required
+      aria-describedby="application-message-help"
+    ></textarea>
+    <p id="application-message-help">Wer bist du? Welche Erfahrung bringst du mit? In welchem Bereich moechtest du arbeiten?</p>
+  </div>
+
+  <fieldset class="application-form__fieldset form-shell__fieldset">
+    <legend>Unterlagen <span>optional</span></legend>
+    <p class="application-form__upload-note form-shell__upload-help" id="application-upload-status">
+      Uploadfelder sind vorbereitet, werden aber erst mit der Backend-Anbindung aktiv verarbeitet. Eine verbindliche Dateigroesse wird noch nicht genannt, weil keine Servergrenze dokumentiert ist.
+    </p>
+
+    <div class="application-form__upload-grid">
+      <div class="application-form__upload-group form-shell__upload-group">
+        <label for="application-resume">Lebenslauf <span>optional</span></label>
+        <input
+          id="application-resume"
+          name="resume"
+          type="file"
+          accept={documentAccept}
+          aria-describedby="application-resume-help application-upload-status"
+        />
+        <p id="application-resume-help" class="form-shell__upload-help">PDF oder gaengige Office-Dokumente.</p>
+      </div>
+
+      <div class="application-form__upload-group form-shell__upload-group">
+        <label for="application-cover-letter">Anschreiben <span>optional</span></label>
+        <input
+          id="application-cover-letter"
+          name="cover_letter"
+          type="file"
+          accept={documentAccept}
+          aria-describedby="application-cover-letter-help application-upload-status"
+        />
+        <p id="application-cover-letter-help" class="form-shell__upload-help">PDF oder gaengige Office-Dokumente.</p>
+      </div>
+
+      <div class="application-form__upload-group form-shell__upload-group application-form__upload-group--wide">
+        <label for="application-attachments">Weitere Anlagen <span>optional</span></label>
+        <input
+          id="application-attachments"
+          name="attachments"
+          type="file"
+          accept={attachmentAccept}
+          multiple
+          aria-describedby="application-attachments-help application-upload-status"
+        />
+        <p id="application-attachments-help" class="form-shell__upload-help">PDFs oder gaengige Bildformate. Mehrere Dateien sind hier moeglich.</p>
+      </div>
+    </div>
+  </fieldset>
+
+  <label class="application-form__checkbox form-shell__checkbox" for="application-privacy">
+    <input id="application-privacy" name="privacy" type="checkbox" required aria-describedby="application-form-privacy-note application-form-status" />
+    <span>
+      Ich habe den Datenschutzhinweis gelesen. Mir ist bewusst, dass bei einer spaeter aktivierten Online-Bewerbung personenbezogene Bewerbungsdaten verarbeitet wuerden; aktuell findet ueber dieses Formular keine tatsaechliche Uebermittlung statt.
+    </span>
+  </label>
+  <p id="application-form-privacy-note" class="application-form__privacy-note form-shell__privacy-note">
+    Informationen finden sich in der <a href={privacyHref}>Datenschutzerklaerung</a>. Rechtliche Freigabe und technische Verarbeitung muessen vor produktiver Nutzung abschliessend geklaert werden.
+  </p>
+
+  <div class="application-form__actions form-shell__actions">
+    <button type="submit" class="application-form__submit form-shell__submit" disabled aria-disabled="true" aria-describedby="application-form-status">
+      Online-Bewerbung noch nicht aktiv
+    </button>
+    <ButtonLink href={contactHref} variant="primary">Kontaktseite nutzen</ButtonLink>
+    <ButtonLink href={emailHref} variant="ghost">E-Mail schreiben</ButtonLink>
+  </div>
+</form>
+
+<style>
+  .application-form__fieldset {
+    gap: var(--space-4);
+  }
+
+  .application-form__upload-grid {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .application-form__upload-note {
+    max-width: var(--content-measure);
+  }
+
+  .application-form__actions {
+    padding-block-start: var(--space-2);
+  }
+
+  @media (max-width: 36rem) {
+    .application-form__actions :global(.button),
+    .application-form__submit {
+      width: 100%;
+    }
+  }
+
+  @media (min-width: 44rem) {
+    .application-form__upload-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .application-form__upload-group--wide {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

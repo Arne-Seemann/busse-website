@@ -1,0 +1,201 @@
+---
+import type { ButtonVariant, ContainerSize, SectionSpacing } from "../../types/component-variants";
+import ButtonLink from "../ui/ButtonLink.astro";
+import Heading from "../ui/Heading.astro";
+import Section from "../ui/Section.astro";
+
+type CtaPanelTone = "default" | "muted" | "dark";
+
+interface CtaPanelAction {
+  label: string;
+  href: string;
+  variant?: ButtonVariant;
+}
+
+interface NormalizedCtaPanelAction {
+  label: string;
+  href: string;
+  variant: ButtonVariant;
+}
+
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  primaryAction?: CtaPanelAction;
+  secondaryAction?: CtaPanelAction;
+  tone?: CtaPanelTone;
+  spacing?: SectionSpacing;
+  containerSize?: ContainerSize;
+  class?: string;
+}
+
+const {
+  id,
+  eyebrow,
+  title,
+  description,
+  primaryAction,
+  secondaryAction,
+  tone = "dark",
+  spacing = "default",
+  containerSize = "lg",
+  class: className,
+} = Astro.props as Props;
+
+const trimmedId = id?.trim();
+const trimmedTitle = title.trim();
+
+if (!trimmedTitle) {
+  throw new Error("CtaPanel requires a non-empty title.");
+}
+
+const normalizeAction = (
+  action: CtaPanelAction | undefined,
+  fallbackVariant: ButtonVariant,
+): NormalizedCtaPanelAction | undefined => {
+  if (!action) {
+    return undefined;
+  }
+
+  const label = action.label.trim();
+  const href = action.href.trim();
+
+  if (!label || !href) {
+    throw new Error("CtaPanel actions require a non-empty label and href.");
+  }
+
+  return {
+    label,
+    href,
+    variant: action.variant ?? fallbackVariant,
+  };
+};
+
+const primaryFallbackVariant: ButtonVariant = tone === "dark" ? "secondary" : "primary";
+const normalizedPrimaryAction = normalizeAction(primaryAction, primaryFallbackVariant);
+const normalizedSecondaryAction = normalizeAction(secondaryAction, "ghost");
+const actions = [normalizedPrimaryAction, normalizedSecondaryAction].filter(
+  (action): action is NormalizedCtaPanelAction => Boolean(action),
+);
+const hasActions = actions.length > 0;
+const hasEyebrow = Boolean(eyebrow?.trim());
+const hasDescription = Boolean(description?.trim());
+const classes = ["cta-panel-section", className].filter(Boolean).join(" ");
+const panelClasses = ["cta-panel", `cta-panel--tone-${tone}`, "motion-reveal"].join(" ");
+---
+
+<Section id={trimmedId || undefined} tone="default" spacing={spacing} containerSize={containerSize} class={classes}>
+  <div class={panelClasses} data-motion="cta">
+    <div class="cta-panel__content">
+      <Heading level={2} size="lg" eyebrow={hasEyebrow ? eyebrow?.trim() : undefined}>
+        {trimmedTitle}
+      </Heading>
+
+      {hasDescription && <p class="cta-panel__description">{description?.trim()}</p>}
+    </div>
+
+    {
+      hasActions && (
+        <div class="cta-panel__actions">
+          {actions.map((action) => (
+            <ButtonLink href={action.href} variant={action.variant}>
+              {action.label}
+            </ButtonLink>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</Section>
+
+<style>
+  .cta-panel {
+    display: grid;
+    gap: var(--space-5);
+    padding: clamp(var(--space-6), 4vw, var(--space-10));
+    border: 1px solid var(--cta-panel-border);
+    border-radius: var(--radius-lg);
+    background: var(--cta-panel-background);
+    color: var(--cta-panel-color);
+    box-shadow: var(--shadow-md);
+  }
+
+  .cta-panel--tone-default {
+    --cta-panel-background: var(--color-surface);
+    --cta-panel-border: var(--color-border);
+    --cta-panel-color: var(--color-text);
+  }
+
+  .cta-panel--tone-muted {
+    --cta-panel-background: var(--color-surface-muted);
+    --cta-panel-border: var(--color-border);
+    --cta-panel-color: var(--color-text);
+  }
+
+  .cta-panel--tone-dark {
+    --cta-panel-background: var(--color-surface-inverse);
+    --cta-panel-border: color-mix(in srgb, var(--color-surface-inverse-text) 18%, transparent);
+    --cta-panel-color: var(--color-surface-inverse-text);
+  }
+
+  .cta-panel__content {
+    display: grid;
+    gap: var(--space-4);
+    max-width: var(--container-md);
+  }
+
+  .cta-panel :global(.heading),
+  .cta-panel :global(h1),
+  .cta-panel :global(h2),
+  .cta-panel :global(h3),
+  .cta-panel :global(h4),
+  .cta-panel :global(h5),
+  .cta-panel :global(h6) {
+    color: var(--cta-panel-color);
+  }
+
+  .cta-panel--tone-dark :global(.heading-eyebrow) {
+    color: var(--color-surface-inverse-subtle);
+  }
+
+  .cta-panel__description {
+    margin: 0;
+    color: var(--cta-panel-description-color, var(--color-text-muted));
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-normal);
+  }
+
+  .cta-panel--tone-dark .cta-panel__description {
+    --cta-panel-description-color: var(--color-surface-inverse-muted);
+  }
+
+  .cta-panel__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+  }
+
+  @media (max-width: 36rem) {
+    .cta-panel__actions {
+      align-items: stretch;
+    }
+
+    .cta-panel__actions :global(.button) {
+      width: 100%;
+    }
+  }
+
+  @media (min-width: 56rem) {
+    .cta-panel {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+    }
+
+    .cta-panel__actions {
+      justify-content: flex-end;
+    }
+  }
+</style>

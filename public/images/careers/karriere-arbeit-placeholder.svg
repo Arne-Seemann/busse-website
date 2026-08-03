@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-labelledby="title desc">
+  <title id="title">Arbeit und Technik Platzhalter</title>
+  <desc id="desc">Neutraler lokaler Platzhalter für Arbeit im Freien mit Technik und Werkzeug.</desc>
+  <rect width="900" height="600" rx="24" fill="#eef3ec"/>
+  <path d="M70 435 C210 380 310 465 455 420 C605 372 705 415 830 355 L830 528 L70 528 Z" fill="#d8e5d3"/>
+  <g fill="none" stroke="#274331" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M260 388 L260 230"/>
+    <path d="M260 270 C214 262 180 230 166 188"/>
+    <path d="M260 292 C312 284 346 252 366 205"/>
+    <path d="M505 388 L610 255"/>
+    <path d="M565 308 L680 405"/>
+  </g>
+  <g fill="#6f8e64">
+    <circle cx="165" cy="175" r="52"/>
+    <circle cx="246" cy="146" r="68"/>
+    <circle cx="332" cy="171" r="60"/>
+    <circle cx="384" cy="200" r="42"/>
+  </g>
+  <g fill="#274331">
+    <rect x="500" y="405" width="235" height="62" rx="14"/>
+    <circle cx="545" cy="480" r="34"/>
+    <circle cx="700" cy="480" r="34"/>
+  </g>
+  <rect x="510" y="368" width="95" height="42" rx="10" fill="#f3b35b"/>
+</svg>

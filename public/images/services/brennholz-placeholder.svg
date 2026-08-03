@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Platzhalter Brennholz</title>
+  <desc id="desc">Abstrakter lokaler Platzhalter für Brennholz und Kaminholz.</desc>
+  <rect width="1200" height="900" fill="#e7eadf"/>
+  <rect x="90" y="90" width="1020" height="720" rx="32" fill="#fffdf7" stroke="#d2cbbb" stroke-width="4"/>
+  <g fill="#9b6408" stroke="#163f2a" stroke-width="14">
+    <rect x="310" y="500" width="260" height="95" rx="47"/>
+    <rect x="500" y="395" width="260" height="95" rx="47"/>
+    <rect x="615" y="545" width="260" height="95" rx="47"/>
+  </g>
+  <circle cx="350" cy="548" r="26" fill="#fffdf7"/>
+  <circle cx="540" cy="442" r="26" fill="#fffdf7"/>
+  <circle cx="655" cy="592" r="26" fill="#fffdf7"/>
+</svg>

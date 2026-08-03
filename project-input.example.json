@@ -6,16 +6,41 @@
     "site": {
       "name": "Musterbetrieb",
       "shortName": "Muster",
-      "description": "Fiktive Beispielwebsite zur Demonstration der Projektinitialisierung.",
+      "description": "Technische Beispielwebsite zur Demonstration der Projektinitialisierung.",
       "locale": "de-DE",
-      "url": "https://example.org"
+      "url": "https://initialisierung.test"
+    },
+    "seo": {
+      "defaultTitle": "Musterbetrieb",
+      "titleTemplate": "%s | Musterbetrieb",
+      "defaultDescription": "Technische Beispielwebsite zur Demonstration der Projektinitialisierung.",
+      "defaultOgImage": "/images/seo/og-default.png",
+      "themeColor": "#163f2a",
+      "robotsDefault": "index, follow",
+      "ogLocale": "de_DE",
+      "manifest": {
+        "display": "browser",
+        "backgroundColor": "#f5f1e8",
+        "icons": [
+          {
+            "src": "/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+          },
+          {
+            "src": "/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+          }
+        ]
+      }
     },
     "business": {
       "legalName": "Musterbetrieb Beispielgesellschaft",
-      "tagline": "Fiktive Leistungen, klar praesentiert."
+      "tagline": "Technische Vorlage fuer klare Projektinitialisierung."
     },
     "contact": {
-      "email": "web@example.org",
+      "email": "kontakt@initialisierung.test",
       "phone": "+491234567890",
       "phoneDisplay": "+49 1234 567890"
     },
@@ -32,6 +57,32 @@
     "defaultCta": {
       "label": "Kontakt aufnehmen",
       "href": "#kontakt"
+    },
+    "header": {
+      "showNavigation": true,
+      "showDefaultCta": true,
+      "contactLink": {
+        "enabled": true,
+        "type": "email",
+        "label": "Kontakt"
+      }
+    },
+    "footer": {
+      "navigationLabel": "Navigation",
+      "contactLabel": "Kontakt",
+      "legalLinks": [
+        {
+          "label": "Impressum",
+          "href": "/impressum"
+        },
+        {
+          "label": "Datenschutz",
+          "href": "/datenschutz"
+        }
+      ]
+    },
+    "features": {
+      "motion": true
     }
   }
 }

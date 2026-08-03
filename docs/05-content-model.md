@@ -87,3 +87,9 @@ Das Schema fuer spaetere Projektinitialisierungen liegt getrennt vom produktiven
 `siteConfig` verwendet weiterhin das produktive `siteConfigSchema`. Initialisierungsfelder wie `project.packageName` werden nicht in das Site-Schema aufgenommen, weil sie keine oeffentlichen Website-Inhalte sind.
 
 Rechtstexte, Datenschutzbewertungen, redaktionelle Seitentexte, Medien, Branding-Werte und Geheimnisse gehoeren nicht in die Initialisierungseingabe. Eine erfolgreiche Eingabevalidierung ist nur eine technische Vorpruefung und ersetzt weder Repository-Validierung noch Release-Check oder menschliche Freigabe.
+
+## Aktualisierung 043: generalisierte Site-Config
+
+Die Site-Config ist jetzt streng validiert und modelliert neben Site-, SEO-, Kontakt-, Adress-, Navigations- und CTA-Daten auch Header-, Footer- und vorhandene Feature-Konfiguration. Kontakt erfordert mindestens E-Mail oder Telefon; Business-Daten und Structured Data sind optional.
+
+Manifest-Daten sind Teil von `siteConfig.seo.manifest`, damit Web-App-Metadaten, Theme-Color und Iconpfade nicht in Endpunkten dupliziert werden.

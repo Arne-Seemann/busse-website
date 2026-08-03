@@ -25,3 +25,7 @@ pnpm-debug.log*
 
 # local project initialization input
 project-input.json
+
+
+.env.*
+!.env.example

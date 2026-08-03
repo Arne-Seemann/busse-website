@@ -709,3 +709,49 @@ Bedeutung: Dateien koennen bereits geschrieben worden sein, aber `check`, `build
 ### Release-Check schlaegt weiterhin fehl
 
 Nach rein technischer Initialisierung ist ein fehlschlagender Release-Check wegen Rechtsseiten und moeglicher Demo-Inhalte erwartbar. Das ist kein Beweis, dass der Initialisierer fehlerhaft ist.
+
+## Aktualisierung 043: aktueller Eingabevertrag
+
+Seit `docs/implementation/043-blueprint-config-init-foundation.md` ist die Initialisierung an die generalisierte, streng validierte Site-Config gebunden.
+
+### Geaenderte Pflichtbestandteile
+
+`siteConfig.site.url` ist jetzt erforderlich, weil Astro, Canonicals, robots.txt, Sitemap und absolute OG-URLs dieselbe Base URL benoetigen.
+
+`siteConfig.seo` ist jetzt erforderlich und enthaelt:
+
+- `defaultTitle`
+- `titleTemplate` mit `%s`
+- `defaultDescription`
+- `defaultOgImage`
+- `themeColor`
+- `robotsDefault`
+- `ogLocale`
+- `manifest.display`
+- `manifest.backgroundColor`
+- `manifest.icons`
+
+Alte Eingaben ohne diesen SEO-Block werden vom Schema abgelehnt und duerfen nicht still migriert werden.
+
+### Kontakt und Business
+
+`siteConfig.contact` muss mindestens `email` oder `phone` enthalten. Eine Telefonnummer ist kein universeller Pflichtwert mehr. `phoneDisplay` darf nur gesetzt werden, wenn auch `phone` gesetzt ist.
+
+`siteConfig.business` ist optional. `LocalBusiness` Structured Data wird nur ausgegeben, wenn `business.profile.structuredData.enabled` gesetzt ist. Der Structured-Data-Typ, `areaServed` und `logoPath` sind damit explizite Projektdaten und keine Blueprint-Annahme.
+
+### Header, Footer und Features
+
+`siteConfig.header`, `siteConfig.footer` und `siteConfig.features` sind Teil des laufenden Site-Config-Modells. Sie gehoeren nicht zu Blueprint-Metadaten.
+
+- `header.contactLink` steuert optional, ob der Header einen Telefon- oder E-Mail-Kontaktlink zeigt.
+- `header.showNavigation` und `header.showDefaultCta` steuern die globalen Header-Elemente.
+- `footer.legalLinks`, `footer.navigationLabel` und `footer.contactLabel` steuern wiederkehrende Footer-Links und Labels.
+- `features.motion` steuert die bereits vorhandene Motion-Mechanik.
+
+### Blueprint-Metadaten
+
+Interne Blueprint-Werte liegen in `src/config/blueprint-metadata.ts`. Dazu gehoeren bekannte Demo-Marker, Paketnamen, erwartete Template-Dateien und erlaubte Schreibziele. Diese Datei ist keine kundenseitige Projektkonfiguration und soll bei normalen Initialisierungsvorgaengen nicht bearbeitet werden.
+
+### Beispielvorlage
+
+`project-input.example.json` wurde auf das aktuelle Schema aktualisiert. Sie bleibt eine technische Vorlage. Beispielwerte muessen fuer echte Projekte ersetzt werden; insbesondere duerfen keine Werte verwendet werden, nur um Placeholder- oder Release-Checks formal zu bestehen.

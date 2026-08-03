@@ -1,12 +1,17 @@
-﻿---
-type CardVariant = "default" | "muted" | "outlined";
-type CardPadding = "sm" | "md" | "lg";
+---
+import type { CardPadding, CardVariant } from "../../types/component-variants";
 
 interface Props {
   variant?: CardVariant;
   padding?: CardPadding;
   interactive?: boolean;
+  href?: string;
+  linkLabel?: string;
+  target?: string;
+  rel?: string;
+  ariaLabel?: string;
   class?: string;
+  cmsLinkField?: string;
 }
 
 const variantClasses = {
@@ -21,33 +26,69 @@ const paddingClasses = {
   lg: "card--padding-lg",
 } satisfies Record<CardPadding, string>;
 
-const { variant = "default", padding = "md", interactive = false, class: className } = Astro.props;
+const {
+  variant = "default",
+  padding = "md",
+  interactive = false,
+  href,
+  linkLabel,
+  target,
+  rel,
+  ariaLabel,
+  class: className,
+  cmsLinkField,
+} = Astro.props as Props;
+
+const safeHref = href?.trim();
+const safeLinkLabel = linkLabel?.trim();
+const safeRel = target === "_blank" ? [rel, "noopener", "noreferrer"].filter(Boolean).join(" ") : rel;
+const isLinked = Boolean(safeHref);
 const classes = [
   "card",
+  "motion-reveal",
   variantClasses[variant],
   paddingClasses[padding],
-  interactive && "card--interactive",
+  (interactive || isLinked) && "card--interactive",
+  isLinked && "card--link",
   className,
 ]
   .filter(Boolean)
   .join(" ");
 ---
 
-<div class={classes}>
-  <slot />
-</div>
+{
+  isLinked ? (
+    <a class={classes} href={safeHref} target={target} rel={safeRel} aria-label={ariaLabel ?? safeLinkLabel} data-motion="card">
+      <div class="card__content">
+        <slot />
+      </div>
+      {safeLinkLabel && (
+        <span class="card__link-label" data-cms-field={cmsLinkField}>
+          {safeLinkLabel}
+          <span class="card__arrow" aria-hidden="true">-&gt;</span>
+        </span>
+      )}
+    </a>
+  ) : (
+    <div class={classes} data-motion="card">
+      <slot />
+    </div>
+  )
+}
 
 <style>
   .card {
+    display: block;
     border: 1px solid var(--card-border-color);
     border-radius: var(--radius-lg);
     background: var(--card-background);
     box-shadow: var(--card-shadow);
     color: var(--color-text);
+    text-decoration: none;
     transition:
       border-color var(--duration-fast) var(--easing-standard),
       box-shadow var(--duration-fast) var(--easing-standard),
-      transform var(--duration-fast) var(--easing-standard);
+      transform var(--duration-normal) var(--easing-standard);
   }
 
   .card--default {
@@ -59,13 +100,13 @@ const classes = [
   .card--muted {
     --card-background: var(--color-surface-muted);
     --card-border-color: var(--color-border);
-    --card-shadow: none;
+    --card-shadow: var(--shadow-xs);
   }
 
   .card--outlined {
     --card-background: var(--color-background);
     --card-border-color: var(--color-border);
-    --card-shadow: none;
+    --card-shadow: var(--shadow-xs);
   }
 
   .card--padding-sm {
@@ -73,18 +114,65 @@ const classes = [
   }
 
   .card--padding-md {
-    padding: var(--space-6);
+    padding: clamp(var(--space-6), 3vw, var(--space-8));
   }
 
   .card--padding-lg {
-    padding: var(--space-8);
+    padding: clamp(var(--space-6), 4vw, var(--space-8));
   }
 
   .card--interactive:hover,
   .card--interactive:focus-within {
     border-color: var(--color-primary);
-    box-shadow: var(--shadow-md);
-    transform: translateY(-0.125rem);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-0.25rem);
+  }
+
+  .card--link {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    height: 100%;
+    cursor: pointer;
+  }
+
+  .card--link:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  .card__content {
+    display: block;
+    min-width: 0;
+  }
+
+  .card__link-label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    align-self: flex-start;
+    margin-block-start: auto;
+    color: var(--color-primary);
+    font-weight: var(--font-weight-semibold);
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.18em;
+  }
+
+  .card--link:hover .card__link-label,
+  .card--link:focus-visible .card__link-label {
+    color: var(--color-primary-hover);
+  }
+
+  .card__arrow {
+    display: inline-block;
+    line-height: 1;
+    transition: transform var(--duration-normal) var(--easing-standard);
+  }
+
+  .card--link:hover .card__arrow,
+  .card--link:focus-visible .card__arrow {
+    transform: translateX(0.18rem);
   }
 
   @media (prefers-reduced-motion: reduce) {

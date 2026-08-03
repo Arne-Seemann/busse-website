@@ -43,6 +43,7 @@ Aktuelle Sections:
 src/components/sections/Hero.astro
 src/components/sections/FeatureGrid.astro
 src/components/sections/ImageText.astro
+src/components/sections/CtaPanel.astro
 ```
 
 ## Gemeinsame Section-Varianten
@@ -55,6 +56,31 @@ type SectionSpacing = "compact" | "default" | "large";
 ```
 
 Neue Sections sollen diese Sprache verwenden. Neue Varianten sind nur sinnvoll, wenn ein wiederkehrender Bedarf entsteht.
+
+
+## Core-UI-APIs
+
+Die gemeinsamen Variantentypen liegen in `src/types/component-variants.ts`. Sie trennen Darstellungsvarianten von redaktionellen Inhalten und verhindern parallele lokale Variantensprachen.
+
+### Container
+
+`Container` besitzt bewusst nur `size` und `class`. Die Komponente setzt Breite und horizontales Padding, aber keine Farben, keine Spacing-Logik und keine Section-Semantik.
+
+### Section
+
+`Section` kapselt vertikalen Rhythmus, Tone und optionalen Container. `tone` ersetzt die aeltere `background`-Sprache; `background` und die alten Spacing-Werte `sm`, `md`, `lg` bleiben fuer bestehende Verwendungen kompatibel. Mit `as` kann die semantische Root bei Bedarf auf `div`, `article` oder `aside` gesetzt werden.
+
+### Heading
+
+`Heading` trennt Semantik und Darstellung ueber `level` und `size`. Eyebrows sind optional und werden nicht als Ueberschrift gerendert.
+
+### Button und ButtonLink
+
+`Button` ist fuer echte Button-Aktionen, `ButtonLink` fuer Navigation. Beide verwenden dieselben Varianten und Groessen, aber getrennte native Elemente. Dark-Surface-Anpassungen erfolgen ueber Kontextklassen, nicht ueber Inlinefarben.
+
+### Card
+
+`Card` ist standardmaessig eine Informationskarte. Wird `href` gesetzt, rendert sie eine Single-Destination-Card als vollflaechigen nativen Link mit sichtbarem Fokus, Hover, Pointer und Pfeil. In diesem Modus duerfen keine weiteren interaktiven Elemente in den Slot gelegt werden. Karten mit mehreren Aktionen bleiben ohne `href` und enthalten ihre Aktionen explizit im Inhalt.
 
 ## Hero
 
@@ -120,8 +146,8 @@ Der Hero rendert ein `h1` und ist fuer den oberen Seiteneinstieg gedacht. Pro Se
   eyebrow="Astro Website Blueprint"
   title="Schneller zu klaren, professionellen Unternehmenswebsites."
   description="Ein modularer Ausgangspunkt mit wiederverwendbaren Komponenten und kontrollierten Qualitaetspruefungen."
-  primaryAction={{ label: "Anfrage stellen", href: "#kontakt" }}
-  secondaryAction={{ label: "Leistungen ansehen", href: "#leistungen", variant: "ghost" }}
+  primaryAction={{ label: "Projekt anfragen", href: "/kontakt" }}
+  secondaryAction={{ label: "Leistungen ansehen", href: "/leistungen", variant: "ghost" }}
   layout="centered"
   tone="default"
   spacing="large"
@@ -196,13 +222,13 @@ Standardwerte:
 
 ### Semantik
 
-`FeatureGrid` verwendet die gemeinsame `Section`-Komponente und kann eine stabile `id` erhalten. Der Section-Kopf erzeugt eine sichtbare `h2`. Die Items werden als zusammengehoerige `<ul>` gerendert. Jedes Item steht in einem `<li>` und enthaelt eine Card mit einem `<article>`, einer `h3`, optionaler Beschreibung und optionalem Textlink.
+`FeatureGrid` verwendet die gemeinsame `Section`-Komponente und kann eine stabile `id` erhalten. Der Section-Kopf erzeugt eine sichtbare `h2`. Die Items werden als zusammengehoerige `<ul>` gerendert. Jedes Item steht in einem `<li>` und enthaelt eine `Card` mit einem `<article>`, einer `h3` und optionaler Beschreibung. Wenn ein Item ein `href` besitzt, uebernimmt `Card` den Full-Card-Link.
 
 Die Section erzeugt kein `h1`. Pro Seite bleibt der Hero oder Seiteneinstieg fuer das `h1` verantwortlich.
 
 ### Linkmodell
 
-Eine Karte ist kein vollflaechiger Link. Wenn ein Item ein `href` besitzt, wird am Kartenende ein nativer Textlink gerendert. Wenn kein `linkLabel` angegeben ist, nutzt die Section den robusten Standard `Mehr zu {title}`. Ein `linkLabel` ohne `href` wird nicht gerendert.
+Eine Karte mit `href` ist eine Single-Destination-Card: Die gesamte Karte ist ein nativer Link. `Card` rendert den sichtbaren Linkhinweis mit Pfeil und den Focus-Zustand. Wenn kein `linkLabel` angegeben ist, nutzt die Section den robusten Standard `Mehr zu {title}`. Ein `linkLabel` ohne `href` wird nicht gerendert.
 
 Die gemeinsame optionale `action` gehoert unter das gesamte Grid und wird mit `ButtonLink` gerendert. Individuelle primaere Buttons in jeder Karte sind nicht Teil dieser Section.
 
@@ -210,7 +236,7 @@ Die gemeinsame optionale `action` gehoert unter das gesamte Grid und wird mit `B
 
 `columns` beschreibt die maximale Spaltenzahl auf grossen Viewports. Mobil rendert die Section einspaltig. Ab mittleren Viewports werden zwei Spalten verwendet, sofern Platz vorhanden ist. Ab grossen Viewports werden bei `columns={3}` drei Spalten und bei `columns={4}` zunaechst drei, dann vier Spalten verwendet. `columns={2}` bleibt maximal zweispaltig.
 
-Die Karten strecken sich innerhalb einer Grid-Reihe. Der interne Karteninhalt verwendet Flexbox, sodass optionale Links konsistent am unteren Kartenende sitzen koennen. Es gibt keine feste Kartenhoehe.
+Die Karten strecken sich innerhalb einer Grid-Reihe. Das Full-Card-Link-Layout sitzt in `Card`; `FeatureGrid` dupliziert diese Logik nicht. Es gibt keine feste Kartenhoehe.
 
 ### Tone und Spacing
 
@@ -330,3 +356,79 @@ Die Section erzeugt eine sichtbare `h2`, nutzt ein echtes Bild mit sinnvollem Al
 ### Grenzen
 
 Die Section erzeugt keine Inhalte automatisch, unterstuetzt kein Markdown, keine Listen, keine Rich-Text-Engine, keine Icons, keine Animationen, kein Client-JavaScript und keine kundenspezifische Sonderlogik.
+
+## CtaPanel
+
+`CtaPanel` ist eine containergebundene Standard-Section fuer eine einzelne Abschluss- oder Zwischen-CTA ohne Business-Annahmen.
+
+### Zweck
+
+Die Section rendert optional Eyebrow, sichtbare `h2`, optionale Beschreibung und bis zu zwei Aktionen. Sie eignet sich fuer generische Kontakt-, Anfrage-, Download- oder Weiterfuehrungs-CTAs, erzeugt aber keine Inhalte automatisch.
+
+### Props
+
+```ts
+type CtaPanelTone = "default" | "muted" | "dark";
+type SectionSpacing = "compact" | "default" | "large";
+
+type CtaPanelAction = {
+  label: string;
+  href: string;
+  variant?: "primary" | "secondary" | "ghost";
+};
+
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  primaryAction?: CtaPanelAction;
+  secondaryAction?: CtaPanelAction;
+  tone?: CtaPanelTone;
+  spacing?: SectionSpacing;
+  containerSize?: "sm" | "md" | "lg" | "xl";
+  class?: string;
+}
+```
+
+Standardwerte:
+
+- `tone = "dark"`
+- `spacing = "default"`
+- `containerSize = "lg"`
+
+### Verhalten
+
+`CtaPanel` nutzt intern `Section`, `Heading` und `ButtonLink`. Auf dunkler Surface wird die primaere Aktion standardmaessig als `secondary` gerendert, damit die Button-Darstellung ueber die Dark-Surface-Regeln lesbar bleibt. Die Komponente setzt keine Inlinefarben und enthaelt keine kundenspezifische Kontaktlogik.
+
+## Projektspezifische Service-Darstellung
+
+`src/components/services/ServiceContent.astro` ist eine schlanke projektspezifische Darstellungs-Komponente fuer die Service-Detailseiten von Baumpflege Busse. Sie rendert typisierte Service-Daten aus `src/content/services.ts` und setzt dabei vorhandene UI- und Layout-Komponenten zusammen.
+
+Die Komponente ist keine generische Section, keine Section Registry und kein Page Builder. Sie unterstuetzt nur die einfachen Service-Inhaltsbloecke, die fuer die aktuellen elf Leistungsseiten benoetigt werden: Text, Listen, Bild-Text und Hinweise.
+
+Grenzen:
+
+- keine kundenspezifischen Inhalte hart codieren
+- keine beliebige Komponentenregistrierung
+- kein Client-JavaScript
+- keine externen Medien
+- Erweiterung nur, wenn ein konkreter Service-Inhalt sie benoetigt
+## Projektspezifische Qualifikationsliste
+
+`src/components/about/QualificationsList.astro` ist eine schlanke projektspezifische Darstellungs-Komponente fuer die Ueber-uns-Seite von Baumpflege Busse. Sie erhaelt Qualifikationsdaten als Props, gruppiert sie nach den Kategorien aus `src/content/qualifications.ts` und rendert semantische Listen mit vorhandenen UI-Bausteinen.
+
+Die Komponente enthaelt keine eigenen Qualifikationsdaten, keine Filterlogik, keine externe Medienlogik und kein Client-JavaScript. Sie ist keine generische Datenvisualisierung und keine Section Registry.
+
+## Projektspezifische Maschinenuebersicht
+
+`src/components/machinery/MachineryGrid.astro` ist eine schlanke projektspezifische Darstellungs-Komponente fuer die Maschinenpark-Seite von Baumpflege Busse. Sie erhaelt gruppierte Maschinendaten als Props, rendert Maschinenkarten, technische Stichpunkte und passende Leistungslinks mit vorhandenen UI-Bausteinen.
+
+Die Komponente enthaelt keine Maschinendaten, keine Filter- oder Sortierlogik, keine externe Medienlogik und kein Client-JavaScript. Sie ist keine allgemeine Inventarverwaltung und keine Section Registry.
+
+## Projektspezifische Formularoberflaeche
+
+`src/components/forms/ContactForm.astro` rendert die vorbereitete Kontaktformular-Oberflaeche fuer `/kontakt`. Die Komponente erhaelt Leistungsdaten als Props, nutzt semantische Formularfelder, sichtbare Labels, Hilfetexte und einen deaktivierten Absendezustand. Sie versendet keine Daten, enthaelt keine Kontaktdaten und ist keine allgemeine Formular-Engine.
+## ButtonLink-Aktualisierung fuer aktive CTAs
+
+`ButtonLink` unterstuetzt neben `ariaLabel` optional `ariaCurrent="page"`. Dies wird aktuell nur fuer den hervorgehobenen Header-CTA auf `/kontakt` genutzt, weil Kontakt nicht mehr zugleich normaler Navigationslink ist. Normale Navigationslinks behalten ihre eigene `aria-current`-Logik im Header.

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Platzhalter Landschaftspflege</title>
+  <desc id="desc">Abstrakter lokaler Platzhalter für gepflegte Flächen und Gehölze.</desc>
+  <rect width="1200" height="900" fill="#e7eadf"/>
+  <rect x="90" y="90" width="1020" height="720" rx="32" fill="#fffdf7" stroke="#d2cbbb" stroke-width="4"/>
+  <path d="M220 640c180-130 330-130 500 0 86 66 170 78 260 36" fill="none" stroke="#5f735d" stroke-width="48" stroke-linecap="round"/>
+  <path d="M325 540h95V420h70l-118-118-118 118h71Z" fill="#163f2a"/>
+  <circle cx="780" cy="380" r="95" fill="#cfd8c8"/>
+  <path d="M780 455v120" stroke="#163f2a" stroke-width="24" stroke-linecap="round"/>
+</svg>

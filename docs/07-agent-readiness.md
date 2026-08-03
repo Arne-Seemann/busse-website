@@ -69,3 +69,20 @@ Inhalte werden ueber Props oder Slots geliefert. Komponenten duerfen keine Kunde
 Eine komplette Section darf nicht kopiert werden, nur um kleine visuelle Unterschiede zu erzeugen. Pro Seite wird normalerweise genau ein `Hero` mit sichtbarem `h1` verwendet; weitere Sections beginnen in der Regel mit `h2`.
 `FeatureGrid` soll fuer gleichwertige Leistungs-, Vorteils-, Kompetenz- oder Einsatzbereichslisten wiederverwendet werden, bevor ein eigenes Card-Grid lokal auf einer Seite gebaut wird. Agenten duerfen keine individuellen Icons, Bilder oder Links erfinden, um FeatureGrid-Items anzureichern. Items sind als gleichwertige Inhalte zu behandeln; Prozessschritte, FAQs oder Galerien brauchen eigene passende Sections. Eine bestehende FeatureGrid-Section darf nicht dupliziert werden, nur um `columns`, `tone` oder `spacing` zu aendern.
 `ImageText` soll fuer Bild-Text-Abschnitte wie Ueber-uns, Vertrauen, Firmenvorstellung, Philosophie oder Regionalitaet wiederverwendet werden. Agenten duerfen daraus keine Galerie, Timeline, Statistik-, Testimonial- oder Rich-Text-Section machen und keine Bilder, Alt-Texte oder Unternehmensangaben erfinden. Eine bestehende ImageText-Section darf nicht dupliziert werden, nur um `imagePosition`, `tone` oder `spacing` zu aendern.
+
+## Technische SEO-Regeln fuer Agenten
+
+Agenten duerfen zentrale SEO-Werte nicht verstreut hart codieren. Site-URL, Default-Title, Title-Template, Default-Description, Theme-Color und Default-OG-Bild werden in `src/config/site.ts` gepflegt und ueber `src/schemas/site-config.ts` validiert.
+
+Sitemap, robots.txt, Manifest, Canonicals, Open Graph, Twitter/X Card und JSON-LD muessen nach Aenderungen mit `npm run build` und `npm run check:release` geprueft werden. Rechtsseiten mit `noindex` duerfen nicht in die Sitemap aufgenommen werden, solange keine Rechtsfreigabe dokumentiert ist.
+
+Strukturierte Daten duerfen keine Oeffnungszeiten, Bewertungen, Geo-Koordinaten, Social Profiles, Preise, Gruendungsdaten, Mitarbeiterzahlen oder Zertifizierungen erfinden. Neue spezifische Schemas wie FAQ, JobPosting, Review, Service oder Breadcrumb brauchen belegte Inhalte und eine dokumentierte Begruendung.
+## Aktualisierung 043: zentrale Konfigurationsgrenzen
+
+Agenten muessen zwischen drei Quellen unterscheiden:
+
+- `src/config/blueprint-metadata.ts`: interne Blueprint-Erkennung, nicht kundenseitig editierbar.
+- `project-input.json`: einmalige oder wiederholbare Initialisierungseingabe, vor Schreiboperationen strikt zu validieren.
+- `src/config/site.ts`: laufende oeffentliche Website-Konfiguration nach erfolgreicher Initialisierung.
+
+Agenten duerfen keine Notdienst-, LocalBusiness-, Adress- oder Telefonprioritaet annehmen. Diese Angaben sind nur zulaessig, wenn sie explizit in der Site-Config oder in geprueften Eingabedaten stehen.

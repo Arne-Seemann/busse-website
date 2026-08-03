@@ -8,58 +8,108 @@ import ButtonLink from "../components/ui/ButtonLink.astro";
 import Heading from "../components/ui/Heading.astro";
 import Section from "../components/ui/Section.astro";
 
-const phoneHref = "tel:+491778998813";
-const emailHref = `mailto:${siteConfig.contact.email}`;
+const phoneHref = siteConfig.contact.phone ? `tel:${siteConfig.contact.phone}` : undefined;
+const emailHref = siteConfig.contact.email ? `mailto:${siteConfig.contact.email}` : undefined;
+const businessName = siteConfig.business?.legalName ?? siteConfig.site.name;
 
 const serviceItems = [
   {
+    cmsId: "baumpflege-kronenarbeiten",
     title: "Baumpflege und Kronenarbeiten",
     description:
-      "Fachgerechte Pflege zur Erhaltung von Vitalitaet, Sicherheit und natuerlicher Entwicklung von Baeumen.",
+      "Fachgerechte Pflege zur Erhaltung von VitalitÃ¤t, Sicherheit und natuerlicher Entwicklung von BÃ¤umen.",
+    href: "/leistungen/baumfaellungen-und-baumpflege",
+    linkLabel: "Mehr zu Baumpflege",
   },
   {
-    title: "Baumfaellungen",
+    cmsId: "baumfaellungen",
+    title: "BaumfÃ¤llungen",
     description:
-      "Sichere Entfernung von Baeumen, wenn ein Erhalt nicht moeglich ist oder eine Faellung erforderlich wird.",
+      "Sichere Entfernung von BÃ¤umen, wenn ein Erhalt nicht mÃ¶glich ist oder eine FÃ¤llung erforderlich wird.",
+    href: "/leistungen/baumfaellungen-und-baumpflege",
+    linkLabel: "Mehr zu BaumfÃ¤llungen",
   },
   {
+    cmsId: "baumkontrolle-beratung",
     title: "Baumkontrolle und Beratung",
     description:
-      "Fachliche Einschaetzung von Zustand, Pflegebedarf und moeglichen Massnahmen, nachvollziehbar und auf die Situation vor Ort bezogen.",
+      "Fachliche Einschaetzung von Zustand, Pflegebedarf und mÃ¶glichen MaÃŸnahmen, nachvollziehbar und auf die Situation vor Ort bezogen.",
+    href: "/leistungen/beratung",
+    linkLabel: "Mehr zu Beratung",
   },
   {
-    title: "Gehoelz- und Landschaftspflege",
+    cmsId: "gehoelz-landschaftspflege",
+    title: "GehÃ¶lz- und Landschaftspflege",
     description:
-      "Pflege von Hecken, Straeuchern, Gehoelzen und weiteren Gruenstrukturen auf Grundstuecken und Flaechen.",
+      "Pflege von Hecken, StrÃ¤uchern, GehÃ¶lzen und weiteren GrÃ¼nstrukturen auf GrundstÃ¼cken und FlÃ¤chen.",
+    href: "/leistungen/landschaftspflege",
+    linkLabel: "Mehr zu Landschaftspflege",
   },
   {
+    cmsId: "forst-spezialarbeiten",
     title: "Forst- und Spezialarbeiten",
     description:
-      "Forstarbeiten, Bodenarbeiten, Standortverbesserung sowie Naturschutz und oekologische Baubegleitung werden passend zur Aufgabenstellung eingeordnet.",
+      "Forstarbeiten, Bodenarbeiten, Standortverbesserung sowie Naturschutz und Ã¶kologische Baubegleitung werden passend zur Aufgabenstellung eingeordnet.",
+    href: "/leistungen/beratung",
+    linkLabel: "Mehr zu Forstberatung",
   },
   {
+    cmsId: "sturmschadenbeseitigung",
     title: "Sturmschadenbeseitigung",
     description:
-      "Bei beschaedigten oder umgestuerzten Baeumen bietet Baumpflege Busse Hilfe im Rahmen des 24-Stunden-Notdienstes.",
+      "Bei beschÃ¤digten oder umgestuerzten BÃ¤umen bietet Baumpflege Busse Hilfe im Rahmen des 24-Stunden-Notdienstes.",
+    href: "/leistungen/sturmschadenservice",
+    linkLabel: "Mehr zu SturmschÃ¤den",
   },
 ];
 
+
+const insightItems = [
+  {
+    cmsId: "maschinenpark",
+    title: "Maschinenpark",
+    description:
+      "Ein kompakter Einblick in eingesetzte Technik fÃ¼r Baumarbeiten, Erdarbeiten, HÃ¤ckselarbeiten, Transport und Verkehrssicherung.",
+    href: "/maschinenpark",
+    linkLabel: "Zum Maschinenpark",
+  },
+  {
+    cmsId: "partner",
+    title: "Partner",
+    description:
+      "Die dokumentierte Zusammenarbeit mit Forstservice Wollbrink bleibt als Partnerinformation sichtbar.",
+    href: "/partner",
+    linkLabel: "Partner ansehen",
+  },
+  {
+    cmsId: "karriere",
+    title: "Karriere",
+    description:
+      "Informationen zu Arbeit, Einstieg und dokumentiertem Stellenprofil bei Baumpflege Busse.",
+    href: "/karriere",
+    linkLabel: "Karriere entdecken",
+  },
+];
 const competenceItems = [
   {
+    cmsId: "forstwirtschaftsmeister",
     title: "Forstwirtschaftsmeister",
     description: "Tristan Busse bringt die formale Qualifikation als Forstwirtschaftsmeister in die Arbeit des Betriebs ein.",
   },
   {
-    title: "Fachagrarwirt fuer Baumpflege",
+    cmsId: "fachagrarwirt-baumpflege",
+    title: "Fachagrarwirt fÃ¼r Baumpflege",
     description:
-      "Als staatlich gepruefter Fachagrarwirt fuer Baumpflege verbindet er baumfachliches Wissen mit praktischer Ausfuehrung.",
+      "Als staatlich geprÃ¼fter Fachagrarwirt fÃ¼r Baumpflege verbindet er baumfachliches Wissen mit praktischer AusfÃ¼hrung.",
   },
   {
+    cmsId: "fachliche-beratung",
     title: "Fachliche Beratung",
     description:
-      "Zustand, Pflegebedarf und moegliche Massnahmen werden sachlich eingeordnet und verstaendlich besprochen.",
+      "Zustand, Pflegebedarf und mÃ¶gliche MaÃŸnahmen werden sachlich eingeordnet und verstaendlich besprochen.",
   },
   {
+    cmsId: "verantwortungsvolle-planung",
     title: "Verantwortungsvolle Planung",
     description:
       "Arbeiten am Baum werden mit Blick auf Sicherheit, Standort und die sinnvolle weitere Entwicklung vorbereitet.",
@@ -68,95 +118,133 @@ const competenceItems = [
 ---
 
 <Layout
-  title="Baumpflege Busse | Baumpflege in Porta Westfalica"
-  description="Baumpflege Busse GmbH in Porta Westfalica: fachgerechte Baumpflege, Baumfaellungen, Beratung, Landschaftspflege und Hilfe bei Sturmschaeden."
+  cmsPageSource="src/pages/index.astro"
+  title="Baumpflege in Porta Westfalica"
+  description="Baumpflege Busse GmbH in Porta Westfalica: fachgerechte Baumpflege, BaumfÃ¤llungen, Beratung, Landschaftspflege und Hilfe bei SturmschÃ¤den."
 >
-  <Hero
-    eyebrow="Ihr Meisterbetrieb aus Porta Westfalica"
-    title="Professionelle Baumpflege fuer sichere und gesunde Baeume"
-    description="Baumpflege Busse unterstuetzt private und gewerbliche Auftraggeber bei fachgerechten Arbeiten rund um den Baum - von der Pflege und Kontrolle bis zur anspruchsvollen Faellung."
-    primaryAction={{ label: "Anfrage stellen", href: "#kontakt" }}
-    secondaryAction={{ label: "Leistungen ansehen", href: "#leistungen" }}
-    image={{
-      src: "/images/hero/hero-placeholder.svg",
-      alt: "Platzhalter fuer ein spaeteres Arbeitsfoto von Baumpflege Busse",
-    }}
-    layout="split"
-    tone="default"
-    spacing="large"
-  />
+  <main>
+    <Hero
+      eyebrow="Ihr Meisterbetrieb aus Porta Westfalica"
+      title="Professionelle Baumpflege fÃ¼r sichere und gesunde BÃ¤ume"
+      description="Baumpflege Busse unterstÃ¼tzt private und gewerbliche Auftraggeber bei fachgerechten Arbeiten rund um den Baum - von der Pflege und Kontrolle bis zur anspruchsvollen FÃ¤llung."
+      primaryAction={{ label: "Projekt anfragen", href: "/kontakt" }}
+      secondaryAction={{ label: "Leistungen ansehen", href: "/leistungen" }}
+      image={{
+        src: "/images/hero/hero-placeholder.svg",
+        alt: "Platzhalter fÃ¼r ein spÃ¤teres Arbeitsfoto von Baumpflege Busse",
+      }}
+      layout="split"
+      tone="default"
+      spacing="large"
+      cmsId="home-hero"
+      cmsSource="src/pages/index.astro"
+      cmsFields="eyebrow,title,description,primaryAction.label,secondaryAction.label,image.alt"
+      cmsVariants="layout,tone,spacing"
+      cmsLabel="Hero"
+    />
 
-  <FeatureGrid
-    id="leistungen"
-    eyebrow="Leistungen"
-    title="Fachgerechte Loesungen rund um Baum und Grundstueck"
-    description="Baumpflege Busse buendelt Arbeiten rund um Pflege, Faellung, Beratung und Flaechenpflege. Die konkrete Massnahme richtet sich nach Baum, Standort und Anliegen."
-    items={serviceItems}
-    columns={3}
-    tone="muted"
-    spacing="large"
-  />
+    <FeatureGrid
+      id="leistungen"
+      eyebrow="Leistungen"
+      title="Fachgerechte Loesungen rund um Baum und GrundstÃ¼ck"
+      description="Baumpflege Busse buendelt Arbeiten rund um Pflege, FÃ¤llung, Beratung und FlÃ¤chenpflege. Die konkrete Massnahme richtet sich nach Baum, Standort und Anliegen."
+      items={serviceItems}
+      columns={3}
+      tone="muted"
+      spacing="large"
+      cmsId="home-services-overview"
+      cmsSource="src/pages/index.astro"
+      cmsFields="eyebrow,title,description,items.title,items.description,items.linkLabel"
+      cmsVariants="columns,tone,spacing"
+      cmsLabel="Leistungsuebersicht"
+    />
 
-  <ImageText
-    id="ueber-uns"
-    eyebrow="Baumpflege Busse"
-    title="Fachwissen, Erfahrung und ein verantwortungsvoller Blick auf jeden Baum"
-    text="Baumpflege Busse GmbH wird von Tristan Busse gefuehrt und ist in Porta Westfalica ansaessig. Als Forstwirtschaftsmeister und staatlich gepruefter Fachagrarwirt fuer Baumpflege verbindet er fachliche Beratung mit einer verantwortungsvollen Ausfuehrung der Arbeiten. Ziel ist eine nachvollziehbare Einschaetzung dessen, was fuer Baum, Standort und Sicherheit sinnvoll ist."
-    image={{
-      src: "/images/about/about-placeholder.svg",
-      alt: "Platzhalter fuer ein spaeteres Foto von Tristan Busse oder dem Betrieb Baumpflege Busse",
-    }}
-    imagePosition="left"
-    tone="default"
-    spacing="large"
-    action={{ label: "Kontakt aufnehmen", href: "#kontakt" }}
-  />
+    <ImageText
+      id="ueber-uns"
+      eyebrow="Baumpflege Busse"
+      title="Fachwissen, Erfahrung und ein verantwortungsvoller Blick auf jeden Baum"
+      text="Baumpflege Busse GmbH wird von Tristan Busse gefuehrt und ist in Porta Westfalica ansaessig. Als Forstwirtschaftsmeister und staatlich geprÃ¼fter Fachagrarwirt fÃ¼r Baumpflege verbindet er fachliche Beratung mit einer verantwortungsvollen AusfÃ¼hrung der Arbeiten. Ziel ist eine nachvollziehbare Einschaetzung dessen, was fÃ¼r Baum, Standort und Sicherheit sinnvoll ist."
+      image={{
+        src: "/images/about/about-placeholder.svg",
+        alt: "Platzhalter fÃ¼r ein spÃ¤teres Foto von Tristan Busse oder dem Betrieb Baumpflege Busse",
+      }}
+      imagePosition="left"
+      tone="default"
+      spacing="large"
+      action={{ label: "Mehr Ã¼ber uns", href: "/ueber-uns" }}
+      cmsId="home-about-trust"
+      cmsSource="src/pages/index.astro"
+      cmsFields="eyebrow,title,text,action.label,image.alt"
+      cmsVariants="imagePosition,tone,spacing"
+      cmsLabel="Ueber uns"
+    />
 
-  <FeatureGrid
-    eyebrow="Fachliche Kompetenz"
-    title="Qualifikation und Beratung mit nachvollziehbarer Planung"
-    description="Die fachliche Grundlage des Betriebs liegt in anerkannten Qualifikationen und einer Arbeitsweise, die Massnahmen vor Ort nachvollziehbar einordnet."
-    items={competenceItems}
-    columns={4}
-    tone="muted"
-    spacing="default"
-  />
+    <FeatureGrid
+      eyebrow="Fachliche Kompetenz"
+      title="Qualifikation und Beratung mit nachvollziehbarer Planung"
+      description="Die fachliche Grundlage des Betriebs liegt in anerkannten Qualifikationen und einer Arbeitsweise, die MaÃŸnahmen vor Ort nachvollziehbar einordnet."
+      items={competenceItems}
+      columns={4}
+      tone="muted"
+      spacing="default"
+      cmsId="home-competence"
+      cmsSource="src/pages/index.astro"
+      cmsFields="eyebrow,title,description,items.title,items.description"
+      cmsVariants="columns,tone,spacing"
+      cmsLabel="Fachliche Kompetenz"
+    />
 
-  <Section spacing="default" tone="default" class="service-area-section">
-    <div class="service-area">
-      <div class="service-area__content">
-        <Heading eyebrow="Regional im Einsatz" level={2} size="lg">Baumpflege aus Porta Westfalica</Heading>
-        <p>
-          Von Porta Westfalica aus uebernimmt Baumpflege Busse Arbeiten in der Region. Fuer eine konkrete Anfrage und die Abstimmung des Einsatzortes nehmen Sie direkt Kontakt auf.
+
+    <FeatureGrid
+      eyebrow="Weitere Einblicke"
+      title="Unternehmen, Technik und Einstieg kompakt erreichen"
+      description="Die Startseite bleibt bewusst fokussiert und fuehrt zu den wichtigsten Vertiefungsseiten, ohne deren Inhalte zu duplizieren."
+      items={insightItems}
+      columns={3}
+      tone="default"
+      spacing="default"
+      cmsId="home-insights"
+      cmsSource="src/pages/index.astro"
+      cmsFields="eyebrow,title,description,items.title,items.description,items.linkLabel"
+      cmsVariants="columns,tone,spacing"
+      cmsLabel="Weitere Einblicke"
+    />
+    <Section spacing="default" tone="default" class="service-area-section" cmsComponent="ServiceArea" cmsId="home-service-area" cmsSource="src/pages/index.astro" cmsFields="eyebrow,title,text,address" cmsVariants="tone,spacing" cmsLabel="Regional im Einsatz">
+      <div class="service-area">
+        <div class="service-area__content">
+          <Heading eyebrow="Regional im Einsatz" level={2} size="lg" cmsEyebrowField="eyebrow" cmsField="title">Baumpflege aus Porta Westfalica</Heading>
+          <p data-cms-field="text">
+            Von Porta Westfalica aus Ã¼bernimmt Baumpflege Busse Arbeiten in der Region. FÃ¼r eine konkrete Anfrage und die Abstimmung des Einsatzortes nehmen Sie direkt Kontakt auf.
+          </p>
+        </div>
+        <address class="service-area__address" data-cms-field="address">
+          <span>{businessName}</span>
+          <span>{siteConfig.address?.street}</span>
+          <span>{siteConfig.address?.postalCode} {siteConfig.address?.city}</span>
+        </address>
+      </div>
+    </Section>
+
+    <Section id="kontakt" spacing="default" tone="default" class="contact-section" cmsComponent="CtaPanel" cmsId="home-final-cta" cmsSource="src/pages/index.astro" cmsFields="eyebrow,title,text,notice,primaryAction.label,secondaryAction.label" cmsVariants="tone,spacing" cmsLabel="Abschluss-CTA">
+      <div class="contact-section__content site-cta-panel">
+        <Heading eyebrow="Kontakt" level={2} size="lg" cmsEyebrowField="eyebrow" cmsField="title">Sie benoetigen Unterstuetzung rund um Ihre BÃ¤ume?</Heading>
+        <p data-cms-field="text">
+          Schildern Sie kurz Ihr Anliegen. Baumpflege Busse bespricht mit Ihnen die nÃ¤chsten sinnvollen Schritte.
         </p>
+        <p class="contact-section__notice" data-cms-field="notice">24-Stunden-Notdienst bei SturmschÃ¤den</p>
+        <div class="contact-section__actions" aria-label="KontaktmÃ¶glichkeiten">
+          {phoneHref && <ButtonLink href={phoneHref} variant="secondary" cmsField="primaryAction.label">Jetzt anrufen</ButtonLink>}
+          {emailHref && <ButtonLink href={emailHref} variant="ghost" cmsField="secondaryAction.label">E-Mail schreiben</ButtonLink>}
+        </div>
       </div>
-      <address class="service-area__address">
-        <span>{siteConfig.business.legalName}</span>
-        <span>{siteConfig.address?.street}</span>
-        <span>{siteConfig.address?.postalCode} {siteConfig.address?.city}</span>
-      </address>
-    </div>
-  </Section>
-
-  <Section id="kontakt" spacing="large" tone="accent" class="contact-section">
-    <div class="contact-section__content">
-      <Heading eyebrow="Kontakt" level={2} size="lg">Sie benoetigen Unterstuetzung rund um Ihre Baeume?</Heading>
-      <p>
-        Schildern Sie kurz Ihr Anliegen. Baumpflege Busse bespricht mit Ihnen die naechsten sinnvollen Schritte.
-      </p>
-      <p class="contact-section__notice">24-Stunden-Notdienst bei Sturmschaeden</p>
-      <div class="contact-section__actions" aria-label="Kontaktmoeglichkeiten">
-        <ButtonLink href={phoneHref} variant="secondary">Jetzt anrufen</ButtonLink>
-        <ButtonLink href={emailHref} variant="ghost">E-Mail schreiben</ButtonLink>
-      </div>
-    </div>
-  </Section>
+    </Section>
+  </main>
 </Layout>
 
 <style>
   .service-area {
     display: grid;
-    gap: var(--space-8);
+    gap: var(--space-5);
     align-items: start;
   }
 
@@ -174,11 +262,11 @@ const competenceItems = [
   .service-area__address {
     display: grid;
     gap: var(--space-2);
-    padding: var(--space-6);
+    padding: clamp(var(--space-5), 2.5vw, var(--space-6));
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     background: var(--color-surface);
-    box-shadow: var(--shadow-sm);
+    box-shadow: 0 8px 24px rgb(16 38 27 / 0.08);
     color: var(--color-text-muted);
     font-style: normal;
   }
@@ -189,7 +277,17 @@ const competenceItems = [
   }
 
   .contact-section__content {
-    max-width: var(--container-md);
+    max-width: var(--container-lg);
+    margin-inline: auto;
+    padding: clamp(var(--space-6), 4vw, var(--space-10));
+    border-radius: var(--radius-lg);
+    background: var(--color-primary);
+    color: var(--color-primary-contrast);
+    box-shadow: var(--shadow-md);
+  }
+
+  .contact-section__content :global(.heading) {
+    color: var(--color-primary-contrast);
   }
 
   .contact-section :global(.heading-eyebrow) {
@@ -211,23 +309,26 @@ const competenceItems = [
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
-    margin-block-start: var(--space-8);
-  }
-
-  .contact-section :global(.button--ghost) {
-    border-color: color-mix(in srgb, var(--color-primary-contrast) 48%, transparent);
-    color: var(--color-primary-contrast);
-  }
-
-  .contact-section :global(.button--ghost:hover) {
-    background: color-mix(in srgb, var(--color-primary-contrast) 12%, transparent);
-    border-color: var(--color-primary-contrast);
-    color: var(--color-primary-contrast);
+    margin-block-start: var(--space-5);
   }
 
   @media (min-width: 48rem) {
     .service-area {
-      grid-template-columns: minmax(0, 1.3fr) minmax(16rem, 0.7fr);
+      grid-template-columns: minmax(0, 1.05fr) minmax(17rem, 0.8fr);
+      gap: clamp(var(--space-6), 4vw, var(--space-10));
+      align-items: center;
     }
+
+    .service-area__address {
+      align-self: center;
+    }
+  }
+
+  :global(#ueber-uns .image-text-section__content) {
+    gap: var(--space-4);
+  }
+
+  :global(#ueber-uns .image-text-section__action) {
+    margin-block-start: var(--space-1);
   }
 </style>
